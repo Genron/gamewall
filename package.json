@@ -1,5 +1,5 @@
 {
-  "name": "gamewall.github.io",
+  "name": "gamewall",
   "version": "0.1.0",
   "private": true,
   "dependencies": {
@@ -34,10 +34,10 @@
     "eject": "react-scripts eject"
   },
   "type": "module",
-  "homepage": "https://genron.github.io/gamewall.github.io",
+  "homepage": "https://genron.github.io/gamewall",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/genron/gamewall.github.io.git"
+    "url": "git+https://github.com/genron/gamewall.git"
   },
   "eslintConfig": {
     "extends": [
