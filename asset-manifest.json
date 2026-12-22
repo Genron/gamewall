@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/gamewall.github.io/static/css/main.db5da4fe.css",
-    "main.js": "/gamewall.github.io/static/js/main.03cc67e6.js",
-    "static/media/powered-by-bgg-rgb.svg": "/gamewall.github.io/static/media/powered-by-bgg-rgb.a7f839ef1c7ebc11eeb858697b58593c.svg",
-    "index.html": "/gamewall.github.io/index.html",
-    "main.db5da4fe.css.map": "/gamewall.github.io/static/css/main.db5da4fe.css.map",
-    "main.03cc67e6.js.map": "/gamewall.github.io/static/js/main.03cc67e6.js.map"
+    "main.css": "/gamewall/static/css/main.db5da4fe.css",
+    "main.js": "/gamewall/static/js/main.718adea2.js",
+    "static/media/powered-by-bgg-rgb.svg": "/gamewall/static/media/powered-by-bgg-rgb.a7f839ef1c7ebc11eeb858697b58593c.svg",
+    "index.html": "/gamewall/index.html",
+    "main.db5da4fe.css.map": "/gamewall/static/css/main.db5da4fe.css.map",
+    "main.718adea2.js.map": "/gamewall/static/js/main.718adea2.js.map"
   },
   "entrypoints": [
     "static/css/main.db5da4fe.css",
-    "static/js/main.03cc67e6.js"
+    "static/js/main.718adea2.js"
   ]
 }
