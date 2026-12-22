@@ -2,7 +2,7 @@
     {
         "id": 421006,
         "externalSrc": "https://boardgamegeek.com/boardgame/421006/",
-        "rating": 8.0085,
+        "rating": 8.0142,
         "name": "The Lord of the Rings: Duel for Middle-earth",
         "year": 2024,
         "backgroundImage": "https://cf.geekdo-images.com/EybxJlUc9rz7F7HVFLqsdw__original/img/Ts4M5eOW38r2oTvJmkx0uwNodv4=/0x0/filters:format(jpeg)/pic8378939.jpg",
@@ -19,7 +19,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 2.0705,
+        "weight_raw": 2.0697,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -148,11 +148,6 @@
             },
             {
                 "type": "boardgamefamily",
-                "id": 39540,
-                "value": "Game: 7 Wonders Duel"
-            },
-            {
-                "type": "boardgamefamily",
                 "id": 27646,
                 "value": "Mechanism: Tableau Building"
             },
@@ -165,6 +160,11 @@
                 "type": "boardgamefamily",
                 "id": 61979,
                 "value": "Players: Two-Player Only Games"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 39540,
+                "value": "Series: 7 Wonders Duel / The Lord of the Rings: Duel for Middle-earth"
             },
             {
                 "type": "boardgamefamily",
@@ -190,6 +190,11 @@
                 "type": "boardgameexpansion",
                 "id": 430036,
                 "value": "The Lord of the Rings: Duel for Middle-earth - Grond Promo Tile"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 486225,
+                "value": "The Lord of the Rings: Duel for Middle-Earth - Journeys"
             },
             {
                 "type": "boardgameexpansion",
@@ -318,7 +323,7 @@
     {
         "id": 365717,
         "externalSrc": "https://boardgamegeek.com/boardgame/365717/",
-        "rating": 7.80325,
+        "rating": 7.80834,
         "name": "Clank!: Catacombs",
         "year": 2022,
         "backgroundImage": "https://cf.geekdo-images.com/cCLn9Mvb7jRSaZzHeUXhoQ__original/img/NK4hsA9nc-kdI07hR0Nc23dL_bk=/0x0/filters:format(jpeg)/pic6937913.jpg",
@@ -335,15 +340,15 @@
             3
         ],
         "bestPlayers": "3",
-        "weight_raw": 2.4844,
+        "weight_raw": 2.4902,
         "weight": "Mittel",
         "caption": "",
         "tags": [
             "Fantasy",
             "Push Your Luck",
+            "End Game Bonuses",
             "Open Drafting",
             "Variable Set-up",
-            "End Game Bonuses",
             "Player Elimination"
         ],
         "links": [
@@ -416,6 +421,11 @@
                 "type": "boardgamemechanic",
                 "id": 2661,
                 "value": "Push Your Luck"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 3141,
+                "value": "Retirement"
             },
             {
                 "type": "boardgamemechanic",
@@ -571,6 +581,11 @@
                 "type": "boardgameexpansion",
                 "id": 458394,
                 "value": "Clank!: Catacombs - Underworld: Promo Pack"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 485064,
+                "value": "Clank!: Celebration Hall"
             },
             {
                 "type": "boardgameexpansion",
@@ -819,7 +834,7 @@
     {
         "id": 199792,
         "externalSrc": "https://boardgamegeek.com/boardgame/199792/",
-        "rating": 7.79599,
+        "rating": 7.79421,
         "name": "Everdell",
         "year": 2018,
         "backgroundImage": "https://cf.geekdo-images.com/fjE7V5LNq31yVEW_yuqI-Q__original/img/HQ1ti16wT9lqja5_h3gUfHUIcVI=/0x0/filters:format(png)/pic3918905.png",
@@ -836,7 +851,7 @@
             3
         ],
         "bestPlayers": "3",
-        "weight_raw": 2.8358,
+        "weight_raw": 2.8357,
         "weight": "Komplex",
         "caption": "",
         "tags": [
@@ -845,7 +860,7 @@
             "Set Collection",
             "Fantasy",
             "Solo / Solitaire Game",
-            "Open Drafting"
+            "End Game Bonuses"
         ],
         "links": [
             {
@@ -1217,6 +1232,31 @@
                 "type": "boardgameaccessory",
                 "id": 333825,
                 "value": "Everdell: Deluxe Resource Vessels"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 485324,
+                "value": "Everdell: DeluxyGames Ever Tree"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 485323,
+                "value": "Everdell: DeluxyGames Occupied Door Tokens"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 485321,
+                "value": "Everdell: DeluxyGames Resource Holders"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 485322,
+                "value": "Everdell: DeluxyGames Resource Tokens and Point Coins"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484945,
+                "value": "Everdell: DeluxyGames Upgrade Kit"
             },
             {
                 "type": "boardgameaccessory",
@@ -1594,7 +1634,7 @@
     {
         "id": 366013,
         "externalSrc": "https://boardgamegeek.com/boardgame/366013/",
-        "rating": 7.79446,
+        "rating": 7.7921,
         "name": "Heat: Pedal to the Metal",
         "year": 2022,
         "backgroundImage": "https://cf.geekdo-images.com/-vOrd4bOspibyohYExLqWg__original/img/iXU8a9WaVlwrkiEiOxWN06y9y5g=/0x0/filters:format(png)/pic6940449.png",
@@ -1612,7 +1652,7 @@
             6
         ],
         "bestPlayers": "5-6",
-        "weight_raw": 2.2008,
+        "weight_raw": 2.2024,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -1736,6 +1776,11 @@
             },
             {
                 "type": "boardgameexpansion",
+                "id": 485278,
+                "value": "Heat: Narrow Streets"
+            },
+            {
+                "type": "boardgameexpansion",
                 "id": 459763,
                 "value": "Heat: Rocky Roads"
             },
@@ -1758,6 +1803,31 @@
                 "type": "boardgameaccessory",
                 "id": 449410,
                 "value": "Heat: Pedal to the Metal - Board Bento Organizer"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484198,
+                "value": "Heat: Pedal to the Metal - DeluxyGames Championship Set"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484197,
+                "value": "Heat: Pedal to the Metal - DeluxyGames Complete Upgrade Kit"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484200,
+                "value": "Heat: Pedal to the Metal - DeluxyGames Road Condition Markers"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484199,
+                "value": "Heat: Pedal to the Metal - DeluxyGames Rocky Roads and Legends Upgrade Set"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484196,
+                "value": "Heat: Pedal to the Metal - DeluxyGames Speed Limit Markers"
             },
             {
                 "type": "boardgameaccessory",
@@ -1838,6 +1908,11 @@
                 "type": "boardgamepublisher",
                 "id": 46500,
                 "value": "Lord of Boards"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 32395,
+                "value": "NeoTroy Games"
             }
         ],
         "status": {
@@ -1855,7 +1930,7 @@
     {
         "id": 240980,
         "externalSrc": "https://boardgamegeek.com/boardgame/240980/",
-        "rating": 7.73116,
+        "rating": 7.71708,
         "name": "Blood on the Clocktower",
         "year": 2022,
         "backgroundImage": "https://cf.geekdo-images.com/HINb2nkFn5IiZxAlzQIs4g__original/img/e7izEwSmnBPiErsIF6hlWbgybBE=/0x0/filters:format(jpeg)/pic7009391.jpg",
@@ -1875,7 +1950,7 @@
             12
         ],
         "bestPlayers": "9-12",
-        "weight_raw": 3.0124,
+        "weight_raw": 3.0098,
         "weight": "Komplex",
         "caption": "",
         "tags": [
@@ -2039,6 +2114,21 @@
             },
             {
                 "type": "boardgameaccessory",
+                "id": 484949,
+                "value": "Blood on the Clocktower: DeluxyGames Storyteller Accessory Set"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484950,
+                "value": "Blood on the Clocktower: DeluxyGames Town Register"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484948,
+                "value": "Blood on the Clocktower: DeluxyGames Town Square"
+            },
+            {
+                "type": "boardgameaccessory",
                 "id": 447978,
                 "value": "Blood on the Clocktower: Deluxygames Upgrade Kit"
             },
@@ -2188,7 +2278,7 @@
     {
         "id": 413246,
         "externalSrc": "https://boardgamegeek.com/boardgame/413246/",
-        "rating": 7.66392,
+        "rating": 7.66868,
         "name": "Bomb Busters",
         "year": 2024,
         "backgroundImage": "https://cf.geekdo-images.com/HpGXIlt5i6T-0jbiQRReOg__original/img/2uApg8IOYjNVSzbUIwJUa-Z8eL8=/0x0/filters:format(png)/pic8303080.png",
@@ -2205,16 +2295,16 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 2.0149,
+        "weight_raw": 2.0096,
         "weight": "Mittel",
         "caption": "",
         "tags": [
             "Deduction",
             "Cooperative Game",
+            "Memory",
             "Scenario / Mission / Campaign Game",
             "Communication Limits",
-            "Memory",
-            "Sudden Death Ending"
+            "Once-Per-Game Abilities"
         ],
         "links": [
             {
@@ -2270,7 +2360,7 @@
             {
                 "type": "boardgamefamily",
                 "id": 11111,
-                "value": "Mechanism: Deduction - Blind Man's Bluff"
+                "value": "Mechanism: Deduction - Blind Man's Buff"
             },
             {
                 "type": "boardgameexpansion",
@@ -2291,6 +2381,11 @@
                 "type": "boardgameexpansion",
                 "id": 439436,
                 "value": "Bomb Busters: Valentine's Day Mission"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484957,
+                "value": "Bomb Busters: DeluxyGames Wire Holders"
             },
             {
                 "type": "boardgameimplementation",
@@ -2424,7 +2519,7 @@
     {
         "id": 284083,
         "externalSrc": "https://boardgamegeek.com/boardgame/284083/",
-        "rating": 7.60734,
+        "rating": 7.60525,
         "name": "The Crew: The Quest for Planet Nine",
         "year": 2019,
         "backgroundImage": "https://cf.geekdo-images.com/98LnQShydr11OBKS46xY-Q__original/img/Q-ZkgnuBu9OTBr7J3qnqPjqamAE=/0x0/filters:format(jpeg)/pic5687013.jpg",
@@ -2441,7 +2536,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.9696,
+        "weight_raw": 1.9678,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -2729,11 +2824,11 @@
     {
         "id": 359871,
         "externalSrc": "https://boardgamegeek.com/boardgame/359871/",
-        "rating": 7.5912,
+        "rating": 7.58992,
         "name": "Arcs",
         "year": 2024,
-        "backgroundImage": "https://cf.geekdo-images.com/bY5Bpy4fnoq1Nwj1C7dHbA__original/img/476qZ3wAHdl3_eIwaVi7BtPIseE=/0x0/filters:format(png)/pic9926454.png",
-        "thumbnail": "https://cf.geekdo-images.com/bY5Bpy4fnoq1Nwj1C7dHbA__small/img/kdet5soH_r7fScoWlaJOHP-KC2A=/fit-in/200x150/filters:strip_icc()/pic9926454.png",
+        "backgroundImage": "https://cf.geekdo-images.com/g9TlY_e-lRG2HsXOsBMG4w__original/img/IubBqrzKhQbb0jgjeeyYqf-9oOM=/0x0/filters:format(png)/pic9944474.png",
+        "thumbnail": "https://cf.geekdo-images.com/g9TlY_e-lRG2HsXOsBMG4w__small/img/0oOas7_3si5VYdxPvn5dGhkWE08=/fit-in/200x150/filters:strip_icc()/pic9944474.png",
         "minPlayers": 2,
         "maxPlayers": 4,
         "minPlayTime": 60,
@@ -2747,7 +2842,7 @@
             4
         ],
         "bestPlayers": "3-4",
-        "weight_raw": 3.4601,
+        "weight_raw": 3.4685,
         "weight": "Komplex",
         "caption": "",
         "tags": [
@@ -3010,7 +3105,7 @@
     {
         "id": 121921,
         "externalSrc": "https://boardgamegeek.com/boardgame/121921/",
-        "rating": 7.53892,
+        "rating": 7.53723,
         "name": "Robinson Crusoe: Adventures on the Cursed Island",
         "year": 2012,
         "backgroundImage": "https://cf.geekdo-images.com/zvHPgrNb9mgkHQk-BwVemA__original/img/OUdMMPwYXTd5JIBG9skImPqa8bg=/0x0/filters:format(jpeg)/pic6026697.jpg",
@@ -3028,7 +3123,7 @@
             2
         ],
         "bestPlayers": "1-2",
-        "weight_raw": 3.8258,
+        "weight_raw": 3.8267,
         "weight": "Schwer",
         "caption": "",
         "tags": [
@@ -3851,7 +3946,7 @@
     {
         "id": 178900,
         "externalSrc": "https://boardgamegeek.com/boardgame/178900/",
-        "rating": 7.42621,
+        "rating": 7.42536,
         "name": "Codenames",
         "year": 2015,
         "backgroundImage": "https://cf.geekdo-images.com/nC6ifPCDnAItwoKSKXVrnw__original/img/Id-jjIer_61ZbvI2_RVRCeBZFY4=/0x0/filters:format(jpeg)/pic8907965.jpg",
@@ -3870,7 +3965,7 @@
             8
         ],
         "bestPlayers": "6, 8",
-        "weight_raw": 1.251,
+        "weight_raw": 1.2516,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -3878,8 +3973,8 @@
             "Deduction",
             "Party Game",
             "Race",
-            "Team-Based Game",
-            "Communication Limits"
+            "Memory",
+            "Team-Based Game"
         ],
         "links": [
             {
@@ -4116,6 +4211,11 @@
                 "type": "boardgameexpansion",
                 "id": 318899,
                 "value": "Código Secreto: Expansión promocional Chile"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 485055,
+                "value": "Código Secreto: Expansión Promocional MegaXP"
             },
             {
                 "type": "boardgameexpansion",
@@ -4523,7 +4623,7 @@
     {
         "id": 416851,
         "externalSrc": "https://boardgamegeek.com/boardgame/416851/",
-        "rating": 7.36689,
+        "rating": 7.37125,
         "name": "Castle Combo",
         "year": 2024,
         "backgroundImage": "https://cf.geekdo-images.com/rGomBfj0FGrZM-w3h5HFWQ__original/img/XtVFdYXLAxdGOjQOGCkrms-hLUU=/0x0/filters:format(png)/pic8250341.png",
@@ -4540,14 +4640,14 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 1.7386,
+        "weight_raw": 1.7384,
         "weight": "Mittel",
         "caption": "",
         "tags": [
             "Card Game",
             "Set Collection",
-            "Open Drafting",
             "End Game Bonuses",
+            "Open Drafting",
             "Tile Placement",
             "Medieval"
         ],
@@ -4626,6 +4726,16 @@
                 "type": "boardgameexpansion",
                 "id": 448182,
                 "value": "Castle Combo: Out of the Oubliette!"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 485200,
+                "value": "Château Combo: Sacrés Bestiaux"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484951,
+                "value": "Castle Combo: DeluxyGames Upgrade Kit"
             },
             {
                 "type": "boardgamedesigner",
@@ -4758,7 +4868,7 @@
     {
         "id": 192291,
         "externalSrc": "https://boardgamegeek.com/boardgame/192291/",
-        "rating": 7.21242,
+        "rating": 7.21147,
         "name": "Sushi Go Party!",
         "year": 2016,
         "backgroundImage": "https://cf.geekdo-images.com/2f9uTicUSXkdPp2Yks6zFw__original/img/WQcFmlhYBMIp8f6gNNVhnnue1w4=/0x0/filters:format(jpeg)/pic5885689.jpg",
@@ -4776,7 +4886,7 @@
             5
         ],
         "bestPlayers": "4-5",
-        "weight_raw": 1.3277,
+        "weight_raw": 1.3264,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -4785,7 +4895,7 @@
             "Set Collection",
             "Party Game",
             "Push Your Luck",
-            "Variable Set-up"
+            "End Game Bonuses"
         ],
         "links": [
             {
@@ -4877,6 +4987,11 @@
                 "type": "boardgamefamily",
                 "id": 44820,
                 "value": "Game: Sushi Go!"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 118313,
+                "value": "Theme: Anthropomorphic Plants / Food"
             },
             {
                 "type": "boardgamefamily",
@@ -5015,7 +5130,7 @@
     {
         "id": 333255,
         "externalSrc": "https://boardgamegeek.com/boardgame/333255/",
-        "rating": 7.15749,
+        "rating": 7.16176,
         "name": "Keep the Heroes Out!",
         "year": 2022,
         "backgroundImage": "https://cf.geekdo-images.com/lfFKMNCzIJesp8IFHK8dEw__original/img/qtWs6Wg0a241k2D1TWWbesVwu-s=/0x0/filters:format(jpeg)/pic6985339.jpg",
@@ -5032,7 +5147,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 2.5,
+        "weight_raw": 2.5082,
         "weight": "Komplex",
         "caption": "",
         "tags": [
@@ -5221,6 +5336,21 @@
             },
             {
                 "type": "boardgameaccessory",
+                "id": 485318,
+                "value": "Keep the Heroes Out!: DeluxyGames Magnetic Dungeon Walls"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 485320,
+                "value": "Keep the Heroes Out!: DeluxyGames Resource Tokens"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 485319,
+                "value": "Keep the Heroes Out!: DeluxyGames Treasure Chests"
+            },
+            {
+                "type": "boardgameaccessory",
                 "id": 456426,
                 "value": "Keep the Heroes Out!: DeluxyGames Upgrade Kit"
             },
@@ -5303,6 +5433,11 @@
                 "type": "boardgamepublisher",
                 "id": 44209,
                 "value": "Ігромаг"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 57325,
+                "value": "狗吠火車"
             }
         ],
         "status": {
@@ -5320,7 +5455,7 @@
     {
         "id": 160477,
         "externalSrc": "https://boardgamegeek.com/boardgame/160477/",
-        "rating": 7.13211,
+        "rating": 7.13088,
         "name": "Onitama",
         "year": 2014,
         "backgroundImage": "https://cf.geekdo-images.com/GJKuOCy5HGAYgVH_Rei5mA__original/img/oRsIxp72iv58128KFdqvjG6Gz64=/0x0/filters:format(jpeg)/pic7070194.jpg",
@@ -5337,7 +5472,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 1.6592,
+        "weight_raw": 1.6615,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -5448,6 +5583,11 @@
                 "type": "boardgameexpansion",
                 "id": 233591,
                 "value": "Onitama: Goat and Sheep Promo Cards"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 484810,
+                "value": "Onitama: Hōō and Komainu Promo Cards"
             },
             {
                 "type": "boardgameexpansion",
@@ -5600,7 +5740,7 @@
     {
         "id": 245655,
         "externalSrc": "https://boardgamegeek.com/boardgame/245655/",
-        "rating": 7.0924,
+        "rating": 7.09271,
         "name": "The King's Dilemma",
         "year": 2019,
         "backgroundImage": "https://cf.geekdo-images.com/FJlTdSMkK5hMNtCympJFmg__original/img/pr_jKPa74JjBBm30Mo9Uj9Jq1-w=/0x0/filters:format(jpeg)/pic5429837.jpg",
@@ -5617,7 +5757,7 @@
             5
         ],
         "bestPlayers": "5",
-        "weight_raw": 2.2541,
+        "weight_raw": 2.2568,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -5845,7 +5985,7 @@
     {
         "id": 334986,
         "externalSrc": "https://boardgamegeek.com/boardgame/334986/",
-        "rating": 7.08017,
+        "rating": 7.08036,
         "name": "Daybreak",
         "year": 2023,
         "backgroundImage": "https://cf.geekdo-images.com/YU8rm_FMnKHS2GPDFvLb6g__original/img/6umYavtw4Iw41gTtBZhNS7LrKIA=/0x0/filters:format(png)/pic7068528.png",
@@ -5862,7 +6002,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 2.8836,
+        "weight_raw": 2.8846,
         "weight": "Komplex",
         "caption": "",
         "tags": [
@@ -6110,7 +6250,7 @@
     {
         "id": 345584,
         "externalSrc": "https://boardgamegeek.com/boardgame/345584/",
-        "rating": 7.06451,
+        "rating": 7.06302,
         "name": "Mindbug: First Contact",
         "year": 2022,
         "backgroundImage": "https://cf.geekdo-images.com/b8gl6w-BqUVgBURdyFcFZg__original/img/chGo_gyJr418yMPchcWhLoW5AjQ=/0x0/filters:format(png)/pic7646386.png",
@@ -6127,7 +6267,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 1.928,
+        "weight_raw": 1.9283,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -6465,7 +6605,7 @@
     {
         "id": 356033,
         "externalSrc": "https://boardgamegeek.com/boardgame/356033/",
-        "rating": 6.9897,
+        "rating": 6.99139,
         "name": "Libertalia: Winds of Galecrest",
         "year": 2022,
         "backgroundImage": "https://cf.geekdo-images.com/6e-V_Xb2IsAsMNXU18Fi6A__original/img/gLDo-RR_9RvU_Hrs9DnHWy_TWpk=/0x0/filters:format(jpeg)/pic6669033.jpg",
@@ -6484,7 +6624,7 @@
             6
         ],
         "bestPlayers": "4-6",
-        "weight_raw": 2.1855,
+        "weight_raw": 2.192,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -6713,7 +6853,7 @@
     {
         "id": 406652,
         "externalSrc": "https://boardgamegeek.com/boardgame/406652/",
-        "rating": 6.97421,
+        "rating": 6.98486,
         "name": "Compile: Main 1",
         "year": 2024,
         "backgroundImage": "https://cf.geekdo-images.com/KMSUmBs9elKj4qBMxGVFgw__original/img/gE1a5OvsMQJt-LSDS7ktEoYzX1w=/0x0/filters:format(png)/pic8778267.png",
@@ -6730,7 +6870,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 2.4022,
+        "weight_raw": 2.4227,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -6771,6 +6911,11 @@
                 "type": "boardgamemechanic",
                 "id": 2040,
                 "value": "Hand Management"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 3144,
+                "value": "Lane Battler"
             },
             {
                 "type": "boardgamemechanic",
@@ -6953,7 +7098,7 @@
     {
         "id": 307002,
         "externalSrc": "https://boardgamegeek.com/boardgame/307002/",
-        "rating": 6.97106,
+        "rating": 6.97356,
         "name": "Regicide",
         "year": 2020,
         "backgroundImage": "https://cf.geekdo-images.com/C9U2E51tkzLljewFEGQ74g__original/img/Q-a5lAydzhwNLLhy8n326tlxuYE=/0x0/filters:format(jpeg)/pic5837347.jpg",
@@ -6970,7 +7115,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 1.979,
+        "weight_raw": 1.9835,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -7144,6 +7289,11 @@
             },
             {
                 "type": "boardgamepublisher",
+                "id": 58739,
+                "value": "Geekach LLC"
+            },
+            {
+                "type": "boardgamepublisher",
                 "id": 1391,
                 "value": "Hobby Japan"
             },
@@ -7151,6 +7301,11 @@
                 "type": "boardgamepublisher",
                 "id": 8923,
                 "value": "IELLO"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 21053,
+                "value": "Rexhry"
             }
         ],
         "status": {
@@ -7168,7 +7323,7 @@
     {
         "id": 12942,
         "externalSrc": "https://boardgamegeek.com/boardgame/12942/",
-        "rating": 6.95351,
+        "rating": 6.95372,
         "name": "No Thanks!",
         "year": 2004,
         "backgroundImage": "https://cf.geekdo-images.com/JSAs8aMopjf8P9JXwTMV7w__original/img/pm0ioQ1vNabJExMgcXwB2oMIalY=/0x0/filters:format(png)/pic9005058.png",
@@ -7186,7 +7341,7 @@
             5
         ],
         "bestPlayers": "4-5",
-        "weight_raw": 1.1299,
+        "weight_raw": 1.1298,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -7240,11 +7395,6 @@
             },
             {
                 "type": "boardgamefamily",
-                "id": 109406,
-                "value": "Magenta (CMYK)"
-            },
-            {
-                "type": "boardgamefamily",
                 "id": 105030,
                 "value": "Misc: Dice Tower Hall of Fame"
             },
@@ -7257,6 +7407,11 @@
                 "type": "boardgamefamily",
                 "id": 115268,
                 "value": "Series: Beveled Boxes (Gigamic)"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 109406,
+                "value": "Series: Magenta (CMYK)"
             },
             {
                 "type": "boardgameexpansion",
@@ -7479,7 +7634,7 @@
     {
         "id": 158899,
         "externalSrc": "https://boardgamegeek.com/boardgame/158899/",
-        "rating": 6.95341,
+        "rating": 6.95313,
         "name": "Colt Express",
         "year": 2014,
         "backgroundImage": "https://cf.geekdo-images.com/2HKX0QANk_DY7CIVK5O5fQ__original/img/okv8rhQupsrXsEJsovQ_BJV5hKA=/0x0/filters:format(jpeg)/pic2869710.jpg",
@@ -7497,7 +7652,7 @@
             6
         ],
         "bestPlayers": "5-6",
-        "weight_raw": 1.8347,
+        "weight_raw": 1.8342,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -7506,7 +7661,7 @@
             "Variable Player Powers",
             "Bluffing",
             "Fighting",
-            "Action Queue"
+            "Memory"
         ],
         "links": [
             {
@@ -7960,7 +8115,7 @@
     {
         "id": 6249,
         "externalSrc": "https://boardgamegeek.com/boardgame/6249/",
-        "rating": 6.90542,
+        "rating": 6.90485,
         "name": "Alhambra",
         "year": 2003,
         "backgroundImage": "https://cf.geekdo-images.com/OiqKsYDh7pqeRYKG__kMSw__original/img/Oe2ZTGE2hUnyZQIEoIjM_zwYfcY=/0x0/filters:format(jpeg)/pic4893652.jpg",
@@ -8028,6 +8183,11 @@
                 "type": "boardgamefamily",
                 "id": 18698,
                 "value": "Cities: Granada (Andalusia, Spain)"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 121459,
+                "value": "Components: Draw Bag"
             },
             {
                 "type": "boardgamefamily",
@@ -8371,7 +8531,7 @@
     {
         "id": 28023,
         "externalSrc": "https://boardgamegeek.com/boardgame/28023/",
-        "rating": 6.87148,
+        "rating": 6.87038,
         "name": "Jamaica",
         "year": 2007,
         "backgroundImage": "https://cf.geekdo-images.com/jZRfv3isrBG5waCzEx60Cw__original/img/aLqKSqw-RWyR4wyfFUywWMQXUTc=/0x0/filters:format(png)/pic6434838.png",
@@ -8389,7 +8549,7 @@
             6
         ],
         "bestPlayers": "5-6",
-        "weight_raw": 1.662,
+        "weight_raw": 1.6613,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -8587,7 +8747,7 @@
     {
         "id": 399941,
         "externalSrc": "https://boardgamegeek.com/boardgame/399941/",
-        "rating": 6.85168,
+        "rating": 6.8569,
         "name": "River of Gold",
         "year": 2024,
         "backgroundImage": "https://cf.geekdo-images.com/ysqfvJ1HckeCUTIyTMubWQ__original/img/VNiDkGDA9mEdFmWPCoH7lUBnG8E=/0x0/filters:format(jpeg)/pic7697889.jpg",
@@ -8604,15 +8764,15 @@
             3
         ],
         "bestPlayers": "3",
-        "weight_raw": 2.4906,
+        "weight_raw": 2.4908,
         "weight": "Mittel",
         "caption": "",
         "tags": [
             "Set Collection",
             "Fantasy",
             "Dice Rolling",
-            "Open Drafting",
             "End Game Bonuses",
+            "Open Drafting",
             "Area Majority / Influence"
         ],
         "links": [
@@ -8782,7 +8942,7 @@
     {
         "id": 131357,
         "externalSrc": "https://boardgamegeek.com/boardgame/131357/",
-        "rating": 6.82912,
+        "rating": 6.82973,
         "name": "Coup",
         "year": 2012,
         "backgroundImage": "https://cf.geekdo-images.com/MWhSY_GOe2-bmlQ2rntSVg__original/img/ayAAWBK1rAEumARNmROsOtvqW-4=/0x0/filters:format(jpeg)/pic2016054.jpg",
@@ -8799,7 +8959,7 @@
             5
         ],
         "bestPlayers": "5",
-        "weight_raw": 1.414,
+        "weight_raw": 1.4152,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -9217,7 +9377,7 @@
     {
         "id": 135779,
         "externalSrc": "https://boardgamegeek.com/boardgame/135779/",
-        "rating": 6.79069,
+        "rating": 6.7897,
         "name": "A Fake Artist Goes to New York",
         "year": 2011,
         "backgroundImage": "https://cf.geekdo-images.com/5Q5YHxJeVp6PAhfv5Ct0-g__original/img/yRNioltDOtjrTRXa0HHoTTCWNf8=/0x0/filters:format(png)/pic3678404.png",
@@ -9235,7 +9395,7 @@
             7
         ],
         "bestPlayers": "6-7",
-        "weight_raw": 1.0942,
+        "weight_raw": 1.0938,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -9324,8 +9484,18 @@
             },
             {
                 "type": "boardgamepublisher",
+                "id": 15605,
+                "value": "Galápagos Jogos"
+            },
+            {
+                "type": "boardgamepublisher",
                 "id": 8820,
                 "value": "Gémklub"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 4785,
+                "value": "Ghenos Games"
             },
             {
                 "type": "boardgamepublisher",
@@ -9353,7 +9523,7 @@
     {
         "id": 331265,
         "externalSrc": "https://boardgamegeek.com/boardgame/331265/",
-        "rating": 6.75174,
+        "rating": 6.75189,
         "name": "Port Royal: Big Box",
         "year": 2022,
         "backgroundImage": "https://cf.geekdo-images.com/T2czH3s3vbNV0pf1bZhhQQ__original/img/JjOQBblshAUuKKtYxIqQ3CKM4bM=/0x0/filters:format(jpeg)/pic6265475.jpg",
@@ -9371,7 +9541,7 @@
             4
         ],
         "bestPlayers": "3-4",
-        "weight_raw": 1.7579,
+        "weight_raw": 1.7604,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -9609,7 +9779,7 @@
     {
         "id": 123540,
         "externalSrc": "https://boardgamegeek.com/boardgame/123540/",
-        "rating": 6.73548,
+        "rating": 6.73432,
         "name": "Tokaido",
         "year": 2012,
         "backgroundImage": "https://cf.geekdo-images.com/7kLkx3k3ovL8fP-2krPqwA__original/img/NWuaZkfygEeQ7nvi0Ih7_FW9jO0=/0x0/filters:format(jpeg)/pic8758132.jpg",
@@ -9626,7 +9796,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.7411,
+        "weight_raw": 1.739,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -9677,6 +9847,11 @@
                 "type": "boardgamemechanic",
                 "id": 2082,
                 "value": "Worker Placement"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 62884,
+                "value": "Components: Official Music Soundtrack"
             },
             {
                 "type": "boardgamefamily",
@@ -9964,7 +10139,7 @@
     {
         "id": 372559,
         "externalSrc": "https://boardgamegeek.com/boardgame/372559/",
-        "rating": 6.72155,
+        "rating": 6.72222,
         "name": "Spots",
         "year": 2022,
         "backgroundImage": "https://cf.geekdo-images.com/_vpGz_tMPCU6Cw2DLTR0gA__original/img/ihTidF_iEJdhdz9MonqmpqT4udo=/0x0/filters:format(png)/pic9730092.png",
@@ -9982,7 +10157,7 @@
             3
         ],
         "bestPlayers": "2-3",
-        "weight_raw": 1.2857,
+        "weight_raw": 1.2849,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -10160,7 +10335,7 @@
     {
         "id": 15512,
         "externalSrc": "https://boardgamegeek.com/boardgame/15512/",
-        "rating": 6.71096,
+        "rating": 6.70978,
         "name": "Diamant",
         "year": 2005,
         "backgroundImage": "https://cf.geekdo-images.com/G7gR2mJRPosZmGahXFKFXA__original/img/mwD68OdF-9k-Jkd9dRY87Nt__qo=/0x0/filters:format(jpeg)/pic7924444.jpg",
@@ -10179,15 +10354,15 @@
             8
         ],
         "bestPlayers": "6-8",
-        "weight_raw": 1.1133,
+        "weight_raw": 1.1128,
         "weight": "Leicht",
         "caption": "",
         "tags": [
             "Card Game",
             "Bluffing",
             "Push Your Luck",
-            "Exploration",
             "Simultaneous Action Selection",
+            "Exploration",
             "Move Through Deck"
         ],
         "links": [
@@ -10487,7 +10662,7 @@
     {
         "id": 241724,
         "externalSrc": "https://boardgamegeek.com/boardgame/241724/",
-        "rating": 6.68982,
+        "rating": 6.68691,
         "name": "Villagers",
         "year": 2019,
         "backgroundImage": "https://cf.geekdo-images.com/rMMSvnXuBPZSihIaVtVT-A__original/img/PivWbEOFSDhHXl2NCHw8xSErORA=/0x0/filters:format(png)/pic4996383.png",
@@ -10737,7 +10912,7 @@
     {
         "id": 169654,
         "externalSrc": "https://boardgamegeek.com/boardgame/169654/",
-        "rating": 6.68059,
+        "rating": 6.67881,
         "name": "Deep Sea Adventure",
         "year": 2014,
         "backgroundImage": "https://cf.geekdo-images.com/owyKXaa5SPB2HG9F_MueNQ__original/img/gOmpUB3hM7Ap9o-kDsV8ZVBVYXA=/0x0/filters:format(png)/pic3169827.png",
@@ -10754,7 +10929,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.1853,
+        "weight_raw": 1.185,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -10800,6 +10975,11 @@
                 "type": "boardgamemechanic",
                 "id": 2661,
                 "value": "Push Your Luck"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 3141,
+                "value": "Retirement"
             },
             {
                 "type": "boardgamemechanic",
@@ -10917,7 +11097,7 @@
     {
         "id": 402283,
         "externalSrc": "https://boardgamegeek.com/boardgame/402283/",
-        "rating": 6.6678,
+        "rating": 6.67494,
         "name": "Courtisans",
         "year": 2024,
         "backgroundImage": "https://cf.geekdo-images.com/JK1HbIGtiVfsIbnw3Q543w__original/img/kPNCItrb8GwoIwV9R-vjczIkJR4=/0x0/filters:format(jpeg)/pic8004908.jpg",
@@ -10934,7 +11114,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.3158,
+        "weight_raw": 1.3223,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -10974,6 +11154,11 @@
                 "type": "boardgamefamily",
                 "id": 111963,
                 "value": "Components: Cloth Boards"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 70360,
+                "value": "Digital Implementations: Board Game Arena"
             },
             {
                 "type": "boardgamefamily",
@@ -11096,7 +11281,7 @@
     {
         "id": 381249,
         "externalSrc": "https://boardgamegeek.com/boardgame/381249/",
-        "rating": 6.65443,
+        "rating": 6.6626,
         "name": "Rebel Princess",
         "year": 2023,
         "backgroundImage": "https://cf.geekdo-images.com/HuWvVU2tcff-vu3EjPtk6Q__original/img/K2Fopgt-7pfYCu8jtlrcWJ92yeU=/0x0/filters:format(jpeg)/pic7605211.jpg",
@@ -11143,6 +11328,11 @@
                 "type": "boardgamemechanic",
                 "id": 2015,
                 "value": "Variable Player Powers"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 70360,
+                "value": "Digital Implementations: Board Game Arena"
             },
             {
                 "type": "boardgamefamily",
@@ -11261,6 +11451,11 @@
             },
             {
                 "type": "boardgamepublisher",
+                "id": 64665,
+                "value": "Nerdwiz"
+            },
+            {
+                "type": "boardgamepublisher",
                 "id": 58244,
                 "value": "NK Board Game"
             },
@@ -11290,7 +11485,7 @@
     {
         "id": 206915,
         "externalSrc": "https://boardgamegeek.com/boardgame/206915/",
-        "rating": 6.55897,
+        "rating": 6.56159,
         "name": "Tempel des Schreckens",
         "year": 2016,
         "backgroundImage": "https://cf.geekdo-images.com/ClTSck2VjriYWdVDv4FKNQ__original/img/R9-cKEvUx2ED6DKwN_MqPwBmQYU=/0x0/filters:format(png)/pic3141267.png",
@@ -11428,7 +11623,7 @@
     {
         "id": 228855,
         "externalSrc": "https://boardgamegeek.com/boardgame/228855/",
-        "rating": 6.53936,
+        "rating": 6.54134,
         "name": "Set a Watch",
         "year": 2019,
         "backgroundImage": "https://cf.geekdo-images.com/E_-9WT4_6-kABS796Q-piA__original/img/b1r3xRKUZBJm7-NUjjdwcdKk2IE=/0x0/filters:format(png)/pic4162054.png",
@@ -11445,7 +11640,7 @@
             1
         ],
         "bestPlayers": "1",
-        "weight_raw": 2.4478,
+        "weight_raw": 2.4519,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -11658,7 +11853,7 @@
     {
         "id": 1115,
         "externalSrc": "https://boardgamegeek.com/boardgame/1115/",
-        "rating": 6.4662,
+        "rating": 6.46572,
         "name": "Poker",
         "year": 1810,
         "backgroundImage": "https://cf.geekdo-images.com/QhsvR9GY0LbTpj27fairWA__original/img/4ODyzAOOgoIJrUzLOjtzItR2uH0=/0x0/filters:format(jpeg)/pic186610.jpg",
@@ -12022,273 +12217,9 @@
         }
     },
     {
-        "id": 25821,
-        "externalSrc": "https://boardgamegeek.com/boardgame/25821/",
-        "rating": 6.41089,
-        "name": "The Werewolves of Miller's Hollow",
-        "year": 2001,
-        "backgroundImage": "https://cf.geekdo-images.com/rZ0tOafAt1oue_7NKqELsg__original/img/Mxx1Abak0zV1FhoDr5HOnMirFAM=/0x0/filters:format(jpeg)/pic7203269.jpg",
-        "thumbnail": "https://cf.geekdo-images.com/rZ0tOafAt1oue_7NKqELsg__small/img/jqycRUhCBZjq1E87oQVIFb1_j0A=/fit-in/200x150/filters:strip_icc()/pic7203269.jpg",
-        "minPlayers": 8,
-        "maxPlayers": 18,
-        "minPlayTime": 30,
-        "maxPlayTime": 30,
-        "playTime": 30,
-        "bestPlayers_raw": [
-            "10-14"
-        ],
-        "bestPlayers_numeric": [
-            10,
-            11,
-            12,
-            13,
-            14
-        ],
-        "bestPlayers": "10-14",
-        "weight_raw": 1.3126,
-        "weight": "Leicht",
-        "caption": "",
-        "tags": [
-            "Variable Player Powers",
-            "Deduction",
-            "Party Game",
-            "Bluffing",
-            "Player Elimination",
-            "Hidden Roles"
-        ],
-        "links": [
-            {
-                "type": "boardgamecategory",
-                "id": 1023,
-                "value": "Bluffing"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1039,
-                "value": "Deduction"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1024,
-                "value": "Horror"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1040,
-                "value": "Murder / Mystery"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1030,
-                "value": "Party Game"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2891,
-                "value": "Hidden Roles"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2685,
-                "value": "Player Elimination"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2028,
-                "value": "Role Playing"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2019,
-                "value": "Team-Based Game"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2015,
-                "value": "Variable Player Powers"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2017,
-                "value": "Voting"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 62254,
-                "value": "Creatures: Werewolves"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 70360,
-                "value": "Digital Implementations: Board Game Arena"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 2989,
-                "value": "Game: Werewolf / Mafia"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 102745,
-                "value": "Ultimate Werewolf: Artifacts"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 132780,
-                "value": "The Werewolves of Miller's Hollow: Characters"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 21713,
-                "value": "The Werewolves of Miller's Hollow: New Moon"
-            },
-            {
-                "type": "boardgameintegration",
-                "id": 56885,
-                "value": "The Werewolves of Miller's Hollow: The Village"
-            },
-            {
-                "type": "boardgamecompilation",
-                "id": 168680,
-                "value": "The Werewolves of Miller's Hollow: The Pact"
-            },
-            {
-                "type": "boardgameimplementation",
-                "id": 343981,
-                "value": "Gathering of the Wicked"
-            },
-            {
-                "type": "boardgameimplementation",
-                "id": 311912,
-                "value": "Sombra de Lobos"
-            },
-            {
-                "type": "boardgameimplementation",
-                "id": 477472,
-                "value": "The Werewolves of Miller's Hollow: 25 Years Edition"
-            },
-            {
-                "type": "boardgameimplementation",
-                "id": 236475,
-                "value": "The Werewolves of Miller's Hollow: Best Of"
-            },
-            {
-                "type": "boardgamedesigner",
-                "id": 219,
-                "value": "Philippe des Pallières"
-            },
-            {
-                "type": "boardgamedesigner",
-                "id": 1318,
-                "value": "Hervé Marly"
-            },
-            {
-                "type": "boardgameartist",
-                "id": 219,
-                "value": "Philippe des Pallières"
-            },
-            {
-                "type": "boardgameartist",
-                "id": 1318,
-                "value": "Hervé Marly"
-            },
-            {
-                "type": "boardgameartist",
-                "id": 12693,
-                "value": "Alexios Tjoyas"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 2024,
-                "value": "Lui-même"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 267,
-                "value": "999 Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 23043,
-                "value": "ADC Blackfire Entertainment"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 157,
-                "value": "asmodee"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 15889,
-                "value": "Asterion Press"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 4570,
-                "value": "Crómola"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 17447,
-                "value": "förlAgo AB"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 8820,
-                "value": "Gémklub"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 5350,
-                "value": "Granna"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 1391,
-                "value": "Hobby Japan"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 25203,
-                "value": "Lex Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 5787,
-                "value": "Morapiaf"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 7466,
-                "value": "Rebel Sp. z o.o."
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 9234,
-                "value": "Swan Panasia Co., Ltd."
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 39848,
-                "value": "Zygomatic"
-            }
-        ],
-        "status": {
-            "own": 1,
-            "prevowned": 0,
-            "fortrade": 0,
-            "want": 0,
-            "wanttoplay": 0,
-            "wanttobuy": 0,
-            "wishlist": 0,
-            "preordered": 0,
-            "lastmodified": "2025-11-25 12:48:29"
-        }
-    },
-    {
         "id": 9220,
         "externalSrc": "https://boardgamegeek.com/boardgame/9220/",
-        "rating": 6.40952,
+        "rating": 6.40923,
         "name": "Saboteur",
         "year": 2004,
         "backgroundImage": "https://cf.geekdo-images.com/oeN-MHAJKsC2KCI3avKj9w__original/img/TgwkFfJF5IrhjwNm8OVwdn34sJE=/0x0/filters:format(jpeg)/pic8679622.jpg",
@@ -12306,7 +12237,7 @@
             8
         ],
         "bestPlayers": "7-8",
-        "weight_raw": 1.3155,
+        "weight_raw": 1.3149,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -12615,6 +12546,11 @@
             },
             {
                 "type": "boardgamepublisher",
+                "id": 65025,
+                "value": "Chokolhá games"
+            },
+            {
+                "type": "boardgamepublisher",
                 "id": 6818,
                 "value": "Corfix"
             },
@@ -12787,9 +12723,273 @@
         }
     },
     {
+        "id": 25821,
+        "externalSrc": "https://boardgamegeek.com/boardgame/25821/",
+        "rating": 6.4091,
+        "name": "The Werewolves of Miller's Hollow",
+        "year": 2001,
+        "backgroundImage": "https://cf.geekdo-images.com/rZ0tOafAt1oue_7NKqELsg__original/img/Mxx1Abak0zV1FhoDr5HOnMirFAM=/0x0/filters:format(jpeg)/pic7203269.jpg",
+        "thumbnail": "https://cf.geekdo-images.com/rZ0tOafAt1oue_7NKqELsg__small/img/jqycRUhCBZjq1E87oQVIFb1_j0A=/fit-in/200x150/filters:strip_icc()/pic7203269.jpg",
+        "minPlayers": 8,
+        "maxPlayers": 18,
+        "minPlayTime": 30,
+        "maxPlayTime": 30,
+        "playTime": 30,
+        "bestPlayers_raw": [
+            "10-14"
+        ],
+        "bestPlayers_numeric": [
+            10,
+            11,
+            12,
+            13,
+            14
+        ],
+        "bestPlayers": "10-14",
+        "weight_raw": 1.3121,
+        "weight": "Leicht",
+        "caption": "",
+        "tags": [
+            "Variable Player Powers",
+            "Deduction",
+            "Party Game",
+            "Bluffing",
+            "Player Elimination",
+            "Hidden Roles"
+        ],
+        "links": [
+            {
+                "type": "boardgamecategory",
+                "id": 1023,
+                "value": "Bluffing"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1039,
+                "value": "Deduction"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1024,
+                "value": "Horror"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1040,
+                "value": "Murder / Mystery"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1030,
+                "value": "Party Game"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2891,
+                "value": "Hidden Roles"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2685,
+                "value": "Player Elimination"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2028,
+                "value": "Role Playing"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2019,
+                "value": "Team-Based Game"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2015,
+                "value": "Variable Player Powers"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2017,
+                "value": "Voting"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 62254,
+                "value": "Creatures: Werewolves"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 70360,
+                "value": "Digital Implementations: Board Game Arena"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 2989,
+                "value": "Game: Werewolf / Mafia"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 102745,
+                "value": "Ultimate Werewolf: Artifacts"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 132780,
+                "value": "The Werewolves of Miller's Hollow: Characters"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 21713,
+                "value": "The Werewolves of Miller's Hollow: New Moon"
+            },
+            {
+                "type": "boardgameintegration",
+                "id": 56885,
+                "value": "The Werewolves of Miller's Hollow: The Village"
+            },
+            {
+                "type": "boardgamecompilation",
+                "id": 168680,
+                "value": "The Werewolves of Miller's Hollow: The Pact"
+            },
+            {
+                "type": "boardgameimplementation",
+                "id": 343981,
+                "value": "Gathering of the Wicked"
+            },
+            {
+                "type": "boardgameimplementation",
+                "id": 311912,
+                "value": "Sombra de Lobos"
+            },
+            {
+                "type": "boardgameimplementation",
+                "id": 477472,
+                "value": "The Werewolves of Miller's Hollow: 25 Years Edition"
+            },
+            {
+                "type": "boardgameimplementation",
+                "id": 236475,
+                "value": "The Werewolves of Miller's Hollow: Best Of"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 219,
+                "value": "Philippe des Pallières"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 1318,
+                "value": "Hervé Marly"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 219,
+                "value": "Philippe des Pallières"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 1318,
+                "value": "Hervé Marly"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 12693,
+                "value": "Alexios Tjoyas"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 2024,
+                "value": "Lui-même"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 267,
+                "value": "999 Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 23043,
+                "value": "ADC Blackfire Entertainment"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 157,
+                "value": "asmodee"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 15889,
+                "value": "Asterion Press"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 4570,
+                "value": "Crómola"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 17447,
+                "value": "förlAgo AB"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 8820,
+                "value": "Gémklub"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 5350,
+                "value": "Granna"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 1391,
+                "value": "Hobby Japan"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 25203,
+                "value": "Lex Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 5787,
+                "value": "Morapiaf"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 7466,
+                "value": "Rebel Sp. z o.o."
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 9234,
+                "value": "Swan Panasia Co., Ltd."
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 39848,
+                "value": "Zygomatic"
+            }
+        ],
+        "status": {
+            "own": 1,
+            "prevowned": 0,
+            "fortrade": 0,
+            "want": 0,
+            "wanttoplay": 0,
+            "wanttobuy": 0,
+            "wishlist": 0,
+            "preordered": 0,
+            "lastmodified": "2025-11-25 12:48:29"
+        }
+    },
+    {
         "id": 336755,
         "externalSrc": "https://boardgamegeek.com/boardgame/336755/",
-        "rating": 6.3902,
+        "rating": 6.39341,
         "name": "King of Tokyo: Monster Box",
         "year": 2021,
         "backgroundImage": "https://cf.geekdo-images.com/wXdDbKqKdDpB4pBCWLToQw__original/img/j4AluVIz03ad7ggpRlBtfrK-NfE=/0x0/filters:format(jpeg)/pic6125357.jpg",
@@ -12807,7 +13007,7 @@
             5
         ],
         "bestPlayers": "4-5",
-        "weight_raw": 1.4318,
+        "weight_raw": 1.4043,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -13140,7 +13340,7 @@
     {
         "id": 400498,
         "externalSrc": "https://boardgamegeek.com/boardgame/400498/",
-        "rating": 6.34097,
+        "rating": 6.35391,
         "name": "Light Speed: Arena",
         "year": 2025,
         "backgroundImage": "https://cf.geekdo-images.com/CDXjBe6BSZduljxwMhSKug__original/img/WYNbP3hN-y7GW00bzsbWMDoDWVw=/0x0/filters:format(png)/pic8866023.png",
@@ -13157,14 +13357,14 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.1231,
+        "weight_raw": 1.1212,
         "weight": "Leicht",
         "caption": "",
         "tags": [
             "Variable Player Powers",
             "Party Game",
-            "Variable Set-up",
             "End Game Bonuses",
+            "Variable Set-up",
             "Fighting",
             "Area Majority / Influence"
         ],
@@ -13416,7 +13616,7 @@
     {
         "id": 423517,
         "externalSrc": "https://boardgamegeek.com/boardgame/423517/",
-        "rating": 6.30881,
+        "rating": 6.30913,
         "name": "3 Chapters",
         "year": 2024,
         "backgroundImage": "https://cf.geekdo-images.com/es3F2drfUOIVnqsTds3BDQ__original/img/aagzL4ORPemw2xi3FL4575gKYhA=/0x0/filters:format(png)/pic8940639.png",
@@ -13434,7 +13634,7 @@
             5
         ],
         "bestPlayers": "4-5",
-        "weight_raw": 1.6667,
+        "weight_raw": 1.675,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -13626,7 +13826,7 @@
     {
         "id": 180020,
         "externalSrc": "https://boardgamegeek.com/boardgame/180020/",
-        "rating": 6.2919,
+        "rating": 6.29242,
         "name": "Virus!",
         "year": 2015,
         "backgroundImage": "https://cf.geekdo-images.com/7Xx4ipXV4lf0Q9mWwitf2w__original/img/reScLMXXNowNt1koQwV5IhYRUc0=/0x0/filters:format(jpeg)/pic6008974.jpg",
@@ -13643,7 +13843,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.0575,
+        "weight_raw": 1.0642,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -13883,9 +14083,481 @@
         }
     },
     {
+        "id": 437581,
+        "externalSrc": "https://boardgamegeek.com/boardgame/437581/",
+        "rating": 6.23104,
+        "name": "La Cuenta",
+        "year": 2025,
+        "backgroundImage": "https://cf.geekdo-images.com/LJ-bH8ZCrVUZpwEhzjdE-Q__original/img/vplwH-lS7OGvzalcvQH8EqFbVZk=/0x0/filters:format(png)/pic8660315.png",
+        "thumbnail": "https://cf.geekdo-images.com/LJ-bH8ZCrVUZpwEhzjdE-Q__small/img/vcG7EyO10LjjtxlZuLL0SgkEijU=/fit-in/200x150/filters:strip_icc()/pic8660315.png",
+        "minPlayers": 3,
+        "maxPlayers": 8,
+        "minPlayTime": 5,
+        "maxPlayTime": 15,
+        "playTime": 15,
+        "bestPlayers_raw": [
+            "5-6"
+        ],
+        "bestPlayers_numeric": [
+            5,
+            6
+        ],
+        "bestPlayers": "5-6",
+        "weight_raw": 1.1778,
+        "weight": "Leicht",
+        "caption": "",
+        "tags": [
+            "Card Game",
+            "Hand Management",
+            "Take That",
+            "Set Collection",
+            "Party Game",
+            "Push Your Luck"
+        ],
+        "links": [
+            {
+                "type": "boardgamecategory",
+                "id": 1002,
+                "value": "Card Game"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1079,
+                "value": "Humor"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1030,
+                "value": "Party Game"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2887,
+                "value": "Catch the Leader"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2040,
+                "value": "Hand Management"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 3000,
+                "value": "Hot Potato"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2661,
+                "value": "Push Your Luck"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2004,
+                "value": "Set Collection"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2686,
+                "value": "Take That"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 5841,
+                "value": "Theme: Food / Cooking"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 69641,
+                "value": "Theme: Pub, Bars, Bistros..."
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 113663,
+                "value": "Theme: Restaurant/Café"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 482595,
+                "value": "La Cuenta: Currywurst Promo Card"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 485063,
+                "value": "La Cuenta: Pastel de Cumpleanos Promo Card"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 151382,
+                "value": "Carles Carreras"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 160867,
+                "value": "Ariadna Altimira"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 30571,
+                "value": "2Tomatoes Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 39,
+                "value": "Pegasus Spiele"
+            }
+        ],
+        "status": {
+            "own": 1,
+            "prevowned": 0,
+            "fortrade": 0,
+            "want": 0,
+            "wanttoplay": 0,
+            "wanttobuy": 0,
+            "wishlist": 0,
+            "preordered": 0,
+            "lastmodified": "2026-12-22 09:00:29"
+        }
+    },
+    {
+        "id": 434172,
+        "externalSrc": "https://boardgamegeek.com/boardgame/434172/",
+        "rating": 6.18094,
+        "name": "Excalibur",
+        "year": 2026,
+        "backgroundImage": "https://cf.geekdo-images.com/CKNRCpGY0SwKG-W3Dw4WAQ__original/img/4r65BHX_xKwPJkveHKjfxoVJ1EI=/0x0/filters:format(png)/pic8922385.png",
+        "thumbnail": "https://cf.geekdo-images.com/CKNRCpGY0SwKG-W3Dw4WAQ__small/img/CarGoRM9TR8ptwyVDN3chIV27kc=/fit-in/200x150/filters:strip_icc()/pic8922385.png",
+        "minPlayers": 2,
+        "maxPlayers": 8,
+        "minPlayTime": 15,
+        "maxPlayTime": 25,
+        "playTime": 25,
+        "bestPlayers_raw": [
+            "5-6"
+        ],
+        "bestPlayers_numeric": [
+            5,
+            6
+        ],
+        "bestPlayers": "5-6",
+        "weight_raw": 1.2963,
+        "weight": "Leicht",
+        "caption": "",
+        "tags": [
+            "Deduction",
+            "Fantasy",
+            "Party Game",
+            "Bluffing",
+            "Simultaneous Action Selection",
+            "Memory"
+        ],
+        "links": [
+            {
+                "type": "boardgamecategory",
+                "id": 1023,
+                "value": "Bluffing"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1039,
+                "value": "Deduction"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1010,
+                "value": "Fantasy"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1035,
+                "value": "Medieval"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1045,
+                "value": "Memory"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1030,
+                "value": "Party Game"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 3002,
+                "value": "Deduction"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2967,
+                "value": "Hidden Movement"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2047,
+                "value": "Memory"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2846,
+                "value": "Once-Per-Game Abilities"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2020,
+                "value": "Simultaneous Action Selection"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 8374,
+                "value": "Crowdfunding: Kickstarter"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 22839,
+                "value": "Theme: King Arthur / The Knights of the Round Table / Camelot"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 110914,
+                "value": "Theme: Stained Glass"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 63023,
+                "value": "Manny Trembley"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 75188,
+                "value": "James Van Niekerk"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 63023,
+                "value": "Manny Trembley"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 21765,
+                "value": "Roxley"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 9068,
+                "value": "Broadway Toys LTD"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 34522,
+                "value": "CrowD Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 40244,
+                "value": "Delight"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 42204,
+                "value": "Mirakulus"
+            }
+        ],
+        "status": {
+            "own": 1,
+            "prevowned": 0,
+            "fortrade": 0,
+            "want": 0,
+            "wanttoplay": 0,
+            "wanttobuy": 0,
+            "wishlist": 0,
+            "preordered": 0,
+            "lastmodified": "2026-12-22 08:59:52"
+        }
+    },
+    {
+        "id": 441850,
+        "externalSrc": "https://boardgamegeek.com/boardgame/441850/",
+        "rating": 6.15504,
+        "name": "Echoes of Time",
+        "year": 2025,
+        "backgroundImage": "https://cf.geekdo-images.com/rU_Ce-FjPz26aGxMyHgyag__original/img/nB12Im1PAQUxlmhFjNJu9aqGfHM=/0x0/filters:format(jpeg)/pic8791732.jpg",
+        "thumbnail": "https://cf.geekdo-images.com/rU_Ce-FjPz26aGxMyHgyag__small/img/Fyu_ROcaOPdOSdUt_c9E8AWG8Pk=/fit-in/200x150/filters:strip_icc()/pic8791732.jpg",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "minPlayTime": 30,
+        "maxPlayTime": 60,
+        "playTime": 60,
+        "bestPlayers_raw": [
+            "2"
+        ],
+        "bestPlayers_numeric": [
+            2
+        ],
+        "bestPlayers": "2",
+        "weight_raw": 2.4727,
+        "weight": "Mittel",
+        "caption": "",
+        "tags": [
+            "Card Game",
+            "Hand Management",
+            "Fantasy",
+            "End Game Bonuses",
+            "Animals",
+            "Multi-Use Cards"
+        ],
+        "links": [
+            {
+                "type": "boardgamecategory",
+                "id": 1089,
+                "value": "Animals"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1002,
+                "value": "Card Game"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1010,
+                "value": "Fantasy"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2875,
+                "value": "End Game Bonuses"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2040,
+                "value": "Hand Management"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 3099,
+                "value": "Multi-Use Cards"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 3100,
+                "value": "Tags"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 22783,
+                "value": "Admin: Better Description Needed!"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 70360,
+                "value": "Digital Implementations: Board Game Arena"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 73596,
+                "value": "Digital Implementations: TableTop Simulator Mod (TTS)"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 65774,
+                "value": "Theme: Anthropomorphic Animals"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 457327,
+                "value": "Echoes of Time: Promo Cards"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 481502,
+                "value": "Echoes of Time: The Swarm"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 35418,
+                "value": "Simone Luciani"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 165825,
+                "value": "Roberto Pellei"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 152012,
+                "value": "Giovanni Calore"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 10768,
+                "value": "Cranio Creations"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 267,
+                "value": "999 Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 34522,
+                "value": "CrowD Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 22380,
+                "value": "Feuerland Spiele"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 12540,
+                "value": "Game Harbor"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 5380,
+                "value": "Intrafin Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 33626,
+                "value": "Lucky Duck Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 50478,
+                "value": "Ludofun"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 22609,
+                "value": "テンデイズゲームズ (TendaysGames)"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 41423,
+                "value": "TLAMA games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 30091,
+                "value": "Tranjis Games"
+            }
+        ],
+        "status": {
+            "own": 1,
+            "prevowned": 0,
+            "fortrade": 0,
+            "want": 0,
+            "wanttoplay": 0,
+            "wanttobuy": 0,
+            "wishlist": 0,
+            "preordered": 0,
+            "lastmodified": "2026-12-22 09:00:12"
+        }
+    },
+    {
         "id": 311322,
         "externalSrc": "https://boardgamegeek.com/boardgame/311322/",
-        "rating": 6.14458,
+        "rating": 6.14488,
         "name": "Herd Mentality",
         "year": 2020,
         "backgroundImage": "https://cf.geekdo-images.com/85hYrpSl9Aoh2TgMf4CiDA__original/img/QPcr2EfpZjJzvNGjfQZwRbs-kMo=/0x0/filters:format(png)/pic5509026.png",
@@ -14059,7 +14731,7 @@
     {
         "id": 40398,
         "externalSrc": "https://boardgamegeek.com/boardgame/40398/",
-        "rating": 6.09773,
+        "rating": 6.09933,
         "name": "Monopoly Deal Card Game",
         "year": 2008,
         "backgroundImage": "https://cf.geekdo-images.com/XACkCb3JL0uvF6xOn0lRSg__original/img/BBhxJBuYU2N7oTs1oxfuVsHJ47w=/0x0/filters:format(jpeg)/pic4595026.jpg",
@@ -14076,7 +14748,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.3108,
+        "weight_raw": 1.3116,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -14169,6 +14841,21 @@
             },
             {
                 "type": "boardgameimplementation",
+                "id": 484214,
+                "value": "Monopoly Deal: Fourth Wing"
+            },
+            {
+                "type": "boardgameimplementation",
+                "id": 484213,
+                "value": "Monopoly Deal: Hello Kitty and Friends"
+            },
+            {
+                "type": "boardgameimplementation",
+                "id": 484215,
+                "value": "Monopoly Deal: How the Grinch Stole Christmas!"
+            },
+            {
+                "type": "boardgameimplementation",
                 "id": 469654,
                 "value": "Monopoly Deal: KPop Demon Hunters"
             },
@@ -14181,6 +14868,11 @@
                 "type": "boardgameimplementation",
                 "id": 465961,
                 "value": "Monopoly Deal: No Mercy"
+            },
+            {
+                "type": "boardgameimplementation",
+                "id": 479654,
+                "value": "Monopoly Deal: The Nightmare Before Christmas Card Game"
             },
             {
                 "type": "boardgameimplementation",
@@ -14264,7 +14956,7 @@
     {
         "id": 105593,
         "externalSrc": "https://boardgamegeek.com/boardgame/105593/",
-        "rating": 6.09121,
+        "rating": 6.09051,
         "name": "Cheating Moth",
         "year": 2011,
         "backgroundImage": "https://cf.geekdo-images.com/7w7ht4bmAnu0j-_qgcYPiQ__original/img/C1hf_pbsGvD5HP-N0iHME_HSH1E=/0x0/filters:format(jpeg)/pic2220182.jpg",
@@ -14281,7 +14973,7 @@
             5
         ],
         "bestPlayers": "5",
-        "weight_raw": 1.1576,
+        "weight_raw": 1.1559,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -14421,7 +15113,7 @@
     {
         "id": 343282,
         "externalSrc": "https://boardgamegeek.com/boardgame/343282/",
-        "rating": 5.9103,
+        "rating": 5.91156,
         "name": "Exploding Kittens: Recipes for Disaster",
         "year": 2021,
         "backgroundImage": "https://cf.geekdo-images.com/lYZlmPP7QOfNMFTpGrzlyA__original/img/Jnhxt6gFn2Cmfy4nitWkF8ITX2k=/0x0/filters:format(jpeg)/pic6305895.jpg",
@@ -14572,7 +15264,7 @@
     {
         "id": 414107,
         "externalSrc": "https://boardgamegeek.com/boardgame/414107/",
-        "rating": 5.83537,
+        "rating": 5.83646,
         "name": "Ratjack",
         "year": 2024,
         "backgroundImage": "https://cf.geekdo-images.com/S2r-rQ7LD7vO1A0-jj6mGA__original/img/g8LrApR7w3V2jJDuHJP3i84dfPA=/0x0/filters:format(png)/pic8267854.png",
@@ -14724,9 +15416,154 @@
         }
     },
     {
+        "id": 382158,
+        "externalSrc": "https://boardgamegeek.com/boardgame/382158/",
+        "rating": 5.79891,
+        "name": "Almighty",
+        "year": 2026,
+        "backgroundImage": "https://cf.geekdo-images.com/ZAQzUeNiRNmWJqA0uU3RCQ__original/img/xqKKoQxQjwuRPI33bZHxFnYH7rg=/0x0/filters:format(png)/pic9033470.png",
+        "thumbnail": "https://cf.geekdo-images.com/ZAQzUeNiRNmWJqA0uU3RCQ__small/img/mJgjXt6fWnltfPTL-iTiZdjbk9w=/fit-in/200x150/filters:strip_icc()/pic9033470.png",
+        "minPlayers": 1,
+        "maxPlayers": 4,
+        "minPlayTime": 60,
+        "maxPlayTime": 90,
+        "playTime": 90,
+        "bestPlayers_raw": [
+            "4"
+        ],
+        "bestPlayers_numeric": [
+            4
+        ],
+        "bestPlayers": "4",
+        "weight_raw": 2.4615,
+        "weight": "Mittel",
+        "caption": "",
+        "tags": [
+            "Hand Management",
+            "Take That",
+            "Variable Player Powers",
+            "Fantasy",
+            "Solo / Solitaire Game",
+            "End Game Bonuses"
+        ],
+        "links": [
+            {
+                "type": "boardgamecategory",
+                "id": 1050,
+                "value": "Ancient"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1010,
+                "value": "Fantasy"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1079,
+                "value": "Humor"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1082,
+                "value": "Mythology"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1036,
+                "value": "Prehistoric"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1115,
+                "value": "Religious"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2080,
+                "value": "Area Majority / Influence"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2875,
+                "value": "End Game Bonuses"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2040,
+                "value": "Hand Management"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2819,
+                "value": "Solo / Solitaire Game"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2686,
+                "value": "Take That"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2015,
+                "value": "Variable Player Powers"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 8374,
+                "value": "Crowdfunding: Kickstarter"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 472358,
+                "value": "Almighty: Maniacs & Monsters"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 483250,
+                "value": "Almighty: Deluxe Metal Lightning Bolts"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484264,
+                "value": "Almighty: Great Gobgu Promo"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 133336,
+                "value": "Kevin Privalle"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 102087,
+                "value": "Malachi Ray Rempen"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 102087,
+                "value": "Malachi Ray Rempen"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 44842,
+                "value": "Keen Bean Studio"
+            }
+        ],
+        "status": {
+            "own": 1,
+            "prevowned": 0,
+            "fortrade": 0,
+            "want": 0,
+            "wanttoplay": 0,
+            "wanttobuy": 0,
+            "wishlist": 0,
+            "preordered": 0,
+            "lastmodified": "2026-11-19 05:20:54"
+        }
+    },
+    {
         "id": 331685,
         "externalSrc": "https://boardgamegeek.com/boardgame/331685/",
-        "rating": 5.69579,
+        "rating": 5.70388,
         "name": "Hit the Silk!",
         "year": 2021,
         "backgroundImage": "https://cf.geekdo-images.com/uu3_la80Rx6TiuDtEpXO9A__original/img/FxCrJrezkX5E_oUWVS7J4GJi0Tg=/0x0/filters:format(jpeg)/pic6433684.jpg",
@@ -14743,7 +15580,7 @@
             5
         ],
         "bestPlayers": "5",
-        "weight_raw": 1.8889,
+        "weight_raw": 2,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -14871,7 +15708,7 @@
     {
         "id": 1927,
         "externalSrc": "https://boardgamegeek.com/boardgame/1927/",
-        "rating": 5.69122,
+        "rating": 5.69067,
         "name": "Munchkin",
         "year": 2001,
         "backgroundImage": "https://cf.geekdo-images.com/J-ts3MW0UhDzs621TR6cog__original/img/FbqPPCilgZKND2xmhWJgkfjZiYE=/0x0/filters:format(jpeg)/pic1871016.jpg",
@@ -14888,7 +15725,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.818,
+        "weight_raw": 1.8177,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -14897,7 +15734,7 @@
             "Take That",
             "Variable Player Powers",
             "Fantasy",
-            "Fighting"
+            "Dice Rolling"
         ],
         "links": [
             {
@@ -14919,6 +15756,11 @@
                 "type": "boardgamecategory",
                 "id": 1079,
                 "value": "Humor"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2072,
+                "value": "Dice Rolling"
             },
             {
                 "type": "boardgamemechanic",
@@ -16531,7 +17373,7 @@
     {
         "id": 130592,
         "externalSrc": "https://boardgamegeek.com/boardgame/130592/",
-        "rating": 5.66478,
+        "rating": 5.66491,
         "name": "Clue",
         "year": 2012,
         "backgroundImage": "https://cf.geekdo-images.com/5NJKy5K9c0tyCTnTWFekeQ__original/img/RlWgyKfLDdxIErDCmtFmogfvxoU=/0x0/filters:format(png)/pic3181978.png",
@@ -16654,149 +17496,9 @@
         }
     },
     {
-        "id": 382158,
-        "externalSrc": "https://boardgamegeek.com/boardgame/382158/",
-        "rating": 5.66168,
-        "name": "Almighty",
-        "year": 2026,
-        "backgroundImage": "https://cf.geekdo-images.com/ZAQzUeNiRNmWJqA0uU3RCQ__original/img/xqKKoQxQjwuRPI33bZHxFnYH7rg=/0x0/filters:format(png)/pic9033470.png",
-        "thumbnail": "https://cf.geekdo-images.com/ZAQzUeNiRNmWJqA0uU3RCQ__small/img/mJgjXt6fWnltfPTL-iTiZdjbk9w=/fit-in/200x150/filters:strip_icc()/pic9033470.png",
-        "minPlayers": 1,
-        "maxPlayers": 4,
-        "minPlayTime": 60,
-        "maxPlayTime": 90,
-        "playTime": 90,
-        "bestPlayers_raw": [
-            "4"
-        ],
-        "bestPlayers_numeric": [
-            4
-        ],
-        "bestPlayers": "4",
-        "weight_raw": 2.6667,
-        "weight": "Komplex",
-        "caption": "",
-        "tags": [
-            "Hand Management",
-            "Take That",
-            "Variable Player Powers",
-            "Fantasy",
-            "Solo / Solitaire Game",
-            "End Game Bonuses"
-        ],
-        "links": [
-            {
-                "type": "boardgamecategory",
-                "id": 1050,
-                "value": "Ancient"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1010,
-                "value": "Fantasy"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1079,
-                "value": "Humor"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1082,
-                "value": "Mythology"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1036,
-                "value": "Prehistoric"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1115,
-                "value": "Religious"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2080,
-                "value": "Area Majority / Influence"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2875,
-                "value": "End Game Bonuses"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2040,
-                "value": "Hand Management"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2819,
-                "value": "Solo / Solitaire Game"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2686,
-                "value": "Take That"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2015,
-                "value": "Variable Player Powers"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 22184,
-                "value": "Admin: Upcoming Releases"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 8374,
-                "value": "Crowdfunding: Kickstarter"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 472358,
-                "value": "Almighty: Maniacs & Monsters"
-            },
-            {
-                "type": "boardgamedesigner",
-                "id": 133336,
-                "value": "Kevin Privalle"
-            },
-            {
-                "type": "boardgamedesigner",
-                "id": 102087,
-                "value": "Malachi Ray Rempen"
-            },
-            {
-                "type": "boardgameartist",
-                "id": 102087,
-                "value": "Malachi Ray Rempen"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 44842,
-                "value": "Keen Bean Studio"
-            }
-        ],
-        "status": {
-            "own": 1,
-            "prevowned": 0,
-            "fortrade": 0,
-            "want": 0,
-            "wanttoplay": 0,
-            "wanttobuy": 0,
-            "wishlist": 0,
-            "preordered": 0,
-            "lastmodified": "2026-11-19 05:20:54"
-        }
-    },
-    {
         "id": 465286,
         "externalSrc": "https://boardgamegeek.com/boardgame/465286/",
-        "rating": 5.62944,
+        "rating": 5.65001,
         "name": "Trash Poker",
         "year": 2026,
         "backgroundImage": "https://cf.geekdo-images.com/ZQBBDjGY43KFR9Uf2iYgew__original/img/iMZexAk70m3OuSebmdHBphGRXck=/0x0/filters:format(png)/pic9428553.png",
@@ -16821,8 +17523,8 @@
             "Hand Management",
             "Set Collection",
             "Solo / Solitaire Game",
-            "Open Drafting",
-            "End Game Bonuses"
+            "End Game Bonuses",
+            "Open Drafting"
         ],
         "links": [
             {
@@ -16917,6 +17619,11 @@
             },
             {
                 "type": "boardgamepublisher",
+                "id": 8923,
+                "value": "IELLO"
+            },
+            {
+                "type": "boardgamepublisher",
                 "id": 32591,
                 "value": "MeepleBR"
             }
@@ -16936,7 +17643,7 @@
     {
         "id": 360177,
         "externalSrc": "https://boardgamegeek.com/boardgame/360177/",
-        "rating": 5.51486,
+        "rating": 5.51438,
         "name": "Future Me Problems",
         "year": 2022,
         "backgroundImage": "https://cf.geekdo-images.com/d1evrGCQD5MZG3J5v3c2fg__original/img/BqslDqeg0AU2cNnjZ5B75q0xb2s=/0x0/filters:format(jpeg)/pic6793443.jpg",
@@ -17042,7 +17749,7 @@
     {
         "id": 2223,
         "externalSrc": "https://boardgamegeek.com/boardgame/2223/",
-        "rating": 5.35834,
+        "rating": 5.35822,
         "name": "UNO",
         "year": 1971,
         "backgroundImage": "https://cf.geekdo-images.com/-DHiHBBSnvaLu0Do8CIykQ__original/img/fRfoyWezpQsumExNKVxf1cwtJfg=/0x0/filters:format(jpeg)/pic8204165.jpg",
@@ -17061,7 +17768,7 @@
             6
         ],
         "bestPlayers": "4-6",
-        "weight_raw": 1.0995,
+        "weight_raw": 1.099,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -17309,6 +18016,11 @@
                 "value": "UNO: Add-On Packs! - Swap Pack"
             },
             {
+                "type": "boardgameaccessory",
+                "id": 483551,
+                "value": "UNO: Championship Series Card Shuffler"
+            },
+            {
                 "type": "boardgameintegration",
                 "id": 322965,
                 "value": "Contarlos"
@@ -17352,6 +18064,11 @@
                 "type": "boardgamecompilation",
                 "id": 349555,
                 "value": "UNO Stacko Travel Size Bonus Pak"
+            },
+            {
+                "type": "boardgamecompilation",
+                "id": 484566,
+                "value": "UNO: Add-On Packs! - Storage Tin"
             },
             {
                 "type": "boardgameimplementation",
@@ -17535,6 +18252,11 @@
             },
             {
                 "type": "boardgameimplementation",
+                "id": 484886,
+                "value": "UNO: DUO"
+            },
+            {
+                "type": "boardgameimplementation",
                 "id": 451353,
                 "value": "UNO: Jurassic World Dominion"
             },
@@ -17607,6 +18329,11 @@
                 "type": "boardgameartist",
                 "id": 52757,
                 "value": "Orlando Villagran"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 4,
+                "value": "(Self-Published)"
             },
             {
                 "type": "boardgamepublisher",

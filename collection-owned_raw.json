@@ -1,8 +1,8 @@
 {
     "items": {
-        "totalitems": 63,
+        "totalitems": 66,
         "termsofuse": "https://boardgamegeek.com/xmlapi/termsofuse",
-        "pubdate": "Thu, 19 Nov 2026 11:23:33 +0000",
+        "pubdate": "Tue, 22 Dec 2026 15:02:39 +0000",
         "item": [
             {
                 "objecttype": "thing",
@@ -89,8 +89,8 @@
                     "sortindex": 1
                 },
                 "yearpublished": 2024,
-                "image": "https://cf.geekdo-images.com/bY5Bpy4fnoq1Nwj1C7dHbA__original/img/476qZ3wAHdl3_eIwaVi7BtPIseE=/0x0/filters:format(png)/pic9926454.png",
-                "thumbnail": "https://cf.geekdo-images.com/bY5Bpy4fnoq1Nwj1C7dHbA__small/img/kdet5soH_r7fScoWlaJOHP-KC2A=/fit-in/200x150/filters:strip_icc()/pic9926454.png",
+                "image": "https://cf.geekdo-images.com/g9TlY_e-lRG2HsXOsBMG4w__original/img/IubBqrzKhQbb0jgjeeyYqf-9oOM=/0x0/filters:format(png)/pic9944474.png",
+                "thumbnail": "https://cf.geekdo-images.com/g9TlY_e-lRG2HsXOsBMG4w__small/img/0oOas7_3si5VYdxPvn5dGhkWE08=/fit-in/200x150/filters:strip_icc()/pic9944474.png",
                 "status": {
                     "own": 1,
                     "prevowned": 0,
@@ -431,6 +431,31 @@
             },
             {
                 "objecttype": "thing",
+                "objectid": 437581,
+                "subtype": "boardgame",
+                "collid": 152896213,
+                "name": {
+                    "_": "La Cuenta",
+                    "sortindex": 4
+                },
+                "yearpublished": 2025,
+                "image": "https://cf.geekdo-images.com/LJ-bH8ZCrVUZpwEhzjdE-Q__original/img/vplwH-lS7OGvzalcvQH8EqFbVZk=/0x0/filters:format(png)/pic8660315.png",
+                "thumbnail": "https://cf.geekdo-images.com/LJ-bH8ZCrVUZpwEhzjdE-Q__small/img/vcG7EyO10LjjtxlZuLL0SgkEijU=/fit-in/200x150/filters:strip_icc()/pic8660315.png",
+                "status": {
+                    "own": 1,
+                    "prevowned": 0,
+                    "fortrade": 0,
+                    "want": 0,
+                    "wanttoplay": 0,
+                    "wanttobuy": 0,
+                    "wishlist": 0,
+                    "preordered": 0,
+                    "lastmodified": "2026-12-22 09:00:29"
+                },
+                "numplays": 0
+            },
+            {
+                "objecttype": "thing",
                 "objectid": 334986,
                 "subtype": "boardgame",
                 "collid": 139036689,
@@ -506,6 +531,31 @@
             },
             {
                 "objecttype": "thing",
+                "objectid": 441850,
+                "subtype": "boardgame",
+                "collid": 137216780,
+                "name": {
+                    "_": "Echoes of Time",
+                    "sortindex": 1
+                },
+                "yearpublished": 2025,
+                "image": "https://cf.geekdo-images.com/rU_Ce-FjPz26aGxMyHgyag__original/img/nB12Im1PAQUxlmhFjNJu9aqGfHM=/0x0/filters:format(jpeg)/pic8791732.jpg",
+                "thumbnail": "https://cf.geekdo-images.com/rU_Ce-FjPz26aGxMyHgyag__small/img/Fyu_ROcaOPdOSdUt_c9E8AWG8Pk=/fit-in/200x150/filters:strip_icc()/pic8791732.jpg",
+                "status": {
+                    "own": 1,
+                    "prevowned": 0,
+                    "fortrade": 0,
+                    "want": 0,
+                    "wanttoplay": 0,
+                    "wanttobuy": 0,
+                    "wishlist": 0,
+                    "preordered": 0,
+                    "lastmodified": "2026-12-22 09:00:12"
+                },
+                "numplays": 0
+            },
+            {
+                "objecttype": "thing",
                 "objectid": 199792,
                 "subtype": "boardgame",
                 "collid": 139021368,
@@ -526,6 +576,31 @@
                     "wishlist": 0,
                     "preordered": 0,
                     "lastmodified": "2025-11-25 04:28:26"
+                },
+                "numplays": 0
+            },
+            {
+                "objecttype": "thing",
+                "objectid": 434172,
+                "subtype": "boardgame",
+                "collid": 146491243,
+                "name": {
+                    "_": "Excalibur",
+                    "sortindex": 1
+                },
+                "yearpublished": 2026,
+                "image": "https://cf.geekdo-images.com/CKNRCpGY0SwKG-W3Dw4WAQ__original/img/4r65BHX_xKwPJkveHKjfxoVJ1EI=/0x0/filters:format(png)/pic8922385.png",
+                "thumbnail": "https://cf.geekdo-images.com/CKNRCpGY0SwKG-W3Dw4WAQ__small/img/CarGoRM9TR8ptwyVDN3chIV27kc=/fit-in/200x150/filters:strip_icc()/pic8922385.png",
+                "status": {
+                    "own": 1,
+                    "prevowned": 0,
+                    "fortrade": 0,
+                    "want": 0,
+                    "wanttoplay": 0,
+                    "wanttobuy": 0,
+                    "wishlist": 0,
+                    "preordered": 0,
+                    "lastmodified": "2026-12-22 08:59:52"
                 },
                 "numplays": 0
             },
