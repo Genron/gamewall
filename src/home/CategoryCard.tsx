@@ -1,9 +1,10 @@
-import {Item} from "../game.types";
+import {Item} from "../collection/types";
 import {Card, CardMedia} from "@rmwc/card";
 import {Badge, BadgeAnchor, CardActions, CardPrimaryAction, Chip, ChipSet} from "rmwc";
 import {Typography} from "@rmwc/typography";
 import React from "react";
-import {IsNew, IsPreordered} from "./SortingFactory";
+import {getPlayerRecommendation, getPlayTimeRecommendation} from "../collection/formatGame";
+import {IsNew, IsPreordered} from "./gameFilters";
 
 export function CategoryCard({item, w}: { item: Item, w: number }) {
   const Card = w < 500 ? (
@@ -59,20 +60,6 @@ function ReducedCard({item}: { item: Item }) {
       </CardPrimaryAction>
     </Card>
   );
-}
-
-export function getPlayerRecommendation(item: Item) {
-  if (item.minPlayers === item.maxPlayers) {
-    return item.minPlayers;
-  }
-  return `${item.minPlayers}-${item.maxPlayers} (${item.bestPlayers})`;
-}
-
-export function getPlayTimeRecommendation(item: Item) {
-  if (item.minPlayTime === item.maxPlayTime) {
-    return `${item.playTime}'`;
-  }
-  return `${item.minPlayTime}-${item.maxPlayTime}'`;
 }
 
 function DetailedCard({item}: { item: Item }) {

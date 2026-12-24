@@ -1,5 +1,5 @@
 import React from 'react';
-import {Collection, Links} from "../game.types";
+import {Collection, Links} from "../collection/types";
 import {Filters, OptionFilters} from "./Filters";
 import {Category} from "./Category";
 import {
@@ -11,19 +11,12 @@ import {
   selectSocialDeductionGames,
   selectSoloAndCoOpGames,
   SortByOptions
-} from "./SortingFactory";
-import {useCollectionContext, useLinksContext} from "../Context";
+} from "./gameFilters";
 
-export function Home() {
-  const items: Collection = useCollectionContext();
-  const links: Links = useLinksContext();
+export function Home({items, links}: {items: Collection; links: Links}) {
   const options: Options = Object.entries(links)
-    .filter(([_, value]) => value > 4)
-    .map(([key, value]) => ({
-      value: key,
-      label: key, // todo: fix value calculation
-    }));
-  console.log(options);
+    .filter(([, count]) => count > 4)
+    .map(([key]) => ({value: key, label: key}));
 
   return (
     <>
@@ -55,10 +48,7 @@ export function Home() {
         title={'Deduktion'}
         items={selectSocialDeductionGames(items)}
       />
-      <OptionFilters
-        options={options}
-        items={items}
-      />
+      {options.length > 0 && <OptionFilters options={options} items={items}/>}
     </>
   );
 }
