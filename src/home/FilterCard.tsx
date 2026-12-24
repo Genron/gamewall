@@ -1,10 +1,11 @@
-import {Item} from "../game.types";
+import {Item} from "../collection/types";
 import {Card, CardMedia} from "@rmwc/card";
 import {Badge, BadgeAnchor, CardPrimaryAction} from "rmwc";
 import {Typography} from "@rmwc/typography";
 import React from "react";
-import {BadgeStyles, getPlayerRecommendation, getPlayTimeRecommendation} from "./CategoryCard";
-import {IsNew, IsPreordered} from "./SortingFactory";
+import {BadgeStyles} from "./CategoryCard";
+import {getPlayerRecommendation, getPlayTimeRecommendation} from "../collection/formatGame";
+import {IsNew, IsPreordered} from "./gameFilters";
 
 export function FilterCard({index, item, w}: { index: number; item: Item; w: number; }) {
   const Card = w < 900 ? (

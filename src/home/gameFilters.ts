@@ -1,4 +1,4 @@
-import {Item} from "../game.types";
+import {Item} from "../collection/types";
 
 export enum SortBy {
   GlobalRating = 'Beste Bewertung',

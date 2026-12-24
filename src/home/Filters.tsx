@@ -1,10 +1,10 @@
-import {Item} from "../game.types";
+import {Item} from "../collection/types";
 import React, {useLayoutEffect, useRef, useState} from "react";
 import {Grid, GridCell} from "@rmwc/grid";
 import {Typography} from "@rmwc/typography";
 import {Chip, ChipSet, GridRow, MenuItem, SimpleMenu} from "rmwc";
 import {FilterCard} from "./FilterCard";
-import {Option, Options, SortBy, SortingFactory} from "./SortingFactory";
+import {Option, Options, SortBy, SortingFactory} from "./gameFilters";
 
 export const OptionFilters = ({options, items}: { options: Options; items: Item[]; }) => {
   const [width, setWidth] = useState(0);
@@ -20,7 +20,7 @@ export const OptionFilters = ({options, items}: { options: Options; items: Item[
 
   const sortedItems = SortingFactory.get(selected)(items);
 
-  const sorted = options.sort((o1) => o1 === selected ? -1 : 1);
+  const sorted = [selected, ...options.filter(option => option.value !== selected.value)];
 
   return (
     <React.Fragment>
@@ -57,7 +57,7 @@ export const OptionFilters = ({options, items}: { options: Options; items: Item[
               width: `${Math.max(width, width * (sortedItems.length / 3) * getFilterFactor(width))}px`,
             }}>
             {sortedItems.map((item, i) => (
-              <GridCell key={i} span={1}>
+              <GridCell key={item.id} span={1}>
                 <FilterCard index={i + 1} item={item} w={width}/>
               </GridCell>
             ))}
@@ -83,7 +83,9 @@ export const Filters = ({options, items}: { options: SortBy[][]; items: Item[]; 
 
   const sortedItems = SortingFactory.get(selected)(items);
 
-  const sorted = options.map(optionGroup => [...optionGroup].sort((o1) => o1 === selected ? -1 : 1));
+  const sorted = options.map(group => group.includes(selected)
+    ? [selected, ...group.filter(option => option !== selected)]
+    : group);
 
   return (
     <React.Fragment>
@@ -138,7 +140,7 @@ export const Filters = ({options, items}: { options: SortBy[][]; items: Item[]; 
               width: `${Math.max(width, width * (sortedItems.length / 3) * getFilterFactor(width))}px`,
             }}>
             {sortedItems.map((item, i) => (
-              <GridCell key={i} span={1}>
+              <GridCell key={item.id} span={1}>
                 <FilterCard index={i + 1} item={item} w={width}/>
               </GridCell>
             ))}

@@ -1,4 +1,4 @@
-import {Item} from "../game.types";
+import {Item} from "../collection/types";
 import React, {useLayoutEffect, useRef, useState} from "react";
 import {Grid, GridCell} from "@rmwc/grid";
 import {Typography} from "@rmwc/typography";
@@ -33,8 +33,8 @@ export const Category = ({title, items}: { title: string; items: Item[]; }) => {
               gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`,
               width: `${width * items.length * getFactor(width)}px`,
             }}>
-            {items.map((item, i) => (
-              <GridCell key={i} span={1}>
+            {items.map((item) => (
+              <GridCell key={item.id} span={1}>
                 <CategoryCard item={item} w={width}/>
               </GridCell>
             ))}

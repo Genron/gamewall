@@ -27,7 +27,7 @@ export function Header({
             </TopAppBarTitle>
           </TopAppBarSection>
           <TopAppBarSection alignEnd>
-            <TopAppBarNavigationIcon onClick={onSearch} icon={'search'}/>
+            <TopAppBarNavigationIcon aria-label="Suche" onClick={onSearch} icon={'search'}/>
           </TopAppBarSection>
         </TopAppBarRow>
       </TopAppBar>
