@@ -1,14 +1,14 @@
 {
   "files": {
-    "main.css": "/gamewall/static/css/main.db5da4fe.css",
-    "main.js": "/gamewall/static/js/main.718adea2.js",
+    "main.css": "/gamewall/static/css/main.094059e3.css",
+    "main.js": "/gamewall/static/js/main.70cf35bf.js",
     "static/media/powered-by-bgg-rgb.svg": "/gamewall/static/media/powered-by-bgg-rgb.a7f839ef1c7ebc11eeb858697b58593c.svg",
     "index.html": "/gamewall/index.html",
-    "main.db5da4fe.css.map": "/gamewall/static/css/main.db5da4fe.css.map",
-    "main.718adea2.js.map": "/gamewall/static/js/main.718adea2.js.map"
+    "main.094059e3.css.map": "/gamewall/static/css/main.094059e3.css.map",
+    "main.70cf35bf.js.map": "/gamewall/static/js/main.70cf35bf.js.map"
   },
   "entrypoints": [
-    "static/css/main.db5da4fe.css",
-    "static/js/main.718adea2.js"
+    "static/css/main.094059e3.css",
+    "static/js/main.70cf35bf.js"
   ]
 }
