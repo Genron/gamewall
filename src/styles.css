@@ -266,3 +266,9 @@ ul li {
     color: #747790 !important;
     opacity: 1 !important;
 }
+
+.app__gallery-link {
+    color: inherit;
+    text-underline-offset: 0.2em;
+    margin-inline-end: 0.5rem;
+}

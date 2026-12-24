@@ -11,11 +11,13 @@ import {Link} from "react-router-dom";
 import logo from './powered-by-bgg-rgb.svg';
 
 interface HeaderProps {
+  showPrototype: boolean;
   onSearch: (evt: React.SyntheticEvent<HTMLElement>) => void;
 }
 
 export function Header({
                          onSearch,
+                         showPrototype,
                        }: HeaderProps) {
   return (
     <>
@@ -27,6 +29,9 @@ export function Header({
             </TopAppBarTitle>
           </TopAppBarSection>
           <TopAppBarSection alignEnd>
+            <Link className="app__gallery-link" to={showPrototype ? "/" : "/?ansicht=3d"}>
+              {showPrototype ? "Sammlung" : "3D-Galerie"}
+            </Link>
             <TopAppBarNavigationIcon aria-label="Suche" onClick={onSearch} icon={'search'}/>
           </TopAppBarSection>
         </TopAppBarRow>

@@ -1,0 +1,215 @@
+.gallery-prototype {
+    --gallery-ink: #3e3125;
+    --gallery-border: #c6b39c;
+    --gallery-paper: #fbf5ea;
+    padding: 0.65rem clamp(0.45rem, 1.6vw, 1.5rem) 0.8rem;
+    margin: 0 auto;
+    color: var(--gallery-ink);
+}
+
+.gallery-prototype__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.55rem;
+}
+
+.gallery-prototype__heading h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.4vw, 2.1rem);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+}
+
+.gallery-prototype__shelves,
+.gallery-prototype__games ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.gallery-prototype .mdc-button {
+    --mdc-theme-primary: #6f461f;
+    --mdc-theme-on-primary: #fff8ec;
+    min-width: 0;
+    height: auto;
+    min-height: 2.4rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 1.25rem;
+    line-height: 1.25;
+    white-space: normal;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.gallery-prototype .mdc-button--outlined:not(:disabled) {
+    border-color: var(--gallery-border);
+}
+
+.gallery-prototype__frame {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--gallery-border);
+    border-radius: 1.25rem;
+    background: #e6dccb;
+}
+
+.gallery-prototype__stage {
+    position: relative;
+    height: max(24rem, calc(100vh - 11rem));
+    height: max(24rem, calc(100dvh - 11rem));
+    outline-offset: -4px;
+}
+
+.gallery-prototype__canvas {
+    position: absolute;
+    inset: 0;
+}
+
+.gallery-prototype__canvas canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: pan-y;
+}
+
+.gallery-prototype__covers {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.gallery-prototype__covers--foreground {
+    z-index: 1;
+}
+
+.gallery-prototype__cover {
+    display: block;
+    width: 300px;
+    height: 300px;
+    max-width: none;
+    backface-visibility: hidden;
+    background: #e9d5bc;
+    pointer-events: none !important;
+}
+
+.gallery-prototype__detail {
+    position: absolute;
+    z-index: 2;
+    right: clamp(0.7rem, 2vw, 1.5rem);
+    bottom: clamp(0.7rem, 2vw, 1.5rem);
+    width: min(23%, 18rem);
+    padding: clamp(0.8rem, 1.8vw, 1.35rem);
+    box-sizing: border-box;
+    background: var(--gallery-paper);
+    border: 1px solid var(--gallery-border);
+    border-radius: 1rem;
+    box-shadow: 0 10px 30px #42301c32;
+}
+
+.gallery-prototype__detail h2 {
+    margin: 0;
+    font-size: 1.15rem;
+    letter-spacing: -0.015em;
+}
+
+.gallery-prototype__detail dl {
+    margin: 0.8rem 0 1rem;
+}
+
+.gallery-prototype__detail dl div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.6rem;
+    border-top: 1px solid #ded0bb;
+    padding-top: 0.35rem;
+    margin-top: 0.35rem;
+    font-size: 0.88rem;
+}
+
+.gallery-prototype__detail dd {
+    font-weight: 600;
+    margin: 0;
+}
+
+.gallery-prototype__controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1.2rem);
+    padding: 0.3rem 0;
+}
+
+.gallery-prototype__controls p {
+    margin: 0;
+    text-align: center;
+    font-size: 0.86rem;
+}
+
+.gallery-prototype__games {
+    border-top: 1px solid var(--gallery-border);
+    padding-top: 0.45rem;
+}
+
+.gallery-prototype__games summary {
+    width: fit-content;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.gallery-prototype__player-row h2 {
+    margin: 0.7rem 0 0;
+    font-size: 0.9rem;
+}
+
+.gallery-prototype__games ul {
+    list-style: none;
+    margin: 0.65rem 0 0;
+    padding: 0;
+    max-width: none;
+}
+
+.gallery-prototype__frame--fallback .gallery-prototype__stage {
+    height: auto;
+    padding: 1rem;
+}
+
+.gallery-prototype__frame--fallback .gallery-prototype__detail {
+    position: static;
+    width: auto;
+    margin: 0 1rem 1rem;
+}
+
+@media (max-width: 52rem) {
+    .gallery-prototype__stage {
+        height: max(23rem, calc(100vh - 11.5rem));
+        height: max(23rem, calc(100dvh - 11.5rem));
+    }
+
+    .gallery-prototype__detail {
+        right: 0.45rem;
+        bottom: 0.45rem;
+        left: 0.45rem;
+        width: auto;
+    }
+
+    .gallery-prototype__detail dl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 0.9rem;
+        margin: 0.4rem 0 0.55rem;
+    }
+
+    .gallery-prototype__detail dl div {
+        border: 0;
+        margin: 0;
+        padding: 0;
+    }
+}
