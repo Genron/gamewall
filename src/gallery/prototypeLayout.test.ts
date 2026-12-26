@@ -1,5 +1,5 @@
 import type {Collection, Item} from '../collection/types';
-import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, planPrototypeShelves, rack, rackHeight, rackWidth, shelfRingRadius, shortestTurn, slotKey, slotPosition} from './prototypeLayout';
+import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, planPrototypeShelves, rack, rackHeight, rackWidth, shelfRingRadius, shortestTurn, slotKey, slotPosition} from './prototypeLayout';
 
 const collection: Collection = require('../../public/gamewall.json');
 
@@ -24,23 +24,45 @@ test.each([0.56, 1.75])('zooms in as the ring grows at aspect ratio %f', aspect 
   const original = cameraFieldOfView(aspect, rack.radius, 3);
   const expanded = cameraFieldOfView(aspect, shelfRingRadius(Array(14).fill({columns: 3})), 3);
   expect(expanded.browse).toBeLessThan(original.browse);
-  expect(expanded.browse).toBeGreaterThan(expanded.detail);
-  expect(expanded.detail).toBe(original.detail);
+  expect(expanded.detail).toBeLessThanOrEqual(original.detail);
 });
 
-test('frames the full rack on portrait screens and narrows the view for the pedestal', () => {
-  const portrait = cameraFieldOfView(0.56, rack.radius, 5);
-  const landscape = cameraFieldOfView(1.75, rack.radius, 5);
-  expect(portrait.browse).toBeGreaterThan(landscape.browse);
-  expect(portrait.detail).toBeLessThan(portrait.browse);
-  expect(landscape.detail).toBeLessThan(landscape.browse);
-});
-
-test('widens the portrait view for a wide shelf without changing the detail view', () => {
+test('widens the portrait browse view for a wide shelf', () => {
   const narrow = cameraFieldOfView(0.56, rack.radius, 1);
   const wide = cameraFieldOfView(0.56, rack.radius, 5);
   expect(wide.browse).toBeGreaterThan(narrow.browse);
-  expect(wide.detail).toBe(narrow.detail);
+});
+
+test.each([0.46, 0.56, 1.55, 1.86])('keeps the main shelf, box and pedestal in the detail frame at aspect ratio %f', aspect => {
+  const columns = 5;
+  const {height, distance, pitch} = detailCamera;
+  const scale = Math.tan(cameraFieldOfView(aspect, rack.radius, columns).detail * Math.PI / 360);
+  function expectInFrame(x: number, y: number, depth: number) {
+    const cameraY = (y - height) * Math.cos(pitch) - depth * Math.sin(pitch);
+    const cameraDepth = depth * Math.cos(pitch) + (y - height) * Math.sin(pitch);
+    expect(Math.abs(x) / (cameraDepth * scale * aspect)).toBeLessThan(0.97);
+    expect(Math.abs(cameraY) / (cameraDepth * scale)).toBeLessThan(0.97);
+  }
+  const shelfDepth = rack.radius + distance;
+  const shelfHalfWidth = rackWidth(columns) / 2;
+  expectInFrame(shelfHalfWidth, rackHeight() + 0.01, shelfDepth);
+  expectInFrame(shelfHalfWidth, 0, shelfDepth);
+  expectInFrame(0, 0, distance - pedestal.radius);
+  expectInFrame(pedestal.radius, pedestal.height, distance);
+  const enlargedSide = boxSize.longEdge * detailBox.scale;
+  const enlargedDepth = boxSize.depth * detailBox.scale;
+  const halfWidth = (enlargedSide * Math.cos(detailBox.yaw) + enlargedDepth * Math.abs(Math.sin(detailBox.yaw))) / 2;
+  const halfDepth = (enlargedDepth * Math.cos(detailBox.yaw) + enlargedSide * Math.abs(Math.sin(detailBox.yaw))) / 2;
+  expectInFrame(halfWidth, pedestal.height + enlargedSide, distance - halfDepth);
+  expectInFrame(halfWidth, pedestal.height, distance - halfDepth);
+});
+
+test('adds room for wide neighboring shelves on desktop without shrinking the portrait subject', () => {
+  const neighbors = [{angle: -0.92, columns: 5}, {angle: 0.79, columns: 4}];
+  const desktop = cameraFieldOfView(1.75, rack.radius, 2);
+  const portrait = cameraFieldOfView(0.56, rack.radius, 2);
+  expect(cameraFieldOfView(1.75, rack.radius, 2, neighbors).detail).toBeGreaterThan(desktop.detail);
+  expect(cameraFieldOfView(0.56, rack.radius, 2, neighbors).detail).toBe(portrait.detail);
 });
 
 function game(id: number, name: string, maxPlayers: number): Item {

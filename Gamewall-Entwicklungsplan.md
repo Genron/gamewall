@@ -89,6 +89,30 @@ Regale eines Bereichs stehen nebeneinander. Innerhalb des Bereichs folgen die be
 - Die statische Website mit dem vorhandenen Veröffentlichungsprozess bauen. Unter dem Basispfad `/gamewall/` prüfen, ob Cover, Modelle und Skripte laden.
 - Auf GitHub Pages veröffentlichen und die zentralen Abläufe auf der bereitgestellten Seite erneut testen. Den letzten funktionierenden Stand als Rücksprungpunkt festhalten.
 
+## Visuelle Ausarbeitung nach dem 3D-Prototyp
+
+Für diese Etappe ist der [dokumentierte 3D-Prototyp](./Gamewall-Prototyp-Stand.md) der Ausgangspunkt. Die Gestaltung orientiert sich an der [Designreferenz](./Gamewall-Designreferenz.png). Der erste Durchgang übernimmt die bestehende Fachaufteilung mit vier Ebenen und einer je Regal von der Belegung abhängigen Spaltenzahl.
+
+| Schritt | Arbeiten | Abnahme |
+| --- | --- | --- |
+| 1. Raum, Regale und Podest | Weichgezeichnetes Gartenpanorama hinter bodentiefen Fensterrahmen, matter Boden mit eingelegtem Ring, helles Regalmodul mit Sockel, Deckleiste und gerundeten Schildern, rundes Steinpodest mit abgerundeter Kante. | Der Garten bleibt beim Drehen hinter der Fensterfront. Übergänge, Regalschilder und Podest wirken aus Regal- und Detailperspektive stimmig. Alle Fächer bleiben erreichbar. |
+| 2. Licht und Schachteln | Diffuses Tageslicht, Kontaktschatten und warmes Fachlicht abstimmen. Schachtelkanten und Deckelfuge ausarbeiten. Den dokumentierten Ausfall des *Heat*-Covers bei der Podestfahrt nachstellen und korrigieren. | Passende Spiele fallen auf, gedimmte Cover bleiben erkennbar, die Schachtel auf dem Podest zieht den Blick an. |
+| 3. Kamera und Komposition | Desktop-Ausschnitt mit zwei bis drei Regalen abstimmen. Platz für Podest und Infokarte schaffen. Im mobilen Hochformat ein gut lesbares Hauptregal und eine kompakte Detailansicht vorsehen. | Die Infokarte verdeckt die ausgewählte Schachtel auf Desktop und Handy nicht. |
+| 4. Bedienoberfläche | Gamewall-Kopfzeile mit Wortmarke und Suche, kompakte Filter, Trefferanzeige und **Nächster Treffer**, Positionsanzeige für den Regalring und Detailkarte mit **Überrasch mich** und **Zurück ins Regal** umsetzen. | Suche, Filter, Trefferwechsel und Zufallsauswahl sind per Maus, Touch und Tastatur erreichbar. |
+| 5. Visuelle Abnahme | Stöbern, Filter, null Treffer, Podestansicht und Rückkehr auf Desktop und einem Handy prüfen. Referenzvergleich mit *The Crew* auf dem Podest. Lange Titel, Mehrfachplatzierungen, reduzierte Bewegung und die Ansicht ohne WebGL prüfen. | Die zentralen Zustände sind visuell geprüft. Tests und Produktionsbuild für `/gamewall/` laufen durch. |
+
+Der erste Durchgang von Schritt 1 ist im 3D-Prototyp umgesetzt. Fensterpfosten stehen zwischen den Regalen. Bodenring, Sockel, Deckleisten, Schilder und Podest sind als Three.js-Geometrien ausgearbeitet. Im lokalen Produktionsbuild wurde der Rundgang durch alle 11 Regale sowie die Auswahl und Rückkehr von *The Crew* in Chrome geprüft.
+
+Beim Farbabgleich mit der Vorlage wurden die Regale auf warmes Weiss, der Garten auf ein helleres Olivgrün und das Raumlicht auf weicheres Tageslicht abgestimmt. Runde Fachlampen und ein lokaler Lichtverlauf heben passende Spiele hervor.
+
+Die Detailkamera zeigt auf breiten Bildschirmen das ausgewählte Regal mit seinen Nachbarn. Sie verwendet mehr Abstand und einen engeren Bildwinkel, damit die Regale am Rand weniger verzerrt erscheinen. Das Podest misst 116 cm im Durchmesser und ist 11 cm hoch. Der Bodenring misst knapp 2 m im Durchmesser. Im mobilen Hochformat liegt die Infokarte unter der Szene, damit das Podest und die Schachtel vollständig sichtbar sind.
+
+### Gartenpanorama
+
+Das [Gartenpanorama](./public/gallery-garden.jpg) wurde mit dem integrierten ImageGen-Werkzeug erzeugt und als JPEG für die Galerie gespeichert. Der verwendete Prompt lautet:
+
+> Generate one environment texture for an interactive 3D board game gallery. Wide seamless 360-degree cylindrical panoramic view from inside a garden, eye level, centered horizon. The whole image is only a slightly soft-focus garden in muted olive and sage green, with low greenery, broad deciduous tree silhouettes at varying distances and soft pale yellow-green overcast daylight peeking through. The garden should match the understated soft-focus view of a modern glazed showroom. Very low contrast and no sharp detail so game covers in front will dominate. Match the left and right edges in color, horizon height and shapes for invisible horizontal wrapping. Landscape, as wide as possible. No architecture, windows, paths, people, lettering or objects.
+
 ## Grobe Aufwandsschätzung
 
 | Etappe | Geschätzter Aufwand für eine Person |

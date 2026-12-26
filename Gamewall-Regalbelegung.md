@@ -4,7 +4,7 @@ Stand der Sammlung ist der Deploy `d0e10f8` auf `gh-pages`. Die Daten in `public
 
 Die Zuordnung orientiert sich an den BGG-Kategorien, Mechaniken und Spielerzahlen sowie an den Beispielen im Entwicklungsplan. Unter **Duelle** stehen Spiele für genau zwei Personen. **Wettrennen** umfasst Spiele mit einem Rennen als Thema oder zentralem Spielziel. **Kooperation** schliesst bei *Port Royal: Big Box* den kooperativen Spielmodus ein. Grenzfälle sind redaktionell eingeordnet. Die Regalplätze sind unabhängig von aktiven Filtern.
 
-**Aktuelle 3D-Galerie.** Die unten dokumentierten Bereichszuordnungen gelten weiterhin. Die Galerie verteilt die 63 Platzierungen pro Bereich durchgehend alphabetisch auf neun Regale mit je vier Ebenen und drei Fächern. Die folgenden Regalnummern und Fachpositionen dokumentieren den ursprünglichen Entwurf mit zwei Ebenen.
+**Aktuelle 3D-Galerie.** Die unten dokumentierten Bereichszuordnungen gelten weiterhin. Die Galerie verteilt die 63 redaktionellen Platzierungen alphabetisch auf sechs Regale. Fünf zusätzliche BGG-Regale kommen mit 28 weiteren Platzierungen hinzu. Jedes Regal hat vier Ebenen und je nach Belegung eine bis fünf Spalten. Die folgenden Regalnummern und Fachpositionen dokumentieren den ursprünglichen Entwurf mit zwei Ebenen.
 
 ## Regalring
 

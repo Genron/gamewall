@@ -66,12 +66,14 @@ export default function GalleryPrototype({items}: {items: Collection}) {
   useEffect(() => {
     if (hasSelection) {
       detail.current?.focus({preventScroll: true});
+      if (!webglUnavailable) stage.current?.scrollIntoView({block: 'nearest'});
     } else if (previousFocus.current) {
       const target = previousFocus.current.isConnected ? previousFocus.current : stage.current;
       target?.focus({preventScroll: true});
+      if (!webglUnavailable) target?.scrollIntoView({block: 'nearest'});
       previousFocus.current = null;
     }
-  }, [hasSelection]);
+  }, [hasSelection, webglUnavailable]);
 
   function face(id: ShelfId) {
     if (scene.current) scene.current.face(id);
@@ -163,7 +165,8 @@ export default function GalleryPrototype({items}: {items: Collection}) {
         </p>
       </div>
 
-      <div className={'gallery-prototype__frame' + (webglUnavailable ? ' gallery-prototype__frame--fallback' : '')}>
+      <div className={'gallery-prototype__frame' + (webglUnavailable ? ' gallery-prototype__frame--fallback'
+        : hasSelection ? ' gallery-prototype__frame--expanded' : '')}>
         <div ref={stage} className="gallery-prototype__stage" tabIndex={0}
           aria-label="Drehbare Regalansicht" aria-describedby="gallery-controls"
           onPointerDown={() => { previousFocus.current = stage.current; }}>
