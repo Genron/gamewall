@@ -1,10 +1,10 @@
 # Gamewall – Erste Regalbelegung
 
-Stand der Sammlung ist der Deploy `d0e10f8` auf `gh-pages`. Die Daten in `public/gamewall.json` enthalten **59 Spiele**. Vier davon stehen in je zwei Bereichen. Das ergibt **63 belegte und 17 freie Fächer in zehn Regalen**.
+Stand der Sammlung ist der Deploy `d0e10f8` auf `gh-pages`. Die Daten in `public/gamewall.json` enthalten **59 Spiele**. Vier davon stehen in je zwei Bereichen. Im ursprünglichen Entwurf ergab das **63 belegte und 17 freie Fächer in zehn Regalen**.
 
 Die Zuordnung orientiert sich an den BGG-Kategorien, Mechaniken und Spielerzahlen sowie an den Beispielen im Entwicklungsplan. Unter **Duelle** stehen Spiele für genau zwei Personen. **Wettrennen** umfasst Spiele mit einem Rennen als Thema oder zentralem Spielziel. **Kooperation** schliesst bei *Port Royal: Big Box* den kooperativen Spielmodus ein. Grenzfälle sind redaktionell eingeordnet. Die Regalplätze sind unabhängig von aktiven Filtern.
 
-**Aufbau für den Vollbild-Prototyp.** Der Prototyp erprobt vier Ebenen mit je drei Fächern und beschrifteten Spielergruppen. Die unten dokumentierte Belegung mit zwei Ebenen bleibt die Grundlage für die spätere Neuverteilung aller 59 Spiele.
+**Aktuelle 3D-Galerie.** Die unten dokumentierten Bereichszuordnungen gelten weiterhin. Die Galerie verteilt die 63 Platzierungen pro Bereich durchgehend alphabetisch auf neun Regale mit je vier Ebenen und drei Fächern. Die folgenden Regalnummern und Fachpositionen dokumentieren den ursprünglichen Entwurf mit zwei Ebenen.
 
 ## Regalring
 

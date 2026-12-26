@@ -27,8 +27,8 @@ test('combines filters using supported player counts and the upper end of the du
 test('keeps all matching placements lit and counts each game only once in shelf order', () => {
   const shelves = planPrototypeShelves([game(334986), game(413246)]);
   const hits = findGalleryHits(shelves, {...emptyGalleryFilters, players: '4'});
-  expect(Array.from(hits.slots)).toEqual(['S1:0', 'K1:0', 'K1:1']);
-  expect(hits.games.map(hit => [hit.game.id, hit.key])).toEqual([[334986, 'S1:0'], [413246, 'K1:1']]);
+  expect(Array.from(hits.slots)).toEqual(['K1:0', 'K1:1', 'S1:0']);
+  expect(hits.games.map(hit => [hit.game.id, hit.key])).toEqual([[334986, 'K1:0'], [413246, 'K1:1']]);
 });
 
 test('keeps games with missing data until the corresponding filter is active', () => {

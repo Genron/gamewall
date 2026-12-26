@@ -1,5 +1,5 @@
 import type {Item} from '../collection/types';
-import {rack, slotKey} from './prototypeLayout';
+import {slotKey} from './prototypeLayout';
 import type {PrototypeShelf, ShelfId} from './prototypeLayout';
 
 export interface GalleryFilters {
@@ -38,7 +38,7 @@ function supportsPlayerCount(game: Item, count: number) {
 }
 
 export function galleryOptions(shelves: PrototypeShelf[]) {
-  const games = shelves.flatMap(shelf => shelf.rows.flatMap(row => row.games));
+  const games = shelves.flatMap(shelf => shelf.games);
   const maxPlayers = Math.max(0, ...games.map(game => game.maxPlayers));
   return {
     players: Array.from({length: maxPlayers}, (_, index) => index + 1)
@@ -60,13 +60,12 @@ export function findGalleryHits(shelves: PrototypeShelf[], filters: GalleryFilte
   const slots = new Set<string>();
   const byGame = new Map<number, GalleryHit>();
   for (const shelf of shelves) {
-    shelf.rows.forEach(({games}, row) => games.forEach((game, column) => {
+    shelf.games.forEach((game, slot) => {
       if (!matches(game, filters)) return;
-      const slot = row * rack.columns + column;
       const key = slotKey(shelf.id, slot);
       slots.add(key);
       if (!byGame.has(game.id)) byGame.set(game.id, {game, shelfId: shelf.id, key});
-    }));
+    });
   }
   return {slots, games: Array.from(byGame.values())};
 }

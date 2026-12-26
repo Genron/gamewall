@@ -4,12 +4,12 @@
 
 Die Galerie ist auf dem lokalen Branch `feature/3d-gallery-prototype` in die bestehende Gamewall eingebunden. Nach `npm ci` und `npm start` führt **3D-Galerie** in der App-Leiste zum Prototyp. Der direkte Pfad lautet `/gamewall/?ansicht=3d`. Die 3D-Ansicht wird bei Bedarf nachgeladen. React 19, TypeScript und RMWC bilden die Oberfläche. Three.js rendert die Szene direkt.
 
-Die Dateien `public/gamewall.json` und `public/links.json` stammen aus dem veröffentlichten Stand `d0e10f8` auf `gh-pages`. Die Sammlung enthält 59 Spiele. Der Prototyp zeigt davon 17 verschiedene Spiele auf 19 Regalplätzen. *Daybreak* und *Heat: Pedal to the Metal* haben je zwei Plätze.
+Die Dateien `public/gamewall.json` und `public/links.json` stammen aus dem veröffentlichten Stand `d0e10f8` auf `gh-pages`. Die Galerie zeigt alle 59 Spiele auf 63 Regalplätzen. *Daybreak*, *Heat: Pedal to the Metal*, *Robinson Crusoe: Adventures on the Cursed Island* und *The Lord of the Rings: Duel for Middle-earth* haben je zwei Plätze.
 
 ## Szene und Bedienung
 
-- Drei Regale für **Strategie**, **Kooperation** und **Wettrennen** mit je vier Ebenen und drei lichten **40 × 40 × 40 cm** grossen Fächern. Die angezeigte Regalgruppe wird über die Blickrichtung oder die Bereichsschaltflächen gewählt.
-- Die Ebenen gruppieren nach der maximalen Personenzahl laut Verlag. Der Personenfilter verwendet die zugehörige Mindest- und Höchstzahl aus BGG. Innerhalb der Gruppen stehen die Titel alphabetisch. Jede belegte Reihe trägt unten ihr Spielergruppen-Schild, auch bei aufeinanderfolgenden Reihen derselben Gruppe.
+- Neun Regale im geschlossenen Ring mit je vier Ebenen und drei lichten **40 × 40 × 40 cm** grossen Fächern. **Familie und Gelegenheitsspiele**, **Party und Deduktion** und **Strategie** belegen je zwei benachbarte Regale. **Duelle**, **Kooperation** und **Wettrennen** belegen je eines. Die Bereichsschaltflächen springen ins jeweils erste Regal. Die Pfeile wechseln zum Nachbarregal.
+- Die Titel stehen pro Bereich durchgehend alphabetisch, von links nach rechts und von oben nach unten über die Regalgrenzen hinweg. Der Personenfilter verwendet die Mindest- und Höchstzahl laut Verlag aus BGG.
 - Die Front einer Schachtel übernimmt das Seitenverhältnis des BGG-Covers und skaliert die lange Kante auf **30 cm**. Die Tiefe beträgt im Prototyp einheitlich **6 cm**. Für die Seiten sind zum jeweiligen Cover passende Farben hinterlegt. Für die Podestansicht lädt die App das BGG-Originalcover nach.
 - Beim Stöbern dreht sich die Kamera durch Ziehen, Wischen, Scrollen oder per Pfeiltaste. Der Bildausschnitt nutzt fast die gesamte Fensterhöhe und ist auch für mobiles Hochformat abgestimmt.
 - Beim Öffnen fährt die Kamera rund **1,14 m** zurück und richtet sich frontal auf das Spiel. Die Schachtel bewegt sich gleichzeitig aufs mittige Podest. **Zurück ins Regal** oder **Escape** legt sie ins ausgewählte Ausgangsfach zurück. Bei reduzierter Bewegung wechselt die Ansicht direkt. Die Spieleauswahl bleibt über die Regalliste auch ohne WebGL bedienbar.
@@ -24,6 +24,6 @@ In isolierten Chrome-Prüfungen mit normaler und doppelter Pixeldichte wurde der
 
 ## Prüfergebnisse und offene Etappen
 
-- Produktionsbuild mit dem GitHub-Pages-Basispfad `/gamewall/` erfolgreich. Die automatisierte Suite umfasst 20 Jest- und 5 Node-Tests.
-- In Chrome geprüft wurden Desktop und emuliertes mobiles Hochformat, direkter Aufruf, Drehung, Auswahl per Klick oder Touch, Podestfahrt, Rückkehr, Mehrfachplatzierung, reduzierte Bewegung und Reihenbeschriftung.
-- Der [Entwicklungsplan](./Gamewall-Entwicklungsplan.md) beschreibt die weiteren Etappen. Die [erste Regalbelegung für alle 59 Spiele](./Gamewall-Regalbelegung.md) dokumentiert den ursprünglichen Aufbau mit zwei Ebenen. Die vollständige Übertragung auf vier Ebenen mit Spielergruppen steht aus.
+- Produktionsbuild mit dem GitHub-Pages-Basispfad `/gamewall/` erfolgreich. Die automatisierte Suite umfasst 22 Jest- und 5 Node-Tests.
+- In Chrome geprüft wurden Desktop und emuliertes mobiles Hochformat, direkter Aufruf, Drehung, Auswahl per Klick oder Touch, Podestfahrt, Rückkehr, Mehrfachplatzierung und reduzierte Bewegung.
+- Der [Entwicklungsplan](./Gamewall-Entwicklungsplan.md) beschreibt die weiteren Etappen. Die [erste Regalbelegung für alle 59 Spiele](./Gamewall-Regalbelegung.md) dokumentiert die ursprünglichen Bereichszuordnungen.

@@ -4,7 +4,7 @@ import type {KeyboardEvent} from 'react';
 import type {Collection, Item} from '../collection/types';
 import {emptyGalleryFilters, findGalleryHits, galleryOptions, nextGalleryHit} from './galleryFilters';
 import {createGalleryScene} from './galleryScene';
-import {planPrototypeShelves, rack, slotKey} from './prototypeLayout';
+import {adjacentShelf, initialShelfId, planPrototypeShelves, slotKey} from './prototypeLayout';
 import type {ShelfId} from './prototypeLayout';
 import './GalleryPrototype.css';
 
@@ -13,8 +13,9 @@ export default function GalleryPrototype({items}: {items: Collection}) {
   const stage = useRef<HTMLDivElement>(null);
   const detail = useRef<HTMLElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
+  const lastAimedFilters = useRef(emptyGalleryFilters);
   const scene = useRef<ReturnType<typeof createGalleryScene> | null>(null);
-  const [shelfId, setShelfId] = useState<ShelfId>('K1');
+  const [shelfId, setShelfId] = useState<ShelfId>(initialShelfId);
   const [selected, setSelected] = useState<Item | null>(null);
   const [switchingHit, setSwitchingHit] = useState(false);
   const [webglUnavailable, setWebglUnavailable] = useState(false);
@@ -25,7 +26,8 @@ export default function GalleryPrototype({items}: {items: Collection}) {
   const hasFilters = Object.values(filters).some(Boolean);
   const hasSelection = selected !== null;
   const nextHit = selected ? nextGalleryHit(hits.games, selected.id) : undefined;
-  const shelf = shelves.find(entry => entry.id === shelfId)!;
+  const shelf = shelves.find(entry => entry.id === shelfId) ?? shelves[0];
+  const areas = shelves.filter((entry, index) => entry.areaId !== shelves[index - 1]?.areaId);
 
   useEffect(() => {
     const host = viewport.current;
@@ -51,6 +53,17 @@ export default function GalleryPrototype({items}: {items: Collection}) {
   }, [hits]);
 
   useEffect(() => {
+    if (hasSelection || lastAimedFilters.current === filters) return;
+    lastAimedFilters.current = filters;
+    const firstHit = hits.games[0];
+    if (!hasFilters || !firstHit) return;
+
+    if (previousFocus.current) previousFocus.current = stage.current;
+    if (scene.current) scene.current.lookAtSlot(firstHit.key);
+    else setShelfId(firstHit.shelfId);
+  }, [filters, hasFilters, hasSelection, hits]);
+
+  useEffect(() => {
     if (hasSelection) {
       detail.current?.focus({preventScroll: true});
     } else if (previousFocus.current) {
@@ -69,8 +82,7 @@ export default function GalleryPrototype({items}: {items: Collection}) {
     if (scene.current) {
       scene.current.step(direction);
     } else {
-      const index = shelves.indexOf(shelf);
-      face(shelves[(index + direction + shelves.length) % shelves.length].id);
+      face(adjacentShelf(shelves, shelf.id, direction).id);
     }
   }
 
@@ -85,7 +97,7 @@ export default function GalleryPrototype({items}: {items: Collection}) {
 
   function choose(game: Item, slot: number, button: HTMLElement) {
     previousFocus.current = button;
-    if (scene.current) scene.current.openSlot(slotKey(shelfId, slot));
+    if (scene.current) scene.current.openSlot(slotKey(shelf.id, slot));
     else setSelected(game);
   }
 
@@ -110,11 +122,11 @@ export default function GalleryPrototype({items}: {items: Collection}) {
     <section className="gallery-prototype" aria-labelledby="gallery-title" onKeyDown={handleKey}>
       <div className="gallery-prototype__heading">
         <h1 id="gallery-title">3D-Galerie</h1>
-        <nav className="gallery-prototype__shelves" aria-label="Regal wählen">
-          {shelves.map(entry => (
-            <Button key={entry.id} outlined={entry.id !== shelfId} unelevated={entry.id === shelfId}
-              aria-pressed={entry.id === shelfId} disabled={!!selected} onClick={() => face(entry.id)}>
-              {entry.name}
+        <nav className="gallery-prototype__shelves" aria-label="Regalbereich wählen">
+          {areas.map(entry => (
+            <Button key={entry.areaId} outlined={entry.areaId !== shelf.areaId} unelevated={entry.areaId === shelf.areaId}
+              aria-pressed={entry.areaId === shelf.areaId} disabled={!!selected} onClick={() => face(entry.id)}>
+              {entry.areaName}
             </Button>
           ))}
         </nav>
@@ -181,31 +193,25 @@ export default function GalleryPrototype({items}: {items: Collection}) {
 
       <div className="gallery-prototype__controls" id="gallery-controls">
         <Button outlined aria-label="Blick nach links drehen" onClick={() => step(-1)} disabled={!!selected}>←</Button>
-        <p>{webglUnavailable ? 'Regal wechseln' : 'Ziehen, scrollen oder Pfeiltasten zum Drehen'}</p>
+        <p><span role="status">{shelf.name}</span>{!webglUnavailable && ' · Ziehen, scrollen oder Pfeiltasten zum Drehen'}</p>
         <Button outlined aria-label="Blick nach rechts drehen" onClick={() => step(1)} disabled={!!selected}>→</Button>
       </div>
 
       <details className="gallery-prototype__games" open={webglUnavailable || undefined}>
         <summary>Spiele im Regal {shelf.name}</summary>
-        {shelf.rows.map(({label, games}, row) => (
-          <div className="gallery-prototype__player-row" key={row}>
-            <h2>{label}</h2>
-            <ul>
-              {games.map((game, column) => {
-                const slot = row * rack.columns + column;
-                const key = slotKey(shelf.id, slot);
-                const isHit = hits.slots.has(key);
-                return (
-                  <li key={key}>
-                    <Button outlined disabled={!!selected} onClick={event => choose(game, slot, event.currentTarget)}>
-                      {game.name}{hasFilters && !isHit ? ' (außerhalb des Filters)' : ''}
-                    </Button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+        <ul>
+          {shelf.games.map((game, slot) => {
+            const key = slotKey(shelf.id, slot);
+            const isHit = hits.slots.has(key);
+            return (
+              <li key={key}>
+                <Button outlined disabled={!!selected} onClick={event => choose(game, slot, event.currentTarget)}>
+                  {game.name}{hasFilters && !isHit ? ' (außerhalb des Filters)' : ''}
+                </Button>
+              </li>
+            );
+          })}
+        </ul>
       </details>
     </section>
   );

@@ -12,7 +12,6 @@ export const rack = {
   width: columns * opening + (columns + 1) * divider,
   depth: 0.45,
   radius: 2.45,
-  pitch: Math.PI / 5,
   clearOpening: opening,
   divider,
   board,
@@ -27,55 +26,78 @@ export const rack = {
 export const boxSize = {longEdge: 0.3, depth: 0.06, inset: 0.065, clearance: 0.003, coverOffset: 0.51};
 export const pedestal = {radius: 0.55, height: 0.35};
 
-export const prototypeShelves = [
-  {id: 'S1', name: 'Strategie', angle: -rack.pitch, games: [382158, 359871, 365717, 334986, 441850, 199792, 366013, 356033, 1927]},
-  {id: 'K1', name: 'Kooperation', angle: 0, games: [413246, 334986, 333255, 331265, 307002, 121921, 228855, 284083]},
-  {id: 'W1', name: 'Wettrennen', angle: rack.pitch, games: [366013, 28023]},
+// Editorial area assignments from Gamewall-Regalbelegung.md.
+const galleryAreas = [
+  {id: 'D', name: 'Duelle', games: [406652, 345584, 160477, 421006]},
+  {id: 'F', name: 'Familie und Gelegenheitsspiele', games: [
+    423517, 6249, 416851, 105593, 158899, 402283, 169654, 15512, 360177, 336755,
+    40398, 12942, 414107, 381249, 372559, 192291, 123540, 2223, 180020,
+  ]},
+  {id: 'K', name: 'Kooperation', games: [413246, 334986, 333255, 331265, 307002, 121921, 228855, 284083]},
+  {id: 'P', name: 'Party und Deduktion', games: [
+    135779, 240980, 130592, 178900, 131357, 434172, 343282, 311322, 331685, 437581,
+    400498, 1115, 9220, 206915, 25821,
+  ]},
+  {id: 'S', name: 'Strategie', games: [
+    382158, 359871, 365717, 334986, 441850, 199792, 366013, 356033, 1927, 399941,
+    121921, 245655, 421006, 465286, 241724,
+  ]},
+  {id: 'W', name: 'Wettrennen', games: [366013, 28023]},
 ] as const;
 
-type ShelfDefinition = typeof prototypeShelves[number];
-export type ShelfId = ShelfDefinition['id'];
-export interface PlayerRow {
-  label: string;
+const assignedIds = new Set<number>(galleryAreas.flatMap(area => Array.from<number>(area.games)));
+type AreaId = typeof galleryAreas[number]['id'] | 'X';
+export type ShelfId = `${AreaId}${number}`;
+export const initialShelfId: ShelfId = 'K1';
+
+export interface PrototypeShelf {
+  id: ShelfId;
+  areaId: AreaId;
+  areaName: string;
+  name: string;
+  angle: number;
   games: Item[];
 }
-export type PrototypeShelf = Pick<ShelfDefinition, 'id' | 'name' | 'angle'> & {rows: PlayerRow[]};
 
-const playerGroups = [
-  {upTo: 2, label: '1–2 Personen'},
-  {upTo: 4, label: '3–4 Personen'},
-  {upTo: 6, label: '5–6 Personen'},
-  {upTo: Infinity, label: 'Ab 7 Personen'},
-];
 const sortByName = new Intl.Collator('de', {numeric: true, sensitivity: 'base'});
-
-export function groupPlayerRows(games: Item[]): PlayerRow[] {
-  const groups = [...playerGroups, {label: 'Spielerzahl offen'}];
-  const grouped = groups.map(() => [] as Item[]);
-  for (const game of games) {
-    const count = game.maxPlayers;
-    const group = count > 0 ? playerGroups.findIndex(entry => count <= entry.upTo) : groups.length - 1;
-    grouped[group].push(game);
-  }
-  return groups.flatMap(({label}, group) => {
-    const titles = grouped[group].sort((a, b) => sortByName.compare(a.name, b.name) || a.id - b.id);
-    const rows: PlayerRow[] = [];
-    for (let first = 0; first < titles.length; first += rack.columns) {
-      rows.push({label, games: titles.slice(first, first + rack.columns)});
-    }
-    return rows;
-  });
-}
 
 export function planPrototypeShelves(items: Collection): PrototypeShelf[] {
   const byId = new Map(items.map(game => [game.id, game]));
-  return prototypeShelves.map(({id, name, angle, games}) => ({
-    id, name, angle,
-    rows: groupPlayerRows(Array.from(games).flatMap(gameId => {
+  const areas = [...galleryAreas, {
+    id: 'X', name: 'Weitere Spiele', games: Array.from(byId.keys()).filter(id => !assignedIds.has(id)),
+  }] as const;
+  const capacity = rack.levels * rack.columns;
+  const shelves = areas.flatMap(({id: areaId, name: areaName, games}) => {
+    const titles = Array.from<number>(games).flatMap(gameId => {
       const game = byId.get(gameId);
       return game ? [game] : [];
-    })),
+    }).sort((a, b) => sortByName.compare(a.name, b.name) || a.id - b.id);
+    const count = Math.ceil(titles.length / capacity);
+    return Array.from({length: count}, (_, index): Omit<PrototypeShelf, 'angle'> => ({
+      id: `${areaId}${index + 1}`,
+      areaId,
+      areaName,
+      name: count > 1 ? `${areaName} ${index + 1}` : areaName,
+      games: titles.slice(index * capacity, (index + 1) * capacity),
+    }));
+  });
+  if (shelves.length === 0) {
+    return [{id: 'X1', areaId: 'X', areaName: 'Weitere Spiele', name: 'Weitere Spiele', angle: 0, games: []}];
+  }
+  const start = Math.max(0, shelves.findIndex(shelf => shelf.id === initialShelfId));
+  return shelves.map((shelf, index) => ({
+    ...shelf,
+    angle: (index - start) * 2 * Math.PI / shelves.length,
   }));
+}
+
+export function shelfRingRadius(shelfCount: number) {
+  return shelfCount < 3 ? rack.radius : Math.max(rack.radius, (rack.width + 0.2) / (2 * Math.tan(Math.PI / shelfCount)));
+}
+
+export function adjacentShelf(shelves: PrototypeShelf[], id: ShelfId, direction: -1 | 1) {
+  const index = shelves.findIndex(shelf => shelf.id === id);
+  return shelves[(index + direction + shelves.length) % shelves.length];
 }
 
 export function rackHeight(levelCount: number) {
