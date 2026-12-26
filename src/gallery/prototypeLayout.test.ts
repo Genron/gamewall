@@ -1,6 +1,6 @@
 import type {Collection, Item} from '../collection/types';
 import {game as fixtureGame} from '../collection/gameFixture';
-import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, planPrototypeShelves, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
+import {adjacentShelf, boxSize, browseFieldOfView, coverSize, detailBox, detailCamera, detailFieldOfView, pedestal, planPrototypeShelves, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
 
 const collection: Collection = require('../../public/gamewall.json');
 
@@ -22,22 +22,21 @@ test.each([1, 2, 3, 4, 5])('keeps four rows of 40 cm openings with %i columns', 
 });
 
 test.each([0.56, 1.75])('zooms in as the ring grows at aspect ratio %f', aspect => {
-  const original = cameraFieldOfView(aspect, rack.radius, 3);
-  const expanded = cameraFieldOfView(aspect, shelfRingRadius(Array(14).fill({columns: 3})), 3);
-  expect(expanded.browse).toBeLessThan(original.browse);
-  expect(expanded.detail).toBeLessThanOrEqual(original.detail);
+  const expandedRadius = shelfRingRadius(Array(14).fill({columns: 3}));
+  expect(browseFieldOfView(aspect, expandedRadius, 3)).toBeLessThan(browseFieldOfView(aspect, rack.radius, 3));
+  expect(detailFieldOfView(aspect, expandedRadius)).toBeLessThanOrEqual(detailFieldOfView(aspect, rack.radius));
 });
 
 test('widens the portrait browse view for a wide shelf', () => {
-  const narrow = cameraFieldOfView(0.56, rack.radius, 1);
-  const wide = cameraFieldOfView(0.56, rack.radius, 5);
-  expect(wide.browse).toBeGreaterThan(narrow.browse);
+  const narrow = browseFieldOfView(0.56, rack.radius, 1);
+  const wide = browseFieldOfView(0.56, rack.radius, 5);
+  expect(wide).toBeGreaterThan(narrow);
 });
 
 test.each([0.46, 0.56, 1.55, 1.86])('keeps the main shelf, box and pedestal in the detail frame at aspect ratio %f', aspect => {
   const columns = 5;
   const {height, distance, pitch} = detailCamera;
-  const scale = Math.tan(cameraFieldOfView(aspect, rack.radius, columns).detail * Math.PI / 360);
+  const scale = Math.tan(detailFieldOfView(aspect, rack.radius) * Math.PI / 360);
   function expectInFrame(x: number, y: number, depth: number) {
     const cameraY = (y - height) * Math.cos(pitch) - depth * Math.sin(pitch);
     const cameraDepth = depth * Math.cos(pitch) + (y - height) * Math.sin(pitch);
@@ -58,12 +57,9 @@ test.each([0.46, 0.56, 1.55, 1.86])('keeps the main shelf, box and pedestal in t
   expectInFrame(halfWidth, pedestal.height, distance - halfDepth);
 });
 
-test('adds room for wide neighboring shelves on desktop without shrinking the portrait subject', () => {
-  const neighbors = [{angle: -0.92, columns: 5}, {angle: 0.79, columns: 4}];
-  const desktop = cameraFieldOfView(1.75, rack.radius, 2);
-  const portrait = cameraFieldOfView(0.56, rack.radius, 2);
-  expect(cameraFieldOfView(1.75, rack.radius, 2, neighbors).detail).toBeGreaterThan(desktop.detail);
-  expect(cameraFieldOfView(0.56, rack.radius, 2, neighbors).detail).toBe(portrait.detail);
+test.each([1.5, 1.75, 1.86, 2.4])('keeps the same desktop detail lens at aspect ratio %f', aspect => {
+  const radius = shelfRingRadius(planPrototypeShelves(collection));
+  expect(detailFieldOfView(aspect, radius)).toBeCloseTo(67);
 });
 
 const cooperativeTag = {id: 2023, type: 'boardgamemechanic', value: 'Cooperative Game'};

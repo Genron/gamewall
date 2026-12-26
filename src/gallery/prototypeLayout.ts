@@ -134,44 +134,24 @@ export function coverSize(width: number, height: number) {
   return {width: width * scale, height: height * scale};
 }
 
-export function cameraFieldOfView(aspect: number, ringRadius: number, columns: number,
-  neighbors: ReadonlyArray<Pick<PrototypeShelf, 'angle' | 'columns'>> = []) {
-  const angleTangent = (halfAngle: number) => Math.tan(halfAngle * Math.PI / 180);
-  const verticalFov = (halfAngleTangent: number) => 2 * Math.atan(halfAngleTangent) * 180 / Math.PI;
+const angleTangent = (halfAngle: number) => Math.tan(halfAngle * Math.PI / 180);
+const verticalFov = (halfAngleTangent: number) => 2 * Math.atan(halfAngleTangent) * 180 / Math.PI;
+
+export function browseFieldOfView(aspect: number, ringRadius: number, columns: number) {
   const browseScale = Math.max(0.8, Math.sqrt(rack.radius / ringRadius));
   const horizontalFit = (rackWidth(columns) / 2 + 0.14) / ((ringRadius - 0.14) * aspect);
-  const detailShelfFit = (rackWidth(columns) / 2 + 0.14) / ((ringRadius + detailCamera.distance - 0.14) * aspect);
+  return verticalFov(Math.max(angleTangent(26.5) * browseScale, horizontalFit));
+}
+
+export function detailFieldOfView(aspect: number, ringRadius: number) {
+  const shelfFit = (rackWidth(rack.maxColumns) / 2 + 0.14) / ((ringRadius + detailCamera.distance - 0.14) * aspect);
   // The tangent from the camera to the round pedestal leaves a margin on narrow screens.
   const pedestalFit = pedestal.radius / Math.sqrt(detailCamera.distance ** 2 - pedestal.radius ** 2) / (aspect * 0.94);
   const portrait = Math.max(0, Math.min(1, (1 - aspect) / 0.35));
   const detailLens = angleTangent(33.5 - 2 * portrait);
-  let neighborFit = 0;
-  if (aspect >= 1.5) {
-    const sinPitch = Math.sin(detailCamera.pitch);
-    const cosPitch = Math.cos(detailCamera.pitch);
-    for (const shelf of neighbors) {
-      if (Math.abs(shelf.angle) > Math.PI / 3) continue;
-      const halfAngle = shelfHalfAngle(shelf.columns, ringRadius) + 0.02 / ringRadius;
-      for (const radius of [ringRadius - 0.02, ringRadius + rack.depth + 0.02]) {
-        for (const angle of [shelf.angle - halfAngle, shelf.angle + halfAngle]) {
-          const x = radius * Math.sin(angle);
-          const depth = detailCamera.distance + radius * Math.cos(angle);
-          for (const y of [-detailCamera.height, rackHeight() + 0.01 - detailCamera.height]) {
-            const cameraDepth = depth * cosPitch + y * sinPitch;
-            if (cameraDepth <= 0) continue;
-            const cameraY = y * cosPitch - depth * sinPitch;
-            neighborFit = Math.max(neighborFit, Math.abs(x) / (aspect * cameraDepth), Math.abs(cameraY) / cameraDepth);
-          }
-        }
-      }
-    }
-  }
-  return {
-    browse: verticalFov(Math.max(angleTangent(26.5) * browseScale, horizontalFit)),
-    detail: verticalFov(Math.max(detailLens, detailShelfFit, pedestalFit,
-      Math.min(angleTangent(41), neighborFit / 0.94))),
-  };
+  return verticalFov(Math.max(detailLens, shelfFit, pedestalFit));
 }
+
 
 export function shortestTurn(from: number, to: number) {
   const turn = 2 * Math.PI;

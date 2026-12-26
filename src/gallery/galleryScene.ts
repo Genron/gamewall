@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {CSS3DObject, CSS3DRenderer} from 'three/examples/jsm/renderers/CSS3DRenderer.js';
 import type {Item} from '../collection/types';
-import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
+import {adjacentShelf, boxSize, browseFieldOfView, coverSize, detailBox, detailCamera, detailFieldOfView, pedestal, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
 import {coverSampleSize, dominantCoverColor, neutralBoxColor, validCoverColor} from './coverColor';
 import type {PrototypeShelf, ShelfId} from './prototypeLayout';
 import {ringPoint, shelfFloorPatch, shelfSectorGeometry} from './shelfGeometry';
@@ -563,17 +563,12 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   let closing = false;
   let hitSwitch: {outgoing: DisplayBox; elapsed: number; initialProgress: number;
     initialYaw: number; initialPitch: number; lateral: THREE.Vector3} | null = null;
-  let focus = 0;
+  let cameraFocus = 0;
   let activeShelf = shelves.find(shelf => shelf.angle === 0)!;
-  const shelfFieldOfView = () => {
-    const neighbors = ([-1, 1] as const).map(direction => {
-      const shelf = adjacentShelf(shelves, activeShelf.id, direction);
-      return {angle: shortestTurn(activeShelf.angle, shelf.angle), columns: shelf.columns};
-    });
-    return cameraFieldOfView(camera.aspect, ringRadius, activeShelf.columns, neighbors);
-  };
-  let fieldOfView = shelfFieldOfView();
-  let browseFov = fieldOfView.browse;
+  const shelfFieldOfView = () => browseFieldOfView(camera.aspect, ringRadius, activeShelf.columns);
+  let targetBrowseFov = shelfFieldOfView();
+  let browseFov = targetBrowseFov;
+  let detailFov = detailFieldOfView(camera.aspect, ringRadius);
   let frame = 0;
   let previousTime = 0;
   const look = new THREE.Vector3();
@@ -597,30 +592,28 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     previousTime = time;
     const instant = reducedMotion.matches;
     const focusTarget = displayed && !closing ? 1 : 0;
+    cameraFocus = instant ? focusTarget
+      : THREE.MathUtils.clamp(cameraFocus + Math.sign(focusTarget - cameraFocus) * elapsed / 0.82, 0, 1);
+    if (Math.abs(cameraFocus - focusTarget) < 0.025) cameraFocus = focusTarget;
+    const cameraProgress = THREE.MathUtils.smoothstep(cameraFocus, 0, 1);
+    let progress = cameraProgress;
     let returningProgress = 0;
     if (hitSwitch) {
       hitSwitch.elapsed += elapsed;
-      focus = instant ? 1 : Math.min(hitSwitch.elapsed / 1.2, 1);
-      const blend = THREE.MathUtils.smoothstep(focus, 0, 1);
-      yaw = THREE.MathUtils.lerp(hitSwitch.initialYaw, targetYaw, blend);
-      pitch = THREE.MathUtils.lerp(hitSwitch.initialPitch, targetPitch, blend);
-      returningProgress = hitSwitch.initialProgress * (1 - blend);
+      progress = instant ? 1 : THREE.MathUtils.smoothstep(hitSwitch.elapsed, 0, 1.2);
+      yaw = THREE.MathUtils.lerp(hitSwitch.initialYaw, targetYaw, progress);
+      pitch = THREE.MathUtils.lerp(hitSwitch.initialPitch, targetPitch, progress);
+      returningProgress = hitSwitch.initialProgress * (1 - progress);
     } else {
       yaw = instant ? targetYaw : THREE.MathUtils.damp(yaw, targetYaw, 15, elapsed);
       pitch = instant ? targetPitch : THREE.MathUtils.damp(pitch, targetPitch, 15, elapsed);
-      focus = instant ? focusTarget : THREE.MathUtils.clamp(focus + Math.sign(focusTarget - focus) * elapsed / 0.82, 0, 1);
-      if (Math.abs(focus - focusTarget) < 0.025) focus = focusTarget;
     }
     const cameraTurning = Math.abs(yaw - targetYaw) > 0.001 || Math.abs(pitch - targetPitch) > 0.001;
-    const progress = THREE.MathUtils.smoothstep(focus, 0, 1);
     const lateralProgress = Math.sin(progress * Math.PI);
-    const cameraProgress = hitSwitch
-      ? Math.max(0, returningProgress + progress - 0.48 * lateralProgress)
-      : progress;
     direction.set(Math.sin(yaw), 0, -Math.cos(yaw));
-    browseFov = instant || Math.abs(browseFov - fieldOfView.browse) < 0.01
-      ? fieldOfView.browse : THREE.MathUtils.damp(browseFov, fieldOfView.browse, 12, elapsed);
-    const fov = THREE.MathUtils.lerp(browseFov, fieldOfView.detail, cameraProgress);
+    browseFov = instant || Math.abs(browseFov - targetBrowseFov) < 0.01
+      ? targetBrowseFov : THREE.MathUtils.damp(browseFov, targetBrowseFov, 12, elapsed);
+    const fov = THREE.MathUtils.lerp(browseFov, detailFov, cameraProgress);
     if (fov !== camera.fov) {
       camera.fov = fov;
       camera.updateProjectionMatrix();
@@ -634,7 +627,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
 
     if (displayed) {
       moveBox(displayed, progress, hitSwitch?.lateral, lateralProgress);
-      if (closing && focus === 0) {
+      if (closing && cameraFocus === 0) {
         returnHome(displayed);
         displayed = null;
         closing = false;
@@ -643,7 +636,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     }
     if (hitSwitch) {
       moveBox(hitSwitch.outgoing, returningProgress, hitSwitch.lateral, -lateralProgress);
-      if (focus === 1) {
+      if (progress === 1) {
         returnHome(hitSwitch.outgoing);
         hitSwitch = null;
         events.switching(false);
@@ -694,7 +687,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     });
     renderer.render(scene, camera);
     coverLayer.render(scene, camera);
-    if (hitSwitch || lightingChanging || focus !== focusTarget || cameraTurning || browseFov !== fieldOfView.browse) {
+    if (hitSwitch || lightingChanging || cameraFocus !== focusTarget || cameraTurning || browseFov !== targetBrowseFov) {
       renderSoon();
     } else {
       previousTime = 0;
@@ -709,7 +702,8 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     const {clientWidth, clientHeight} = host;
     if (!clientWidth || !clientHeight) return;
     camera.aspect = clientWidth / clientHeight;
-    fieldOfView = shelfFieldOfView();
+    targetBrowseFov = shelfFieldOfView();
+    detailFov = detailFieldOfView(camera.aspect, ringRadius);
     camera.updateProjectionMatrix();
     renderer.setSize(clientWidth, clientHeight, false);
     coverLayer.setSize(clientWidth, clientHeight);
@@ -724,7 +718,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     const next = shelves.reduce((closest, shelf) => distance(shelf) < distance(closest) ? shelf : closest);
     if (activeShelf !== next) {
       activeShelf = next;
-      fieldOfView = shelfFieldOfView();
+      targetBrowseFov = shelfFieldOfView();
       events.face(next.id);
     }
     renderSoon();
@@ -869,7 +863,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       const separation = lateral.dot(new THREE.Vector3().subVectors(placement.home, displayed.home));
       lateral.multiplyScalar(separation < 0 ? -0.27 : 0.27);
       hitSwitch = {
-        outgoing: displayed, elapsed: 0, initialProgress: THREE.MathUtils.smoothstep(focus, 0, 1),
+        outgoing: displayed, elapsed: 0, initialProgress: THREE.MathUtils.smoothstep(cameraFocus, 0, 1),
         initialYaw: yaw, initialPitch: pitch, lateral,
       };
       events.switching(true);
