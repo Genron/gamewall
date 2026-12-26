@@ -5,7 +5,10 @@ import type {Item} from '../collection/types';
 import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
 import {coverSampleSize, dominantCoverColor, neutralBoxColor, validCoverColor} from './coverColor';
 import type {PrototypeShelf, ShelfId} from './prototypeLayout';
-import {ringPoint, shelfSectorGeometry} from './shelfGeometry';
+import {ringPoint, shelfFloorPatch, shelfSectorGeometry} from './shelfGeometry';
+import {createCameraLights} from './cameraLighting';
+import {boxContact, circularContact, liningOcclusion, occlusionTexture, rearOcclusion, shelfContact} from './galleryOcclusion';
+import {applySoftGalleryShadows} from './softShadows';
 
 interface DisplayBox {
   game: Item;
@@ -24,7 +27,7 @@ interface DisplayBox {
 
 interface Compartment {
   lamp: THREE.MeshStandardMaterial;
-  interior: THREE.MeshStandardMaterial;
+  interior: THREE.MeshStandardMaterial[];
   rear: THREE.MeshStandardMaterial;
   level: number;
   target: number;
@@ -43,6 +46,8 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 1.0;
   renderer.setClearColor(0xe1e6d3);
   host.appendChild(canvas);
   const coverLayer = new CSS3DRenderer();
@@ -67,8 +72,24 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
 
   function material(color: THREE.ColorRepresentation, roughness = 0.84) {
     const result = new THREE.MeshStandardMaterial({color, roughness});
+    applySoftGalleryShadows(result);
     materials.add(result);
     return result;
+  }
+
+  function ambientTexture(sample: (u: number, v: number) => number) {
+    const texture = occlusionTexture(sample);
+    textures.add(texture);
+    return texture;
+  }
+
+  function contactMaterial(sample: (u: number, v: number) => number, opacity: number) {
+    const surface = new THREE.MeshBasicMaterial({
+      color: 0x594137, alphaMap: ambientTexture(sample), opacity,
+      transparent: true, depthWrite: false, toneMapped: false,
+    });
+    materials.add(surface);
+    return surface;
   }
 
   function mesh(geometry: THREE.BufferGeometry, surface: THREE.Material, parent: THREE.Object3D) {
@@ -150,7 +171,8 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   }
 
   const windowRadius = Math.max(4.52, ringRadius + rack.depth + 0.35);
-  const floor = mesh(new THREE.CircleGeometry(windowRadius + 0.1, 96), material(0xc6b9aa, 0.81), scene);
+  const floor = mesh(new THREE.CircleGeometry(windowRadius + 0.1, 96), material(0xd6c7bc, 0.67), scene);
+  applySoftGalleryShadows(floor.material as THREE.MeshStandardMaterial, true);
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   const innerRing = 0.963;
@@ -165,22 +187,34 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     const ring = mesh(new THREE.RingGeometry(inner, outer, 128), surface, scene);
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = 0.001;
+    ring.receiveShadow = true;
   }
 
   const {radius: stoneRadius, height: stoneHeight} = pedestal;
+  const pedestalContactRadius = stoneRadius + 0.065;
+  const contact = mesh(new THREE.PlaneGeometry(2 * pedestalContactRadius, 2 * pedestalContactRadius),
+    contactMaterial(circularContact, 0.38), scene);
+  contact.rotation.x = -Math.PI / 2;
+  contact.position.y = 0.0015;
   const stoneProfile = [
     [0, 0], [stoneRadius - 0.018, 0], [stoneRadius - 0.006, 0.004],
     [stoneRadius, 0.014], [stoneRadius, stoneHeight - 0.019],
     [stoneRadius - 0.003, stoneHeight - 0.009], [stoneRadius - 0.01, stoneHeight - 0.002],
     [stoneRadius - 0.02, stoneHeight], [0, stoneHeight],
   ].map(([radius, height]) => new THREE.Vector2(radius, height));
-  const stone = mesh(new THREE.LatheGeometry(stoneProfile, 96), material(0xead9ca, 0.91), scene);
+  const stone = mesh(new THREE.LatheGeometry(stoneProfile, 96), material(0xf4e6d8, 0.67), scene);
   stone.castShadow = true;
   stone.receiveShadow = true;
+  // Complement the dynamic area shadow with an unobstructed, short-range
+  // contact shadow where the selected box rests on the pedestal.
+  const boxContactMaterial = contactMaterial(boxContact, 0);
+  const boxContactPatch = mesh(new THREE.PlaneGeometry(1, 1), boxContactMaterial, scene);
+  boxContactPatch.visible = false;
+  boxContactPatch.position.y = stoneHeight + 0.0008;
 
   const frameMaterial = material(0x938675, 0.68);
   const windowHeight = 5.9;
-  const ceilingMaterial = new THREE.MeshBasicMaterial({color: 0xf2e9df});
+  const ceilingMaterial = new THREE.MeshBasicMaterial({color: 0xf2e9df, toneMapped: false});
   materials.add(ceilingMaterial);
   const ceiling = mesh(new THREE.CircleGeometry(windowRadius + 0.04, 108), ceilingMaterial, scene);
   ceiling.rotation.x = Math.PI / 2;
@@ -199,12 +233,12 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
 
   // Mirroring a second copy preserves the garden proportions and closes the wrap.
   const gardenRadius = windowRadius + 0.13;
-  const gardenMaterial = new THREE.MeshBasicMaterial({color: 0xb2b895, side: THREE.BackSide});
+  const gardenMaterial = new THREE.MeshBasicMaterial({color: 0xb2b895, side: THREE.BackSide, toneMapped: false});
   materials.add(gardenMaterial);
   const garden = mesh(new THREE.CylinderGeometry(gardenRadius, gardenRadius, windowHeight + 0.5, 108, 1, true), gardenMaterial, scene);
   garden.position.y = windowHeight / 2;
   const glazing = new THREE.MeshBasicMaterial({
-    color: 0xdfcfe9, side: THREE.BackSide, transparent: true, opacity: 0.17, depthWrite: false,
+    color: 0xdfcfe9, side: THREE.BackSide, transparent: true, opacity: 0.17, depthWrite: false, toneMapped: false,
   });
   materials.add(glazing);
   const glass = mesh(new THREE.CylinderGeometry(windowRadius + 0.02, windowRadius + 0.02, windowHeight, 108, 1, true), glazing, scene);
@@ -226,29 +260,18 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   );
   textures.add(gardenTexture);
 
-  const light = new THREE.DirectionalLight(0xffefda, 2.35);
-  light.position.set(-3.4, 6.5, 2.3);
-  light.castShadow = true;
-  light.shadow.mapSize.set(2048, 2048);
-  light.shadow.radius = 4;
-  light.shadow.intensity = 0.65;
-  const shadowExtent = windowRadius + 0.4;
-  Object.assign(light.shadow.camera, {
-    left: -shadowExtent, right: shadowExtent, top: shadowExtent, bottom: -shadowExtent,
-    near: 0.1, far: shadowExtent + light.position.length() + 1,
-  });
-  light.shadow.camera.updateProjectionMatrix();
-  light.shadow.normalBias = 0.012;
-  const fill = new THREE.DirectionalLight(0xdbe7ff, 0.65);
-  fill.position.set(3, 3.6, -2);
-  scene.add(new THREE.HemisphereLight(0xfff9f0, 0xe7dcd2, 1.85), light, fill);
+  const lighting = createCameraLights(scene, ringRadius, shelfHeight);
 
-  const wood = material(0xf7f0e7, 0.68);
-  const trim = material(0xfcf5eb, 0.62);
-  const back = material(0xe7dbcd);
-  const plaque = material(0xf9f0e4, 0.72);
-  const interiorDim = new THREE.Color(0x696056);
-  const interiorLit = new THREE.Color(0xd5c4ae);
+  const wood = material(0xf0e0d1, 0.72);
+  const trim = material(0xf7e8db, 0.65);
+  const back = material(0xe2d2c2);
+  const plaque = material(0xf3e3d4, 0.72);
+  const interiorDim = new THREE.Color(0x77685b);
+  const interiorLit = new THREE.Color(0xc9b59f);
+  const shelfContactMaterial = contactMaterial(shelfContact, 0.34);
+  const rearAO = ambientTexture(rearOcclusion);
+  const boardAO = ambientTexture(liningOcclusion);
+  const sideAO = ambientTexture((u, v) => liningOcclusion(v, u));
   const lampDim = new THREE.Color(0x64523f);
   const lampLit = new THREE.Color(0xffdfa3);
   const lampGeometry = new THREE.CylinderGeometry(0.035, 0.035, 0.01, 24);
@@ -274,6 +297,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     scene.add(group);
     const front = ringRadius;
     const rearEdge = front + rack.depth;
+    mesh(shelfFloorPatch(front - 0.12, rearEdge + 0.1, width + 0.24, front), shelfContactMaterial, group);
 
     function structure(surface: THREE.Material, width: number, height: number,
       inner: number, outer: number, x: number, y: number) {
@@ -312,10 +336,19 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       const opening = rack.clearOpening;
       const liningFront = front + 0.026;
       const liningRear = rearEdge - rearThickness - 0.003;
-      const interior = material(interiorDim);
-      interior.emissive.setHex(0xeab475);
-      interior.emissiveIntensity = 0;
+      const interior = [boardAO, sideAO].map(occlusion => {
+        const surface = material(interiorDim);
+        surface.map = occlusion;
+        surface.aoMap = occlusion;
+        surface.aoMapIntensity = 0.6;
+        surface.emissive.setHex(0xeab475);
+        surface.emissiveIntensity = 0;
+        return surface;
+      });
       const rear = material(interiorDim);
+      rear.map = rearAO;
+      rear.aoMap = rearAO;
+      rear.aoMapIntensity = 0.6;
       rear.emissive.setHex(0xffbb72);
       rear.emissiveMap = rearLight;
       rear.emissiveIntensity = 0;
@@ -323,9 +356,9 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       const middle = bottom + opening / 2;
       sector(group, rear, opening, opening, liningRear, liningRear + lining, x, middle).receiveShadow = true;
       for (const edge of [-1, 1]) {
-        sector(group, interior, opening, lining, liningFront, liningRear,
+        sector(group, interior[0], opening, lining, liningFront, liningRear,
           x, middle + edge * (opening - lining) / 2).receiveShadow = true;
-        sector(group, interior, lining, opening, liningFront, liningRear,
+        sector(group, interior[1], lining, opening, liningFront, liningRear,
           x + edge * (opening - lining) / 2, middle).receiveShadow = true;
       }
       const lamp = material(lampDim);
@@ -597,6 +630,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     look.copy(camera.position).add(direction);
     look.y += Math.tan(THREE.MathUtils.lerp(pitch, detailCamera.pitch, cameraProgress));
     camera.lookAt(look);
+    lighting.rotateTo(yaw);
 
     if (displayed) {
       moveBox(displayed, progress, hitSwitch?.lateral, lateralProgress);
@@ -615,6 +649,23 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
         events.switching(false);
       }
     }
+    boxContactPatch.visible = false;
+    for (const placement of [displayed, hitSwitch?.outgoing]) {
+      if (!placement) continue;
+      const {position, scale, rotation} = placement.mesh;
+      const clearance = position.y - scale.y / 2 - stoneHeight;
+      const width = scale.x + 0.07;
+      const depth = scale.z + 0.07;
+      if (clearance < 0 || clearance > 0.07 ||
+        Math.hypot(position.x, position.z) + Math.hypot(width, depth) / 2 > stoneRadius - 0.02) continue;
+      boxContactPatch.visible = true;
+      boxContactPatch.position.x = position.x;
+      boxContactPatch.position.z = position.z;
+      boxContactPatch.scale.set(width, depth, 1);
+      boxContactPatch.rotation.set(-Math.PI / 2, 0, rotation.y);
+      boxContactMaterial.opacity = 0.50 * (1 - THREE.MathUtils.smoothstep(clearance, 0.002, 0.07));
+      break;
+    }
     let lightingChanging = false;
     compartments.forEach(compartment => {
       const {level, target, lamp, interior, rear} = compartment;
@@ -622,9 +673,11 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       const next = instant ? target : THREE.MathUtils.damp(level, target, 12, elapsed);
       compartment.level = Math.abs(next - target) < 0.003 ? target : next;
       lightingChanging ||= compartment.level !== target;
-      interior.color.lerpColors(interiorDim, interiorLit, compartment.level);
-      interior.emissiveIntensity = 0.12 * compartment.level;
-      rear.color.copy(interior.color);
+      interior.forEach(surface => {
+        surface.color.lerpColors(interiorDim, interiorLit, compartment.level);
+        surface.emissiveIntensity = 0.09 * compartment.level;
+      });
+      rear.color.copy(interior[0].color);
       rear.emissiveIntensity = 0.48 * compartment.level;
       lamp.color.lerpColors(lampDim, lampLit, compartment.level);
       lamp.emissiveIntensity = 0.48 * compartment.level;
@@ -841,7 +894,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       textures.forEach(texture => texture.dispose());
       materials.forEach(surface => surface.dispose());
       geometries.forEach(geometry => geometry.dispose());
-      light.shadow.dispose();
+      lighting.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();

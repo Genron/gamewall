@@ -4,6 +4,30 @@ export function ringPoint(angle: number, radius: number, height: number) {
   return new Vector3(Math.sin(angle) * radius, height, -Math.cos(angle) * radius);
 }
 
+export function shelfFloorPatch(inner: number, outer: number, width: number, frontRadius: number) {
+  const span = width / frontRadius;
+  const segments = Math.max(1, Math.ceil(span / (Math.PI / 90)));
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const indices: number[] = [];
+  for (let index = 0; index <= segments; index++) {
+    const u = index / segments;
+    const angle = (u - 0.5) * span;
+    positions.push(...ringPoint(angle, inner, 0.0015).toArray(), ...ringPoint(angle, outer, 0.0015).toArray());
+    uvs.push(u, 0, u, 1);
+    if (index < segments) {
+      const offset = index * 2;
+      indices.push(offset, offset + 2, offset + 3, offset, offset + 3, offset + 1);
+    }
+  }
+  const geometry = new BufferGeometry();
+  geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 export function shelfSectorGeometry(inner: number, outer: number, width: number, height: number, frontRadius: number) {
   const span = width / frontRadius;
   const segments = Math.ceil(span / (Math.PI / 90));
@@ -51,8 +75,8 @@ export function shelfSectorGeometry(inner: number, outer: number, width: number,
     const outerTopA = ringPoint(a, outer, top);
     const outerTopB = ringPoint(b, outer, top);
     quad([outerBottomA, outerBottomB, outerTopB, outerTopA], [radialA, radialB, radialB, radialA], true);
-    quad([innerTopA, innerTopB, outerTopB, outerTopA], [up, up, up, up], false);
-    quad([innerBottomA, innerBottomB, outerBottomB, outerBottomA], [down, down, down, down], true);
+    quad([innerTopA, innerTopB, outerTopB, outerTopA], [up, up, up, up], false, left, right);
+    quad([innerBottomA, innerBottomB, outerBottomB, outerBottomA], [down, down, down, down], true, left, right);
 
     if (index === 0) {
       const normal = new Vector3(-Math.cos(a), 0, -Math.sin(a));
