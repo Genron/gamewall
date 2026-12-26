@@ -1,5 +1,5 @@
 import type {Collection, Item} from '../collection/types';
-import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, planPrototypeShelves, rack, rackHeight, rackWidth, shelfRingRadius, shortestTurn, slotKey, slotPosition} from './prototypeLayout';
+import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, planPrototypeShelves, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
 
 const collection: Collection = require('../../public/gamewall.json');
 
@@ -102,12 +102,12 @@ test('places the full catalogue around the ring and preserves row order across s
   expect(adjacentShelf(shelves, first, -1).id).toBe(last);
   const byId = new Map<number, number>();
   const radius = shelfRingRadius(shelves);
-  const halfAngle = (columns: number) => Math.atan(rackWidth(columns) / (2 * radius));
   for (const shelf of shelves) {
     expect(shelf.games.length).toBeLessThanOrEqual(rack.levels * shelf.columns);
     const next = adjacentShelf(shelves, shelf.id, 1);
     const separation = (next.angle - shelf.angle + 2 * Math.PI) % (2 * Math.PI);
-    expect(separation).toBeGreaterThan(halfAngle(shelf.columns) + halfAngle(next.columns));
+    expect(separation - shelfHalfAngle(shelf.columns, radius) - shelfHalfAngle(next.columns, radius))
+      .toBeCloseTo((2 * Math.PI - shelves.reduce((sum, entry) => sum + rackWidth(entry.columns) / radius, 0)) / shelves.length);
     if (!['D', 'F', 'K', 'P', 'S', 'W', 'X'].includes(shelf.areaId)) continue;
     for (const {id} of shelf.games) byId.set(id, (byId.get(id) ?? 0) + 1);
   }
@@ -158,4 +158,15 @@ test.each<[number, number[]]>([[1, [1]], [4, [1]], [5, [2]], [9, [3]], [13, [4]]
 test('takes the shorter turn across the full circle', () => {
   expect(shortestTurn(2 * Math.PI - 0.1, 0.1)).toBeCloseTo(0.2);
   expect(shortestTurn(-3 * Math.PI, 0.2)).toBeCloseTo(-Math.PI + 0.2);
+});
+
+test.each([4.52, 7.1])('spaces window mullions evenly across the full circle at radius %f', radius => {
+  const angles = windowMullionAngles(radius);
+  const turn = 2 * Math.PI;
+  const spacing = turn / angles.length;
+  expect(angles[0]).toBeCloseTo(spacing / 2);
+  angles.forEach((angle, index) => {
+    const next = angles[index + 1] ?? angles[0] + turn;
+    expect(next - angle).toBeCloseTo(spacing);
+  });
 });

@@ -21,9 +21,9 @@ export const rack = {
   levelPitch: opening + board,
 };
 
-export const boxSize = {longEdge: 0.3, depth: 0.06, inset: 0.065, clearance: 0.003, coverOffset: 0.51};
+export const boxSize = {longEdge: 0.3, depth: 0.06, inset: 0.065, clearance: 0.003};
 export const pedestal = {radius: 0.58, height: 0.11};
-export const detailBox = {scale: 2.75, yaw: -8 * Math.PI / 180};
+export const detailBox = {scale: 2.75, yaw: 20 * Math.PI / 180};
 export const detailCamera = {distance: 1.86, height: 0.585, pitch: -0.5 * Math.PI / 180};
 
 // Editorial area assignments from Gamewall-Regalbelegung.md.
@@ -121,24 +121,20 @@ export function rackWidth(columns: number) {
   return columns * rack.clearOpening + (columns + 1) * rack.divider;
 }
 
-function shelfHalfAngle(columns: number, radius: number) {
-  return Math.atan((rackWidth(columns) + shelfClearance) / (2 * radius));
+export function shelfHalfAngle(columns: number, radius: number) {
+  return rackWidth(columns) / (2 * radius);
 }
 
 export function shelfRingRadius(shelves: ReadonlyArray<Pick<PrototypeShelf, 'columns'>>) {
-  const circumference = 2 * Math.PI;
-  const fits = (radius: number) => shelves.reduce((sum, shelf) =>
-    sum + 2 * shelfHalfAngle(shelf.columns, radius), 0) <= circumference;
-  if (fits(rack.radius)) return rack.radius;
+  const occupiedArc = shelves.reduce((sum, shelf) => sum + rackWidth(shelf.columns) + shelfClearance, 0);
+  return Math.max(rack.radius, occupiedArc / (2 * Math.PI));
+}
 
-  let lower = rack.radius;
-  let upper = shelves.reduce((sum, shelf) => sum + rackWidth(shelf.columns) + shelfClearance, 0) / circumference;
-  while (upper - lower > 0.001) {
-    const middle = (lower + upper) / 2;
-    if (fits(middle)) upper = middle;
-    else lower = middle;
-  }
-  return upper;
+export function windowMullionAngles(radius: number) {
+  const turn = 2 * Math.PI;
+  const targetPaneWidth = 1.45;
+  const count = Math.max(3, Math.round(turn * radius / targetPaneWidth));
+  return Array.from({length: count}, (_, index) => (index + 0.5) * turn / count);
 }
 
 export function adjacentShelf(shelves: PrototypeShelf[], id: ShelfId, direction: -1 | 1) {
@@ -207,14 +203,11 @@ export function cameraFieldOfView(aspect: number, ringRadius: number, columns: n
     const cosPitch = Math.cos(detailCamera.pitch);
     for (const shelf of neighbors) {
       if (Math.abs(shelf.angle) > Math.PI / 3) continue;
-      const sinAngle = Math.sin(shelf.angle);
-      const cosAngle = Math.cos(shelf.angle);
-      const halfWidth = rackWidth(shelf.columns) / 2 + 0.02;
-      // Project the cabinet corners, including the back and the projecting cornice.
+      const halfAngle = shelfHalfAngle(shelf.columns, ringRadius) + 0.02 / ringRadius;
       for (const radius of [ringRadius - 0.02, ringRadius + rack.depth + 0.02]) {
-        for (const side of [-halfWidth, halfWidth]) {
-          const x = radius * sinAngle + side * cosAngle;
-          const depth = detailCamera.distance + radius * cosAngle - side * sinAngle;
+        for (const angle of [shelf.angle - halfAngle, shelf.angle + halfAngle]) {
+          const x = radius * Math.sin(angle);
+          const depth = detailCamera.distance + radius * Math.cos(angle);
           for (const y of [-detailCamera.height, rackHeight() + 0.01 - detailCamera.height]) {
             const cameraDepth = depth * cosPitch + y * sinPitch;
             if (cameraDepth <= 0) continue;

@@ -122,11 +122,14 @@
 }
 
 .gallery-prototype__canvas {
+    isolation: isolate;
     position: absolute;
     inset: 0;
 }
 
 .gallery-prototype__canvas canvas {
+    position: relative;
+    z-index: 1;
     width: 100%;
     height: 100%;
     display: block;
@@ -138,10 +141,6 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-}
-
-.gallery-prototype__covers--foreground {
-    z-index: 1;
 }
 
 .gallery-prototype__cover {

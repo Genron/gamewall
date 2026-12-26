@@ -2,8 +2,9 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {CSS3DObject, CSS3DRenderer} from 'three/examples/jsm/renderers/CSS3DRenderer.js';
 import type {Item} from '../collection/types';
-import {adjacentShelf, boxColor, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, rack, rackHeight, rackWidth, shelfRingRadius, shortestTurn, slotKey, slotPosition} from './prototypeLayout';
+import {adjacentShelf, boxColor, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
 import type {PrototypeShelf, ShelfId} from './prototypeLayout';
+import {ringPoint, shelfSectorGeometry} from './shelfGeometry';
 
 interface DisplayBox {
   game: Item;
@@ -14,6 +15,7 @@ interface DisplayBox {
   homeScale: THREE.Vector3;
   facing: number;
   cover: CSS3DObject;
+  aperture: THREE.Mesh;
   coverReady: boolean;
   brightness: number;
 }
@@ -33,7 +35,7 @@ interface GalleryEvents {
 }
 
 export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf[], events: GalleryEvents) {
-  const renderer = new THREE.WebGLRenderer({antialias: true});
+  const renderer = new THREE.WebGLRenderer({alpha: true, antialias: true});
   const canvas = renderer.domElement;
   canvas.setAttribute('aria-hidden', 'true');
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -45,50 +47,11 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   coverLayer.domElement.className = 'gallery-prototype__covers';
   coverLayer.domElement.setAttribute('aria-hidden', 'true');
   host.appendChild(coverLayer.domElement);
-  const foreground = new CSS3DRenderer();
-  foreground.domElement.className = 'gallery-prototype__covers gallery-prototype__covers--foreground';
-  foreground.domElement.setAttribute('aria-hidden', 'true');
-  host.appendChild(foreground.domElement);
-  const foregroundScene = new THREE.Scene();
-  const foregroundCovers = Array.from({length: 2}, () => {
-    const image = document.createElement('img');
-    image.alt = '';
-    image.className = 'gallery-prototype__cover';
-    const cover = new CSS3DObject(image);
-    foregroundScene.add(cover);
-    return {image, cover};
-  });
-  // DOM covers lack a WebGL depth buffer. A luminance mask subtracts both
-  // moving silhouettes from the shelf covers, even when they overlap on screen.
-  const svgNamespace = 'http://www.w3.org/2000/svg';
-  const maskDefinitions = document.createElementNS(svgNamespace, 'svg');
-  maskDefinitions.setAttribute('width', '0');
-  maskDefinitions.setAttribute('height', '0');
-  maskDefinitions.setAttribute('aria-hidden', 'true');
-  maskDefinitions.style.position = 'absolute';
-  const mask = document.createElementNS(svgNamespace, 'mask');
-  mask.id = `gallery-covers-${THREE.MathUtils.generateUUID()}`;
-  mask.setAttribute('maskContentUnits', 'objectBoundingBox');
-  const maskBackground = document.createElementNS(svgNamespace, 'rect');
-  maskBackground.setAttribute('width', '1');
-  maskBackground.setAttribute('height', '1');
-  maskBackground.setAttribute('fill', 'white');
-  mask.append(maskBackground);
-  const cutouts = foregroundCovers.map(() => {
-    const polygon = document.createElementNS(svgNamespace, 'polygon');
-    polygon.setAttribute('fill', 'black');
-    mask.append(polygon);
-    return polygon;
-  });
-  maskDefinitions.append(mask);
-  host.append(maskDefinitions);
-
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, 1, 0.03, 24);
   const textures = new Set<THREE.Texture>();
   const materials = new Set<THREE.Material>();
   const geometries = new Set<THREE.BufferGeometry>();
-  const occluders: THREE.Mesh[] = [];
   const compartments = new Map<string, Compartment>();
   const boxes = new Map<string, DisplayBox>();
   const rayTargets = new Map<THREE.Object3D, DisplayBox>();
@@ -96,7 +59,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   const ringRadius = shelfRingRadius(shelves);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const unitBox = new THREE.BoxGeometry(1, 1, 1);
-  const roundedBoxes = new Map<string, RoundedBoxGeometry>();
+  const sectorGeometries = new Map<string, THREE.BufferGeometry>();
   let disposed = false;
   geometries.add(unitBox);
 
@@ -113,24 +76,18 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     return object;
   }
 
-  function block(parent: THREE.Object3D, surface: THREE.Material, size: number[], position: number[]) {
-    const object = mesh(unitBox, surface, parent);
-    object.scale.set(size[0], size[1], size[2]);
-    object.position.set(position[0], position[1], position[2]);
-    return object;
-  }
-
-  function roundedBlock(parent: THREE.Object3D, surface: THREE.Material, size: number[], position: number[], radius: number) {
-    const [width, height, depth] = size;
-    const key = [...size, radius].join(':');
-    let geometry = roundedBoxes.get(key);
+  function sector(parent: THREE.Object3D, surface: THREE.Material, width: number, height: number,
+    inner: number, outer: number, x: number, y: number) {
+    const key = [width, height, inner, outer].join(':');
+    let geometry = sectorGeometries.get(key);
     if (!geometry) {
-      geometry = new RoundedBoxGeometry(width, height, depth, 2, radius);
-      roundedBoxes.set(key, geometry);
+      geometry = shelfSectorGeometry(inner, outer, width, height, ringRadius);
+      sectorGeometries.set(key, geometry);
     }
-    const object = mesh(geometry, surface, parent);
-    object.position.set(position[0], position[1], position[2]);
-    return object;
+    const part = mesh(geometry, surface, parent);
+    part.rotation.y = -x / ringRadius;
+    part.position.y = y;
+    return part;
   }
 
   const signHeight = 0.112;
@@ -186,7 +143,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   }
 
   const windowRadius = Math.max(4.52, ringRadius + rack.depth + 0.35);
-  const floor = mesh(new THREE.CircleGeometry(windowRadius + 0.1, 96), material(0xcbbdb3, 0.88), scene);
+  const floor = mesh(new THREE.CircleGeometry(windowRadius + 0.1, 96), material(0xc6b9aa, 0.81), scene);
   floor.rotation.x = -Math.PI / 2;
   floor.receiveShadow = true;
   const innerRing = 0.963;
@@ -226,15 +183,10 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   frameMaterial.side = THREE.DoubleSide;
   bottomRail.position.y = 0.035;
   topRail.position.y = windowHeight;
-  for (let index = 0; index < shelves.length; index++) {
-    const shelf = shelves[index];
-    const next = shelves[(index + 1) % shelves.length];
-    const rightEdge = shelf.angle + Math.atan(rackWidth(shelf.columns) / (2 * ringRadius));
-    const nextAngle = index + 1 === shelves.length ? next.angle + 2 * Math.PI : next.angle;
-    const leftEdge = nextAngle - Math.atan(rackWidth(next.columns) / (2 * ringRadius));
-    const angle = (rightEdge + leftEdge) / 2;
-    const mullion = roundedBlock(scene, frameMaterial, [0.048, windowHeight, 0.075],
-      [Math.sin(angle) * windowRadius, windowHeight / 2, -Math.cos(angle) * windowRadius], 0.006);
+  const mullionGeometry = new RoundedBoxGeometry(0.048, windowHeight, 0.075, 2, 0.006);
+  for (const angle of windowMullionAngles(windowRadius)) {
+    const mullion = mesh(mullionGeometry, frameMaterial, scene);
+    mullion.position.copy(ringPoint(angle, windowRadius, windowHeight / 2));
     mullion.rotation.y = -angle;
   }
 
@@ -267,22 +219,29 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   );
   textures.add(gardenTexture);
 
-  const light = new THREE.DirectionalLight(0xfff1e6, 1.35);
-  light.position.set(-2.6, 5.5, 3.2);
+  const light = new THREE.DirectionalLight(0xffefda, 2.35);
+  light.position.set(-3.4, 6.5, 2.3);
   light.castShadow = true;
-  light.shadow.mapSize.set(1024, 1024);
+  light.shadow.mapSize.set(2048, 2048);
   light.shadow.radius = 4;
-  Object.assign(light.shadow.camera, {left: -5, right: 5, top: 5, bottom: -5, near: 0.1, far: 14});
+  light.shadow.intensity = 0.65;
+  const shadowExtent = windowRadius + 0.4;
+  Object.assign(light.shadow.camera, {
+    left: -shadowExtent, right: shadowExtent, top: shadowExtent, bottom: -shadowExtent,
+    near: 0.1, far: shadowExtent + light.position.length() + 1,
+  });
   light.shadow.camera.updateProjectionMatrix();
-  light.shadow.normalBias = 0.025;
-  scene.add(new THREE.HemisphereLight(0xfffaf4, 0xd1c2b7, 2.9), light);
+  light.shadow.normalBias = 0.012;
+  const fill = new THREE.DirectionalLight(0xdbe7ff, 0.65);
+  fill.position.set(3, 3.6, -2);
+  scene.add(new THREE.HemisphereLight(0xfff9f0, 0xe7dcd2, 1.85), light, fill);
 
-  const wood = material(0xf7ece3);
-  const trim = material(0xfbf1e9, 0.82);
-  const back = material(0xe6d2c2);
-  const plaque = material(0xfaf0e6, 0.78);
-  const interiorDim = new THREE.Color(0x514234);
-  const interiorLit = new THREE.Color(0x81664d);
+  const wood = material(0xf7f0e7, 0.68);
+  const trim = material(0xfcf5eb, 0.62);
+  const back = material(0xe7dbcd);
+  const plaque = material(0xf9f0e4, 0.72);
+  const interiorDim = new THREE.Color(0x696056);
+  const interiorLit = new THREE.Color(0xd5c4ae);
   const lampDim = new THREE.Color(0x64523f);
   const lampLit = new THREE.Color(0xffdfa3);
   const lampGeometry = new THREE.CylinderGeometry(0.035, 0.035, 0.01, 24);
@@ -304,34 +263,48 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     const {columns} = shelf;
     const width = rackWidth(columns);
     const group = new THREE.Group();
-    group.position.set(Math.sin(shelf.angle) * ringRadius, 0, -Math.cos(shelf.angle) * ringRadius);
     group.rotation.y = -shelf.angle;
     scene.add(group);
+    const front = ringRadius;
+    const rearEdge = front + rack.depth;
 
-    function structure(surface: THREE.Material, size: number[], position: number[], radius = 0) {
-      const part = radius ? roundedBlock(group, surface, size, position, radius) : block(group, surface, size, position);
+    function structure(surface: THREE.Material, width: number, height: number,
+      inner: number, outer: number, x: number, y: number) {
+      const part = sector(group, surface, width, height, inner, outer, x, y);
       part.castShadow = true;
       part.receiveShadow = true;
-      occluders.push(part);
     }
-    structure(wood, [width, rack.plinth, rack.depth], [0, rack.plinth / 2, -rack.depth / 2], 0.006);
-    structure(trim, [width + 0.04, 0.046, rack.depth + 0.032], [0, 0.024, -rack.depth / 2], 0.008);
-    structure(back, [width, shelfHeight, 0.05], [0, shelfHeight / 2, -rack.depth + 0.025]);
-    const cellPitch = rack.clearOpening + rack.divider;
+    const trimHeight = 0.05;
+    const crownY = shelfHeight - 0.015;
+    const panelBottom = trimHeight / 2;
+    const insideWidth = width - 2 * rack.divider;
+    const sideX = (width - rack.divider) / 2;
+    for (const side of [-1, 1]) {
+      structure(wood, rack.divider, crownY - panelBottom,
+        front, rearEdge, side * sideX, (panelBottom + crownY) / 2);
+    }
+    structure(wood, insideWidth, rack.plinth, front + 0.004, rearEdge, 0, rack.plinth / 2);
+    structure(trim, width + 0.04, trimHeight, front - 0.016, rearEdge + 0.016, 0, trimHeight / 2);
+    const rearThickness = 0.05;
     const top = shelfHeight - rack.header;
-    const panelHeight = top - rack.lowerOpening;
-    for (let index = 0; index <= columns; index++) {
-      const x = (index - columns / 2) * cellPitch;
-      structure(wood, [rack.divider, panelHeight, rack.depth], [x, rack.lowerOpening + panelHeight / 2, -rack.depth / 2], 0.003);
-    }
+    structure(back, insideWidth, top - rack.plinth,
+      rearEdge - rearThickness, rearEdge, 0, (top + rack.plinth) / 2);
+    const cellPitch = rack.clearOpening + rack.divider;
     for (let level = 0; level <= rack.levels; level++) {
       const boardY = rack.lowerOpening + level * rack.levelPitch - rack.board / 2;
-      structure(wood, [width, rack.board, rack.depth], [0, boardY, -rack.depth / 2], 0.004);
+      structure(wood, insideWidth, rack.board, front + 0.004, rearEdge - rearThickness, 0, boardY);
+      if (level === rack.levels) break;
+      for (let index = 1; index < columns; index++) {
+        const x = (index - columns / 2) * cellPitch;
+        structure(wood, rack.divider, rack.clearOpening, front + 0.004, rearEdge - rearThickness,
+          x, boardY + (rack.board + rack.clearOpening) / 2);
+      }
     }
     for (let slot = 0; slot < rack.levels * columns; slot++) {
       const {x, bottom} = slotPosition(slot, columns);
       const opening = rack.clearOpening;
-      const interiorDepth = rack.depth - 0.053;
+      const liningFront = front + 0.026;
+      const liningRear = rearEdge - rearThickness - 0.003;
       const interior = material(interiorDim);
       interior.emissive.setHex(0xeab475);
       interior.emissiveIntensity = 0;
@@ -341,36 +314,47 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       rear.emissiveIntensity = 0;
       const lining = 0.002;
       const middle = bottom + opening / 2;
-      const depthCentre = -interiorDepth / 2;
-      block(group, rear, [opening, opening, lining], [x, middle, -interiorDepth]).receiveShadow = true;
+      sector(group, rear, opening, opening, liningRear, liningRear + lining, x, middle).receiveShadow = true;
       for (const edge of [-1, 1]) {
-        block(group, interior, [opening, lining, interiorDepth],
-          [x, middle + edge * (opening - lining) / 2, depthCentre]).receiveShadow = true;
-        block(group, interior, [lining, opening, interiorDepth],
-          [x + edge * (opening - lining) / 2, middle, depthCentre]).receiveShadow = true;
+        sector(group, interior, opening, lining, liningFront, liningRear,
+          x, middle + edge * (opening - lining) / 2).receiveShadow = true;
+        sector(group, interior, lining, opening, liningFront, liningRear,
+          x + edge * (opening - lining) / 2, middle).receiveShadow = true;
       }
       const lamp = material(lampDim);
       lamp.emissive.copy(lampLit);
       lamp.emissiveIntensity = 0;
-      mesh(lampGeometry, lamp, group).position.set(x, bottom + opening - 0.006, -0.055);
+      mesh(lampGeometry, lamp, group).position.copy(ringPoint(x / front, front + 0.055, bottom + opening - 0.006));
       compartments.set(slotKey(shelf.id, slot), {lamp, interior, rear, level: 0, target: 0});
     }
     const signY = top + rack.header / 2;
     const signWidth = Math.min(width - 0.1, 1.45);
-    structure(wood, [width, rack.header, rack.depth], [0, signY, -rack.depth / 2], 0.005);
-    structure(trim, [width + 0.04, 0.035, rack.depth + 0.04], [0, shelfHeight - 0.013, -rack.depth / 2], 0.008);
-    roundedBlock(group, plaque, [signWidth + 0.045, 0.123, 0.028], [0, signY, 0.013], 0.012).castShadow = true;
+    structure(wood, insideWidth, rack.header, front + 0.004, rearEdge, 0, signY);
+    structure(trim, width + 0.04, 0.055, front - 0.02, rearEdge + 0.02, 0, crownY);
+    structure(plaque, signWidth + 0.045, 0.123, front - 0.027, front + 0.006, 0, signY);
     const sign = material(0xffffff);
     sign.map = label(shelf.name, '', {width: signWidth, twoLines: columns <= 2});
     sign.alphaTest = 0.2;
-    const signMesh = mesh(new THREE.PlaneGeometry(signWidth, signHeight), sign, group);
-    signMesh.position.set(0, signY, 0.028);
+    sector(group, sign, signWidth, signHeight, front - 0.028, front - 0.028, 0, signY);
   });
   scene.updateMatrixWorld(true);
 
+  // The browser loads the remote covers as images. WebGL exposes them through
+  // depth-tested openings in its canvas, so nearer geometry can hide any part.
+  const coverGeometry = new THREE.PlaneGeometry(1, 1);
+  const coverOpening = new THREE.MeshBasicMaterial({
+    transparent: true,
+    blending: THREE.CustomBlending,
+    blendSrc: THREE.ZeroFactor,
+    blendDst: THREE.ZeroFactor,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+    polygonOffsetUnits: -1,
+  });
+  materials.add(coverOpening);
+
   shelves.forEach(shelf => {
-    const orientation = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -shelf.angle);
-    const front = new THREE.Vector3(Math.sin(shelf.angle) * ringRadius, 0, -Math.cos(shelf.angle) * ringRadius);
     shelf.games.forEach((game, slot) => {
       const {x, bottom} = slotPosition(slot, shelf.columns);
       const color = boxColor(game.id);
@@ -379,25 +363,30 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       const side = material(color);
       const box = new THREE.Mesh(unitBox, [side, side, side, side, face, side]);
       box.castShadow = true;
-      box.rotation.y = -shelf.angle;
+      box.receiveShadow = true;
+      const angle = shelf.angle + x / ringRadius;
+      box.rotation.y = -angle;
       box.scale.set(boxSize.longEdge, boxSize.longEdge, boxSize.depth);
-      const home = new THREE.Vector3(x, bottom + boxSize.longEdge / 2 + boxSize.clearance, -boxSize.inset)
-        .applyQuaternion(orientation).add(front);
+      const home = ringPoint(angle, ringRadius + boxSize.inset, bottom + boxSize.longEdge / 2 + boxSize.clearance);
       box.position.copy(home);
       const image = document.createElement('img');
       image.alt = '';
       image.decoding = 'async';
       image.className = 'gallery-prototype__cover';
       const cover = new CSS3DObject(image);
-      cover.position.z = boxSize.coverOffset;
+      cover.position.z = 0.5;
+      const aperture = mesh(coverGeometry, coverOpening, box);
+      aperture.position.z = cover.position.z;
+      aperture.renderOrder = 1;
+      aperture.visible = false;
       cover.scale.setScalar(1 / 300);
       cover.visible = false;
       box.add(cover);
       scene.add(box);
       const key = slotKey(shelf.id, slot);
       const placement: DisplayBox = {
-        game, shelfId: shelf.id, compartment: compartments.get(key)!, mesh: box, home, facing: -shelf.angle,
-        homeScale: box.scale.clone(), cover, coverReady: false, brightness: 1,
+        game, shelfId: shelf.id, compartment: compartments.get(key)!, mesh: box, home, facing: -angle,
+        homeScale: box.scale.clone(), cover, aperture, coverReady: false, brightness: 1,
       };
       boxes.set(key, placement);
       rayTargets.set(box, placement);
@@ -421,6 +410,8 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       placement.homeScale.set(size.width, size.height, boxSize.depth);
       returnHome(placement);
       placement.coverReady = true;
+      placement.cover.visible = true;
+      placement.aperture.visible = true;
     }
     const image = placement.cover.element as HTMLImageElement;
     if (image.src !== source.src) image.src = source.src;
@@ -494,10 +485,6 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   const look = new THREE.Vector3();
   const destination = new THREE.Vector3();
   const direction = new THREE.Vector3();
-  const coverCentre = new THREE.Vector3();
-  const faceNormal = new THREE.Vector3();
-  const coverRay = new THREE.Raycaster();
-
   function moveBox(placement: DisplayBox, progress: number, lateral?: THREE.Vector3, lateralProgress = 0) {
     const {mesh: body, facing} = placement;
     const arc = Math.sin(progress * Math.PI);
@@ -575,11 +562,11 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       compartment.level = Math.abs(next - target) < 0.003 ? target : next;
       lightingChanging ||= compartment.level !== target;
       interior.color.lerpColors(interiorDim, interiorLit, compartment.level);
-      interior.emissiveIntensity = 0.08 * compartment.level;
+      interior.emissiveIntensity = 0.12 * compartment.level;
       rear.color.copy(interior.color);
-      rear.emissiveIntensity = 0.76 * compartment.level;
+      rear.emissiveIntensity = 0.48 * compartment.level;
       lamp.color.lerpColors(lampDim, lampLit, compartment.level);
-      lamp.emissiveIntensity = 0.75 * compartment.level;
+      lamp.emissiveIntensity = 0.48 * compartment.level;
     });
     boxes.forEach(placement => {
       const boxProgress = placement === displayed ? progress : placement === hitSwitch?.outgoing ? returningProgress : 0;
@@ -592,37 +579,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       placement.mesh.material[4].color.setScalar(brightness ** 2);
     });
     renderer.render(scene, camera);
-    boxes.forEach(placement => {
-      placement.cover.visible = placement.coverReady && placement !== displayed && placement !== hitSwitch?.outgoing;
-    });
-    const foregroundBoxes = [displayed, hitSwitch?.outgoing];
-    foregroundCovers.forEach(({cover: focusCover, image: focusImage}, index) => {
-      const placement = foregroundBoxes[index];
-      focusCover.visible = false;
-      cutouts[index].setAttribute('points', placement ? coverCutout(placement.mesh, camera) : '');
-      if (!placement?.coverReady) return;
-      const {cover, mesh: body} = placement;
-      cover.getWorldPosition(coverCentre);
-      faceNormal.set(Math.sin(body.rotation.y), 0, Math.cos(body.rotation.y));
-      look.subVectors(coverCentre, camera.position);
-      const distance = look.length();
-      if (faceNormal.dot(look) >= 0) return;
-      coverRay.set(camera.position, look.normalize());
-      coverRay.far = distance;
-      const otherBox = foregroundBoxes[1 - index]?.mesh;
-      const visible = coverRay.intersectObjects(occluders, false).length === 0
-        && (!otherBox || coverRay.intersectObject(otherBox, false).length === 0);
-      if (visible) {
-        cover.matrixWorld.decompose(focusCover.position, focusCover.quaternion, focusCover.scale);
-        const source = (cover.element as HTMLImageElement).src;
-        if (focusImage.src !== source) focusImage.src = source;
-        focusImage.style.filter = cover.element.style.filter;
-        focusCover.visible = true;
-      }
-    });
-    coverLayer.domElement.style.maskImage = displayed ? `url("#${mask.id}")` : 'none';
     coverLayer.render(scene, camera);
-    foreground.render(foregroundScene, camera);
     if (hitSwitch || lightingChanging || focus !== focusTarget || cameraTurning || browseFov !== fieldOfView.browse) {
       renderSoon();
     } else {
@@ -642,7 +599,6 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     camera.updateProjectionMatrix();
     renderer.setSize(clientWidth, clientHeight, false);
     coverLayer.setSize(clientWidth, clientHeight);
-    foreground.setSize(clientWidth, clientHeight);
     renderSoon();
   }
 
@@ -650,7 +606,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     targetYaw = angle;
     targetPitch = elevation;
     const distance = (shelf: PrototypeShelf) => Math.abs(shortestTurn(angle, shelf.angle))
-      - Math.atan(rackWidth(shelf.columns) / (2 * ringRadius));
+      - shelfHalfAngle(shelf.columns, ringRadius);
     const next = shelves.reduce((closest, shelf) => distance(shelf) < distance(closest) ? shelf : closest);
     if (activeShelf !== next) {
       activeShelf = next;
@@ -672,7 +628,8 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   }
 
   function aimAtDisplayShelf(placement: DisplayBox) {
-    aim(yaw + shortestTurn(yaw, -placement.facing), browsePitch);
+    const {angle} = shelves.find(shelf => shelf.id === placement.shelfId)!;
+    aim(yaw + shortestTurn(yaw, angle), browsePitch);
   }
 
   function faceShelf(shelfId: ShelfId) {
@@ -820,8 +777,6 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       pendingCovers.clear();
       detailCovers.clear();
       coverLayer.domElement.remove();
-      foreground.domElement.remove();
-      maskDefinitions.remove();
       textures.forEach(texture => texture.dispose());
       materials.forEach(surface => surface.dispose());
       geometries.forEach(geometry => geometry.dispose());
@@ -831,34 +786,4 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       canvas.remove();
     },
   };
-}
-
-function coverCutout(box: THREE.Mesh, camera: THREE.PerspectiveCamera) {
-  const screen: THREE.Vector2[] = [];
-  for (const x of [-0.5, 0.5]) {
-    for (const y of [-0.5, 0.5]) {
-      for (const z of [-0.5, 0.5]) {
-        const corner = new THREE.Vector3(x, y, z).applyMatrix4(box.matrixWorld);
-        if (corner.clone().applyMatrix4(camera.matrixWorldInverse).z >= -camera.near) return '';
-        corner.project(camera);
-        screen.push(new THREE.Vector2((corner.x + 1) / 2, (1 - corner.y) / 2));
-      }
-    }
-  }
-  screen.sort((a, b) => a.x - b.x || a.y - b.y);
-  function edge(points: THREE.Vector2[]) {
-    const result: THREE.Vector2[] = [];
-    for (const next of points) {
-      while (result.length >= 2) {
-        const a = result[result.length - 2];
-        const b = result[result.length - 1];
-        if ((b.x - a.x) * (next.y - a.y) > (b.y - a.y) * (next.x - a.x)) break;
-        result.pop();
-      }
-      result.push(next);
-    }
-    return result.slice(0, -1);
-  }
-  const outline = [...edge(screen), ...edge(screen.reverse())];
-  return outline.map(({x, y}) => `${x.toFixed(5)},${y.toFixed(5)}`).join(' ');
 }
