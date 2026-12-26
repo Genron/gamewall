@@ -6,16 +6,27 @@ import type {PrototypeShelf, ShelfId} from './prototypeLayout';
 
 interface DisplayBox {
   game: Item;
+  shelfId: ShelfId;
+  compartment: Compartment;
   mesh: THREE.Mesh<THREE.BoxGeometry, THREE.MeshStandardMaterial[]>;
   home: THREE.Vector3;
   facing: number;
   cover: CSS3DObject;
   coverReady: boolean;
+  brightness: number;
+}
+
+interface Compartment {
+  lamp: THREE.MeshStandardMaterial;
+  interior: THREE.MeshStandardMaterial;
+  level: number;
+  target: number;
 }
 
 interface GalleryEvents {
   select: (game: Item | null) => void;
   face: (shelf: ShelfId) => void;
+  switching: (active: boolean) => void;
 }
 
 export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf[], events: GalleryEvents) {
@@ -36,12 +47,38 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   foreground.domElement.setAttribute('aria-hidden', 'true');
   host.appendChild(foreground.domElement);
   const foregroundScene = new THREE.Scene();
-  const focusImage = document.createElement('img');
-  focusImage.alt = '';
-  focusImage.className = 'gallery-prototype__cover';
-  const focusCover = new CSS3DObject(focusImage);
-  focusCover.visible = false;
-  foregroundScene.add(focusCover);
+  const foregroundCovers = Array.from({length: 2}, () => {
+    const image = document.createElement('img');
+    image.alt = '';
+    image.className = 'gallery-prototype__cover';
+    const cover = new CSS3DObject(image);
+    foregroundScene.add(cover);
+    return {image, cover};
+  });
+  // DOM covers lack a WebGL depth buffer. A luminance mask subtracts both
+  // moving silhouettes from the shelf covers, even when they overlap on screen.
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  const maskDefinitions = document.createElementNS(svgNamespace, 'svg');
+  maskDefinitions.setAttribute('width', '0');
+  maskDefinitions.setAttribute('height', '0');
+  maskDefinitions.setAttribute('aria-hidden', 'true');
+  maskDefinitions.style.position = 'absolute';
+  const mask = document.createElementNS(svgNamespace, 'mask');
+  mask.id = `gallery-covers-${THREE.MathUtils.generateUUID()}`;
+  mask.setAttribute('maskContentUnits', 'objectBoundingBox');
+  const maskBackground = document.createElementNS(svgNamespace, 'rect');
+  maskBackground.setAttribute('width', '1');
+  maskBackground.setAttribute('height', '1');
+  maskBackground.setAttribute('fill', 'white');
+  mask.append(maskBackground);
+  const cutouts = foregroundCovers.map(() => {
+    const polygon = document.createElementNS(svgNamespace, 'polygon');
+    polygon.setAttribute('fill', 'black');
+    mask.append(polygon);
+    return polygon;
+  });
+  maskDefinitions.append(mask);
+  host.append(maskDefinitions);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(50, 1, 0.03, 24);
@@ -49,6 +86,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   const materials = new Set<THREE.Material>();
   const geometries = new Set<THREE.BufferGeometry>();
   const occluders: THREE.Mesh[] = [];
+  const compartments = new Map<string, Compartment>();
   const boxes = new Map<string, DisplayBox>();
   const rayTargets = new Map<THREE.Object3D, DisplayBox>();
   const shelfLevels = Math.max(rack.levels, ...shelves.map(shelf => shelf.rows.length));
@@ -162,7 +200,10 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   const wood = material(0xe9d3b6);
   const back = material(0x9d7f60);
   const plaque = material(0xf2e1ca);
-  const sideMaterials = new Map<number, THREE.MeshStandardMaterial>();
+  const interiorDim = new THREE.Color(0x6b5746);
+  const interiorLit = new THREE.Color(0xb29473);
+  const lampDim = new THREE.Color(0x64523f);
+  const lampLit = new THREE.Color(0xffdfa3);
   let disposed = false;
 
   shelves.forEach(shelf => {
@@ -189,6 +230,29 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     for (let level = 0; level <= shelfLevels; level++) {
       const boardY = rack.lowerOpening + level * rack.levelPitch - rack.board / 2;
       structure(wood, [rack.width, rack.board, rack.depth], [0, boardY, -rack.depth / 2]);
+    }
+    for (let slot = 0; slot < shelfLevels * rack.columns; slot++) {
+      const {x, bottom} = slotPosition(slot, shelfLevels);
+      const opening = rack.clearOpening;
+      const interiorDepth = rack.depth - 0.053;
+      const interior = material(interiorDim);
+      interior.emissive.setHex(0xeab475);
+      interior.emissiveIntensity = 0;
+      const lining = 0.002;
+      const middle = bottom + opening / 2;
+      const depthCentre = -interiorDepth / 2;
+      block(group, interior, [opening, opening, lining], [x, middle, -interiorDepth]).receiveShadow = true;
+      for (const edge of [-1, 1]) {
+        block(group, interior, [opening, lining, interiorDepth],
+          [x, middle + edge * (opening - lining) / 2, depthCentre]).receiveShadow = true;
+        block(group, interior, [lining, opening, interiorDepth],
+          [x + edge * (opening - lining) / 2, middle, depthCentre]).receiveShadow = true;
+      }
+      const lamp = material(lampDim);
+      lamp.emissive.copy(lampLit);
+      lamp.emissiveIntensity = 0;
+      block(group, lamp, [0.11, 0.012, 0.026], [x, bottom + opening - 0.009, -0.028]);
+      compartments.set(slotKey(shelf.id, slot), {lamp, interior, level: 0, target: 0});
     }
     const signY = top + rack.header / 2;
     structure(wood, [rack.width, rack.header, rack.depth], [0, signY, -rack.depth / 2]);
@@ -217,8 +281,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       const color = boxColor(game.id);
       const face = material(0xffffff);
       face.map = label(game.name, color, 'cover');
-      const side = sideMaterials.get(game.id) ?? material(color);
-      sideMaterials.set(game.id, side);
+      const side = material(color);
       const box = new THREE.Mesh(unitBox, [side, side, side, side, face, side]);
       box.castShadow = true;
       box.rotation.y = -shelf.angle;
@@ -236,8 +299,12 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       cover.visible = false;
       box.add(cover);
       scene.add(box);
-      const placement: DisplayBox = {game, mesh: box, home, facing: -shelf.angle, cover, coverReady: false};
-      boxes.set(slotKey(shelf.id, slot), placement);
+      const key = slotKey(shelf.id, slot);
+      const placement: DisplayBox = {
+        game, shelfId: shelf.id, compartment: compartments.get(key)!, mesh: box, home, facing: -shelf.angle,
+        cover, coverReady: false, brightness: 1,
+      };
+      boxes.set(key, placement);
       rayTargets.set(box, placement);
     }));
   });
@@ -308,8 +375,14 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
 
   let yaw = 0;
   let targetYaw = 0;
+  const browsePitch = -Math.atan(0.058);
+  const browseHeight = shelfHeight / 2 + 0.14;
+  let pitch = browsePitch;
+  let targetPitch = browsePitch;
   let displayed: DisplayBox | null = null;
   let closing = false;
+  let hitSwitch: {outgoing: DisplayBox; elapsed: number; initialProgress: number;
+    initialYaw: number; initialPitch: number; lateral: THREE.Vector3} | null = null;
   let focus = 0;
   let fieldOfView = cameraFieldOfView(1, shelfLevels);
   let activeShelf: ShelfId = 'K1';
@@ -322,51 +395,107 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   const faceNormal = new THREE.Vector3();
   const coverRay = new THREE.Raycaster();
 
+  function moveBox(placement: DisplayBox, progress: number, lateral?: THREE.Vector3, lateralProgress = 0) {
+    const {mesh: body, facing} = placement;
+    const arc = Math.sin(progress * Math.PI);
+    destination.set(0, pedestal.height + body.scale.y / 2 + 0.002, 0);
+    body.position.lerpVectors(placement.home, destination, progress);
+    body.position.y += arc * 0.39;
+    if (lateral) body.position.addScaledVector(lateral, lateralProgress);
+    body.rotation.y = facing + shortestTurn(facing, -yaw) * progress;
+  }
+
   function draw(time: number) {
     frame = 0;
     const elapsed = previousTime ? Math.min(0.04, (time - previousTime) / 1000) : 1 / 60;
     previousTime = time;
     const instant = reducedMotion.matches;
-    yaw = instant ? targetYaw : THREE.MathUtils.damp(yaw, targetYaw, 15, elapsed);
     const focusTarget = displayed && !closing ? 1 : 0;
-    focus = instant ? focusTarget : THREE.MathUtils.clamp(focus + Math.sign(focusTarget - focus) * elapsed / 0.82, 0, 1);
-    if (Math.abs(focus - focusTarget) < 0.025) focus = focusTarget;
+    let returningProgress = 0;
+    if (hitSwitch) {
+      hitSwitch.elapsed += elapsed;
+      focus = instant ? 1 : Math.min(hitSwitch.elapsed / 1.2, 1);
+      const blend = THREE.MathUtils.smoothstep(focus, 0, 1);
+      yaw = THREE.MathUtils.lerp(hitSwitch.initialYaw, targetYaw, blend);
+      pitch = THREE.MathUtils.lerp(hitSwitch.initialPitch, targetPitch, blend);
+      returningProgress = hitSwitch.initialProgress * (1 - blend);
+    } else {
+      yaw = instant ? targetYaw : THREE.MathUtils.damp(yaw, targetYaw, 15, elapsed);
+      pitch = instant ? targetPitch : THREE.MathUtils.damp(pitch, targetPitch, 15, elapsed);
+      focus = instant ? focusTarget : THREE.MathUtils.clamp(focus + Math.sign(focusTarget - focus) * elapsed / 0.82, 0, 1);
+      if (Math.abs(focus - focusTarget) < 0.025) focus = focusTarget;
+    }
+    const cameraTurning = Math.abs(yaw - targetYaw) > 0.001 || Math.abs(pitch - targetPitch) > 0.001;
     const progress = THREE.MathUtils.smoothstep(focus, 0, 1);
+    const lateralProgress = Math.sin(progress * Math.PI);
+    const cameraProgress = hitSwitch
+      ? Math.max(0, returningProgress + progress - 0.48 * lateralProgress)
+      : progress;
     direction.set(Math.sin(yaw), 0, -Math.cos(yaw));
-    const fov = THREE.MathUtils.lerp(fieldOfView.browse, fieldOfView.detail, progress);
+    const fov = THREE.MathUtils.lerp(fieldOfView.browse, fieldOfView.detail, cameraProgress);
     if (fov !== camera.fov) {
       camera.fov = fov;
       camera.updateProjectionMatrix();
     }
-    camera.position.copy(direction).multiplyScalar(-1.14 * progress);
-    const pedestalFocus = pedestal.height + (displayed?.mesh.scale.y ?? boxSize.longEdge) / 2 + 0.002;
-    camera.position.y = THREE.MathUtils.lerp(shelfHeight / 2 + 0.14, pedestalFocus, progress);
+    camera.position.copy(direction).multiplyScalar(-1.14 * cameraProgress);
+    const incomingHeight = displayed?.mesh.scale.y ?? boxSize.longEdge;
+    const boxHeight = hitSwitch ? THREE.MathUtils.lerp(hitSwitch.outgoing.mesh.scale.y, incomingHeight, progress) : incomingHeight;
+    const pedestalFocus = pedestal.height + boxHeight / 2 + 0.002;
+    camera.position.y = THREE.MathUtils.lerp(browseHeight, pedestalFocus, cameraProgress);
     look.copy(camera.position).add(direction);
-    look.y -= 0.058 * (1 - progress);
+    look.y += Math.tan(pitch) * (1 - cameraProgress);
     camera.lookAt(look);
 
     if (displayed) {
-      const body = displayed.mesh;
-      const facing = displayed.facing;
-      destination.set(0, pedestal.height + body.scale.y / 2 + 0.002, 0);
-      body.position.lerpVectors(displayed.home, destination, progress);
-      body.position.y += Math.sin(progress * Math.PI) * 0.39;
-      body.rotation.y = facing + shortestTurn(facing, -yaw) * progress;
+      moveBox(displayed, progress, hitSwitch?.lateral, lateralProgress);
       if (closing && focus === 0) {
-        body.position.copy(displayed.home);
-        body.rotation.y = facing;
+        returnHome(displayed);
         displayed = null;
         closing = false;
         events.select(null);
       }
     }
-    renderer.render(scene, camera);
-    focusCover.visible = false;
+    if (hitSwitch) {
+      moveBox(hitSwitch.outgoing, returningProgress, hitSwitch.lateral, -lateralProgress);
+      if (focus === 1) {
+        returnHome(hitSwitch.outgoing);
+        hitSwitch = null;
+        events.switching(false);
+      }
+    }
+    let lightingChanging = false;
+    compartments.forEach(compartment => {
+      const {level, target, lamp, interior} = compartment;
+      if (level === target) return;
+      const next = instant ? target : THREE.MathUtils.damp(level, target, 12, elapsed);
+      compartment.level = Math.abs(next - target) < 0.003 ? target : next;
+      lightingChanging ||= compartment.level !== target;
+      interior.color.lerpColors(interiorDim, interiorLit, compartment.level);
+      interior.emissiveIntensity = 0.14 * compartment.level;
+      lamp.color.lerpColors(lampDim, lampLit, compartment.level);
+      lamp.emissiveIntensity = 0.75 * compartment.level;
+    });
     boxes.forEach(placement => {
-      if (!placement.coverReady) return;
+      const boxProgress = placement === displayed ? progress : placement === hitSwitch?.outgoing ? returningProgress : 0;
+      const lightLevel = THREE.MathUtils.lerp(placement.compartment.level, 1, boxProgress);
+      const brightness = THREE.MathUtils.lerp(0.56, 1, lightLevel);
+      if (brightness === placement.brightness) return;
+      placement.brightness = brightness;
+      placement.cover.element.style.filter = brightness === 1 ? '' : `brightness(${brightness})`;
+      placement.mesh.material[0].color.set(boxColor(placement.game.id)).multiplyScalar(brightness ** 2);
+      placement.mesh.material[4].color.setScalar(brightness ** 2);
+    });
+    renderer.render(scene, camera);
+    boxes.forEach(placement => {
+      placement.cover.visible = placement.coverReady && placement !== displayed && placement !== hitSwitch?.outgoing;
+    });
+    const foregroundBoxes = [displayed, hitSwitch?.outgoing];
+    foregroundCovers.forEach(({cover: focusCover, image: focusImage}, index) => {
+      const placement = foregroundBoxes[index];
+      focusCover.visible = false;
+      cutouts[index].setAttribute('points', placement ? coverCutout(placement.mesh, camera) : '');
+      if (!placement?.coverReady) return;
       const {cover, mesh: body} = placement;
-      cover.visible = placement !== displayed;
-      if (placement !== displayed) return;
       cover.getWorldPosition(coverCentre);
       faceNormal.set(Math.sin(body.rotation.y), 0, Math.cos(body.rotation.y));
       look.subVectors(coverCentre, camera.position);
@@ -374,20 +503,21 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       if (faceNormal.dot(look) >= 0) return;
       coverRay.set(camera.position, look.normalize());
       coverRay.far = distance;
-      const visible = coverRay.intersectObjects(occluders, false).length === 0;
+      const otherBox = foregroundBoxes[1 - index]?.mesh;
+      const visible = coverRay.intersectObjects(occluders, false).length === 0
+        && (!otherBox || coverRay.intersectObject(otherBox, false).length === 0);
       if (visible) {
         cover.matrixWorld.decompose(focusCover.position, focusCover.quaternion, focusCover.scale);
         const source = (cover.element as HTMLImageElement).src;
         if (focusImage.src !== source) focusImage.src = source;
+        focusImage.style.filter = cover.element.style.filter;
         focusCover.visible = true;
       }
     });
-    // DOM covers lack a WebGL depth buffer. Cut out the moving box silhouette
-    // behind its foreground cover, leaving the rendered sides and lid visible.
-    coverLayer.domElement.style.clipPath = displayed ? coverCutout(displayed.mesh, camera) : 'none';
+    coverLayer.domElement.style.maskImage = displayed ? `url("#${mask.id}")` : 'none';
     coverLayer.render(scene, camera);
     foreground.render(foregroundScene, camera);
-    if (focus !== focusTarget || Math.abs(yaw - targetYaw) > 0.0005) {
+    if (hitSwitch || lightingChanging || focus !== focusTarget || cameraTurning) {
       renderSoon();
     } else {
       previousTime = 0;
@@ -410,9 +540,9 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     renderSoon();
   }
 
-  function turnTo(angle: number) {
-    if (displayed) return;
+  function aim(angle: number, elevation: number) {
     targetYaw = angle;
+    targetPitch = elevation;
     const next = shelves.reduce((closest, shelf) =>
       Math.abs(shortestTurn(angle, shelf.angle)) < Math.abs(shortestTurn(angle, closest.angle)) ? shelf : closest);
     if (activeShelf !== next.id) {
@@ -422,13 +552,38 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     renderSoon();
   }
 
-  function open(placement: DisplayBox) {
-    if (displayed) return;
+  function turnTo(angle: number) {
+    if (hitSwitch || (displayed && !closing)) return;
+    aim(angle, browsePitch);
+  }
+
+  function aimAtBox(placement: DisplayBox) {
+    const {x, y, z} = placement.home;
+    const angle = Math.atan2(x, -z);
+    aim(yaw + shortestTurn(yaw, angle), Math.atan2(y - browseHeight, Math.hypot(x, z)));
+  }
+
+  function faceShelf(shelfId: ShelfId) {
+    const angle = shelves.find(entry => entry.id === shelfId)!.angle;
+    turnTo(targetYaw + shortestTurn(targetYaw, angle));
+  }
+
+  function returnHome(placement: DisplayBox) {
+    placement.mesh.position.copy(placement.home);
+    placement.mesh.rotation.y = placement.facing;
+  }
+
+  function show(placement: DisplayBox) {
     displayed = placement;
-    targetYaw = yaw;
     events.select(placement.game);
     loadDetailCover(placement);
     renderSoon();
+  }
+
+  function open(placement: DisplayBox) {
+    if (displayed || hitSwitch) return;
+    targetYaw = yaw;
+    show(placement);
   }
 
   function openSlot(key: string) {
@@ -437,8 +592,10 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   }
 
   function close() {
-    if (!displayed) return;
+    if (!displayed || closing || hitSwitch) return;
     closing = true;
+    if (displayed.shelfId !== activeShelf) faceShelf(displayed.shelfId);
+    else targetPitch = browsePitch;
     renderSoon();
   }
 
@@ -455,14 +612,14 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
 
   let drag: {id: number; x: number; startYaw: number; moved: boolean} | null = null;
   function pointerDown(event: PointerEvent) {
-    if (displayed || !event.isPrimary || event.button !== 0) return;
+    if (displayed || hitSwitch || !event.isPrimary || event.button !== 0) return;
     drag = {id: event.pointerId, x: event.clientX, startYaw: targetYaw, moved: false};
     canvas.setPointerCapture(event.pointerId);
   }
 
   function pointerMove(event: PointerEvent) {
     if (!drag || drag.id !== event.pointerId) {
-      canvas.style.cursor = !displayed && hit(event) ? 'pointer' : 'grab';
+      canvas.style.cursor = !displayed && !hitSwitch && hit(event) ? 'pointer' : 'grab';
       return;
     }
     const offset = event.clientX - drag.x;
@@ -484,7 +641,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   }
 
   function wheel(event: WheelEvent) {
-    if (displayed || event.ctrlKey) return;
+    if (displayed || hitSwitch || event.ctrlKey) return;
     event.preventDefault();
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
     const unit = event.deltaMode === 1 ? 0.025 : event.deltaMode === 2 ? 0.28 : 0.0018;
@@ -504,11 +661,34 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   return {
     openSlot,
     close,
-    step: (direction: number) => turnTo(targetYaw + direction * rack.pitch),
-    face: (shelf: ShelfId) => {
-      const angle = shelves.find(entry => entry.id === shelf)!.angle;
-      turnTo(targetYaw + shortestTurn(targetYaw, angle));
+    setLitSlots(slots: ReadonlySet<string>) {
+      compartments.forEach((compartment, key) => {
+        compartment.target = slots.has(key) ? 1 : 0;
+      });
+      renderSoon();
     },
+    replaceSlot(key: string) {
+      const placement = boxes.get(key);
+      if (!placement || !displayed || closing || hitSwitch || displayed === placement) return;
+      aimAtBox(placement);
+      if (reducedMotion.matches) {
+        returnHome(displayed);
+        show(placement);
+        return;
+      }
+      const midYaw = (yaw + targetYaw) / 2;
+      const lateral = new THREE.Vector3(Math.cos(midYaw), 0, Math.sin(midYaw));
+      const separation = lateral.dot(new THREE.Vector3().subVectors(placement.home, displayed.home));
+      lateral.multiplyScalar(separation < 0 ? -0.27 : 0.27);
+      hitSwitch = {
+        outgoing: displayed, elapsed: 0, initialProgress: THREE.MathUtils.smoothstep(focus, 0, 1),
+        initialYaw: yaw, initialPitch: pitch, lateral,
+      };
+      events.switching(true);
+      show(placement);
+    },
+    step: (direction: number) => turnTo(targetYaw + direction * rack.pitch),
+    face: faceShelf,
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);
@@ -524,6 +704,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       detailCovers.clear();
       coverLayer.domElement.remove();
       foreground.domElement.remove();
+      maskDefinitions.remove();
       textures.forEach(texture => texture.dispose());
       materials.forEach(surface => surface.dispose());
       geometries.forEach(geometry => geometry.dispose());
@@ -541,9 +722,9 @@ function coverCutout(box: THREE.Mesh, camera: THREE.PerspectiveCamera) {
     for (const y of [-0.5, 0.5]) {
       for (const z of [-0.5, 0.5]) {
         const corner = new THREE.Vector3(x, y, z).applyMatrix4(box.matrixWorld);
-        if (corner.clone().applyMatrix4(camera.matrixWorldInverse).z >= -camera.near) return 'none';
+        if (corner.clone().applyMatrix4(camera.matrixWorldInverse).z >= -camera.near) return '';
         corner.project(camera);
-        screen.push(new THREE.Vector2((corner.x + 1) * 50, (1 - corner.y) * 50));
+        screen.push(new THREE.Vector2((corner.x + 1) / 2, (1 - corner.y) / 2));
       }
     }
   }
@@ -562,6 +743,5 @@ function coverCutout(box: THREE.Mesh, camera: THREE.PerspectiveCamera) {
     return result.slice(0, -1);
   }
   const outline = [...edge(screen), ...edge(screen.reverse())];
-  const polygon = [...outline, outline[0]].map(({x, y}) => x.toFixed(3) + '% ' + y.toFixed(3) + '%');
-  return 'polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ' + polygon.join(', ') + ', 0 0)';
+  return outline.map(({x, y}) => `${x.toFixed(5)},${y.toFixed(5)}`).join(' ');
 }

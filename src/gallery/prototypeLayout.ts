@@ -53,7 +53,7 @@ export function groupPlayerRows(games: Item[]): PlayerRow[] {
   const groups = [...playerGroups, {label: 'Spielerzahl offen'}];
   const grouped = groups.map(() => [] as Item[]);
   for (const game of games) {
-    const count = Math.max(0, ...game.bestPlayers_numeric.filter(n => Number.isInteger(n) && n > 0)) || game.maxPlayers;
+    const count = game.maxPlayers;
     const group = count > 0 ? playerGroups.findIndex(entry => count <= entry.upTo) : groups.length - 1;
     grouped[group].push(game);
   }

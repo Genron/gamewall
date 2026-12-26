@@ -29,12 +29,12 @@ function game(id: number, name: string, bestPlayers_numeric: number[], maxPlayer
   return {id, name, bestPlayers_numeric, maxPlayers} as Item;
 }
 
-test('groups by the highest recommendation and continues alphabetically across row boundaries', () => {
+test('groups by the publisher maximum and continues alphabetically across row boundaries', () => {
   const rows = groupPlayerRows([
-    game(1, 'Zug', [1, 2], 4),
-    game(2, 'Atlas', [2], 4),
-    game(3, 'Mitte', [], 2),
-    game(4, 'Kartenspiel', [2], 3),
+    game(1, 'Zug', [1, 2], 2),
+    game(2, 'Atlas', [2], 2),
+    game(3, 'Mitte', [4], 2),
+    game(4, 'Kartenspiel', [2], 2),
     game(5, 'Rallye', [4, 5, 6], 6),
     game(6, 'Burg', [3, 4], 5),
     game(7, 'Fehlende Daten', [], 0),
@@ -42,8 +42,7 @@ test('groups by the highest recommendation and continues alphabetically across r
   expect(rows.map(row => [row.label, row.games.map(({name}) => name)])).toEqual([
     ['1–2 Personen', ['Atlas', 'Kartenspiel', 'Mitte']],
     ['1–2 Personen', ['Zug']],
-    ['3–4 Personen', ['Burg']],
-    ['5–6 Personen', ['Rallye']],
+    ['5–6 Personen', ['Burg', 'Rallye']],
     ['Spielerzahl offen', ['Fehlende Daten']],
   ]);
 });
