@@ -4,6 +4,7 @@ export interface Item {
   rating: number;
   backgroundImage: string;
   thumbnail: string;
+  coverColor?: string;
   name: string;
   year: number;
   minPlayers: number;

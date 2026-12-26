@@ -146,30 +146,6 @@ export function rackHeight() {
   return rack.plinth + rack.board + rack.levels * rack.levelPitch + rack.header;
 }
 
-const boxColors: Partial<Record<number, string>> = {
-  382158: '#ad652e', // Almighty
-  359871: '#252633', // Arcs
-  365717: '#30274d', // Clank!
-  334986: '#386a86', // Daybreak
-  441850: '#343956', // Echoes of Time
-  199792: '#706341', // Everdell
-  366013: '#963525', // Heat
-  356033: '#1d6475', // Libertalia
-  1927: '#9b6238', // Munchkin
-  413246: '#45444b', // Bomb Busters
-  333255: '#224f4b', // Keep the Heroes Out!
-  331265: '#9b6927', // Port Royal
-  307002: '#56726d', // Regicide
-  121921: '#595a43', // Robinson Crusoe
-  228855: '#2e5d60', // Set a Watch
-  284083: '#182b4c', // The Crew
-  28023: '#704738', // Jamaica
-};
-
-export function boxColor(id: number) {
-  return boxColors[id] ?? '#75604d';
-}
-
 export function slotKey(shelf: ShelfId, slot: number) {
   return `${shelf}:${slot}`;
 }

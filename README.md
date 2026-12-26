@@ -13,4 +13,6 @@ Node.js 25 entspricht der Version in GitHub Actions.
 
 Der optionale Import mit `node scripts/fetchCollection.js` benötigt `USER_NAME` und `BEARER_TOKEN` in der Umgebung und aktualisiert `public/gamewall.json` und `public/links.json`. GitHub Actions importiert auf `main` und veröffentlicht den Build in `gh-pages`. Pull Requests werden mit den eingecheckten Daten geprüft.
 
+Der Import ermittelt die Schachtelfarben automatisch anhand der Cover und benötigt dafür FFmpeg im Suchpfad. Mit `npm run covers:refresh` lassen sich die Farben für die vorhandene Sammlung ohne erneuten BoardGameGeek-Import aktualisieren.
+
 [AGENTS.md](AGENTS.md) enthält die Einstiegspunkte für Änderungen.

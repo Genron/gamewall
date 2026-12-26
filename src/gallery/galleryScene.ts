@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {CSS3DObject, CSS3DRenderer} from 'three/examples/jsm/renderers/CSS3DRenderer.js';
 import type {Item} from '../collection/types';
-import {adjacentShelf, boxColor, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
+import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
+import {coverSampleSize, dominantCoverColor, neutralBoxColor, validCoverColor} from './coverColor';
 import type {PrototypeShelf, ShelfId} from './prototypeLayout';
 import {ringPoint, shelfSectorGeometry} from './shelfGeometry';
 
@@ -17,6 +18,7 @@ interface DisplayBox {
   cover: CSS3DObject;
   aperture: THREE.Mesh;
   coverReady: boolean;
+  baseColor: string;
   brightness: number;
 }
 
@@ -101,7 +103,12 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       context.fillStyle = background;
       context.fillRect(0, 0, image.width, image.height);
     }
-    context.fillStyle = sign ? '#413123' : '#fff3df';
+    if (sign) {
+      context.fillStyle = '#413123';
+    } else {
+      const {r, g, b} = new THREE.Color(background);
+      context.fillStyle = r * 0.2126 + g * 0.7152 + b * 0.0722 >= 0.18 ? '#191919' : '#ffffff';
+    }
     context.font = sign ? '600 49px system-ui' : '700 44px system-ui';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
@@ -357,7 +364,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   shelves.forEach(shelf => {
     shelf.games.forEach((game, slot) => {
       const {x, bottom} = slotPosition(slot, shelf.columns);
-      const color = boxColor(game.id);
+      const color = validCoverColor(game.coverColor) ? game.coverColor : neutralBoxColor;
       const face = material(0xffffff);
       face.map = label(game.name, color);
       const side = material(color);
@@ -386,7 +393,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       const key = slotKey(shelf.id, slot);
       const placement: DisplayBox = {
         game, shelfId: shelf.id, compartment: compartments.get(key)!, mesh: box, home, facing: -angle,
-        homeScale: box.scale.clone(), cover, aperture, coverReady: false, brightness: 1,
+        homeScale: box.scale.clone(), cover, aperture, coverReady: false, baseColor: color, brightness: 1,
       };
       boxes.set(key, placement);
       rayTargets.set(box, placement);
@@ -402,6 +409,59 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
 
   const pendingCovers = new Set<HTMLImageElement>();
   const detailCovers = new Map<number, HTMLImageElement>();
+
+  function updateSideColor(placement: DisplayBox) {
+    placement.mesh.material[0].color.set(placement.baseColor).multiplyScalar(placement.brightness ** 2);
+  }
+
+  // Older catalogues may not contain the imported colour yet. Keep this
+  // request separate from the displayed cover: a CDN can allow ordinary
+  // images but disallow reading their pixels (CORS).
+  function loadCoverColor(placements: DisplayBox[], urls: string[]) {
+    const source = new Image();
+    source.crossOrigin = 'anonymous';
+    pendingCovers.add(source);
+    let index = 0;
+    const next = () => {
+      if (!disposed && ++index < urls.length) source.src = urls[index];
+      else pendingCovers.delete(source);
+    };
+    source.addEventListener('load', () => {
+      if (disposed) return;
+      try {
+        const sample = document.createElement('canvas');
+        sample.width = sample.height = coverSampleSize;
+        const context = sample.getContext('2d', {willReadFrequently: true});
+        if (context) {
+          context.drawImage(source, 0, 0, sample.width, sample.height);
+          const color = dominantCoverColor(context.getImageData(0, 0, sample.width, sample.height).data,
+            sample.width, sample.height);
+          if (color) {
+            pendingCovers.delete(source);
+            placements.forEach(placement => {
+              placement.baseColor = color;
+              updateSideColor(placement);
+              if (!placement.coverReady) {
+                const face = placement.mesh.material[4];
+                if (face.map) {
+                  textures.delete(face.map);
+                  face.map.dispose();
+                }
+                face.map = label(placement.game.name, color);
+              }
+            });
+            renderSoon();
+            return;
+          }
+        }
+      } catch {
+        // A blocked or unreadable image must not prevent cover display.
+      }
+      next();
+    });
+    source.addEventListener('error', next);
+    source.src = urls[0];
+  }
 
   function applyCover(placement: DisplayBox, source: HTMLImageElement) {
     if (!placement.coverReady) {
@@ -439,6 +499,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     const {game} = placements[0];
     const urls = Array.from(new Set([game.thumbnail, game.backgroundImage].filter(Boolean)));
     if (urls.length === 0) return;
+    if (!validCoverColor(game.coverColor)) loadCoverColor(placements, urls);
     const source = new Image();
     pendingCovers.add(source);
     let index = 0;
@@ -575,7 +636,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       if (brightness === placement.brightness) return;
       placement.brightness = brightness;
       placement.cover.element.style.filter = brightness === 1 ? '' : `brightness(${brightness})`;
-      placement.mesh.material[0].color.set(boxColor(placement.game.id)).multiplyScalar(brightness ** 2);
+      updateSideColor(placement);
       placement.mesh.material[4].color.setScalar(brightness ** 2);
     });
     renderer.render(scene, camera);

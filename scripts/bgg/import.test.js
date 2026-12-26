@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {downloadOwnedGames} from './client.js';
 import {normalizeCollection} from './normalize.js';
+import {addCoverColors} from './coverColors.js';
+import {coverSampleSize} from '../../src/gallery/coverColor.js';
 
 const credentials = {username: 'name & friends', token: 'test-token', retryDelayMs: 0};
 
@@ -119,4 +121,30 @@ test('preserves ranking, tag counts and optional fields in the public catalogue'
     assert.equal(items[1].thumbnail, 'cover.png');
     assert.deepEqual(items[1].links, []);
     assert.deepEqual(items[1].bestPlayers_numeric, []);
+});
+
+test('calculates colors for arbitrary games, sharing cover downloads and falling back to larger images', async () => {
+    const items = [
+        {id: 1, thumbnail: 'red', backgroundImage: 'unused'},
+        {id: 2, thumbnail: 'red'},
+        {id: 3, thumbnail: 'missing', backgroundImage: 'blue'},
+        {id: 4, thumbnail: 'broken'},
+        {id: 5},
+    ];
+    const requests = [];
+    await addCoverColors(items, {
+        fetchImpl: async url => {
+            requests.push(url);
+            return url === 'missing' ? new Response(null, {status: 404}) : new Response(url);
+        },
+        decode: async bytes => {
+            const key = bytes.toString();
+            if (key === 'broken') throw new Error('Cannot decode');
+            const pixel = key === 'red' ? [192, 30, 12, 255] : [20, 60, 170, 255];
+            return Uint8Array.from(Array.from({length: coverSampleSize ** 2}, () => pixel).flat());
+        },
+        warn: () => {},
+    });
+    assert.deepEqual(items.map(item => item.coverColor), ['#c01e0c', '#c01e0c', '#143caa', undefined, undefined]);
+    assert.deepEqual(requests.sort(), ['blue', 'broken', 'missing', 'red']);
 });
