@@ -1,4 +1,6 @@
 import type {Collection, Item} from '../collection/types';
+import {classifyGalleryAreas, galleryAreas} from './galleryAreas';
+import type {AreaId} from './galleryAreas';
 
 const opening = 0.4;
 const levels = 4;
@@ -26,35 +28,6 @@ export const pedestal = {radius: 0.58, height: 0.11};
 export const detailBox = {scale: 2.75, yaw: 20 * Math.PI / 180};
 export const detailCamera = {distance: 1.86, height: 0.585, pitch: -0.5 * Math.PI / 180};
 
-// Editorial area assignments from Gamewall-Regalbelegung.md.
-const galleryAreas = [
-  {id: 'D', name: 'Duelle', games: [406652, 345584, 160477, 421006]},
-  {id: 'F', name: 'Familie und Gelegenheitsspiele', games: [
-    423517, 6249, 416851, 105593, 158899, 402283, 169654, 15512, 360177, 336755,
-    40398, 12942, 414107, 381249, 372559, 192291, 123540, 2223, 180020,
-  ]},
-  {id: 'K', name: 'Kooperation', games: [413246, 334986, 333255, 331265, 307002, 121921, 228855, 284083]},
-  {id: 'P', name: 'Party und Deduktion', games: [
-    135779, 240980, 130592, 178900, 131357, 434172, 343282, 311322, 331685, 437581,
-    400498, 1115, 9220, 206915, 25821,
-  ]},
-  {id: 'S', name: 'Strategie', games: [
-    382158, 359871, 365717, 334986, 441850, 199792, 366013, 356033, 1927, 399941,
-    121921, 245655, 421006, 465286, 241724,
-  ]},
-  {id: 'W', name: 'Wettrennen', games: [366013, 28023]},
-] as const;
-
-const bggAreas = [
-  {id: 'C', name: 'Städtebau', tag: {type: 'boardgamecategory', id: 1029}},
-  {id: 'R', name: 'Push Your Luck', tag: {type: 'boardgamemechanic', id: 2661}},
-  {id: 'L', name: 'Plättchenlegen', tag: {type: 'boardgamemechanic', id: 2002}},
-  {id: 'T', name: 'Stichspiele', tag: {type: 'boardgamemechanic', id: 2009}},
-  {id: 'B', name: 'Deck- & Poolbau', tag: {type: 'boardgamemechanic', id: 2664}},
-] as const;
-
-const assignedIds = new Set<number>(galleryAreas.flatMap(area => Array.from<number>(area.games)));
-type AreaId = typeof galleryAreas[number]['id'] | typeof bggAreas[number]['id'] | 'X';
 export type ShelfId = `${AreaId}${number}`;
 export const initialShelfId: ShelfId = 'K1';
 
@@ -72,19 +45,18 @@ const sortByName = new Intl.Collator('de', {numeric: true, sensitivity: 'base'})
 
 export function planPrototypeShelves(items: Collection): PrototypeShelf[] {
   const byId = new Map(items.map(game => [game.id, game]));
-  const areas = [...galleryAreas, {
-    id: 'X', name: 'Weitere Spiele', games: Array.from(byId.keys()).filter(id => !assignedIds.has(id)),
-  }, ...bggAreas] as const;
+  const byArea = new Map<AreaId, Item[]>();
+  byId.forEach(game => {
+    for (const areaId of classifyGalleryAreas(game)) {
+      const titles = byArea.get(areaId) ?? [];
+      titles.push(game);
+      byArea.set(areaId, titles);
+    }
+  });
   const capacity = rack.levels * rack.maxColumns;
-  const shelves = areas.flatMap(area => {
+  const shelves = galleryAreas.flatMap(area => {
     const {id: areaId, name: areaName} = area;
-    const titles = 'tag' in area
-      ? Array.from(byId.values()).filter(game => game.links?.some(link =>
-        link.type === area.tag.type && link.id === area.tag.id))
-      : Array.from<number>(area.games).flatMap(gameId => {
-        const game = byId.get(gameId);
-        return game ? [game] : [];
-      });
+    const titles = byArea.get(areaId) ?? [];
     titles.sort((a, b) => sortByName.compare(a.name, b.name) || a.id - b.id);
     const count = Math.ceil(titles.length / capacity);
     return Array.from({length: count}, (_, index): Omit<PrototypeShelf, 'angle'> => {

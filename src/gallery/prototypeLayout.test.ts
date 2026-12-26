@@ -1,4 +1,5 @@
 import type {Collection, Item} from '../collection/types';
+import {game as fixtureGame} from '../collection/gameFixture';
 import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, detailBox, detailCamera, pedestal, planPrototypeShelves, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
 
 const collection: Collection = require('../../public/gamewall.json');
@@ -65,26 +66,28 @@ test('adds room for wide neighboring shelves on desktop without shrinking the po
   expect(cameraFieldOfView(0.56, rack.radius, 2, neighbors).detail).toBe(portrait.detail);
 });
 
-function game(id: number, name: string, maxPlayers: number): Item {
-  return {id, name, maxPlayers} as Item;
+const cooperativeTag = {id: 2023, type: 'boardgamemechanic', value: 'Cooperative Game'};
+
+function game(id: number, name: string, maxPlayers: number, overrides: Partial<Item> = {}): Item {
+  return fixtureGame(id, {name, maxPlayers, weight_raw: 0, ...overrides});
 }
 
 test('sorts titles across rows regardless of player count', () => {
   const [shelf] = planPrototypeShelves([
-    game(413246, 'Zug', 2),
-    game(334986, 'Atlas', 8),
-    game(333255, 'Mitte', 4),
-    game(331265, 'Kartenspiel', 2),
-    game(307002, 'Rallye', 6),
-    game(121921, 'Burg', 5),
-    game(228855, 'Fehlende Daten', 0),
-  ]);
+    game(1, 'Zug', 2),
+    game(2, 'Atlas', 8),
+    game(3, 'Mitte', 4),
+    game(4, 'Kartenspiel', 2),
+    game(5, 'Rallye', 6),
+    game(6, 'Burg', 5),
+    game(7, 'Fehlende Daten', 0),
+  ].map(item => ({...item, links: [cooperativeTag]})));
   expect(shelf.games.map(({name}) => name)).toEqual(['Atlas', 'Burg', 'Fehlende Daten', 'Kartenspiel', 'Mitte', 'Rallye', 'Zug']);
 });
 
 test('gives each placement a separate slot without leaving gaps between different player counts', () => {
-  const daybreak = game(334986, 'Daybreak', 4);
-  const crew = game(284083, 'The Crew', 5);
+  const daybreak = game(1, 'Daybreak', 4, {links: [cooperativeTag], weight_raw: 3});
+  const crew = game(2, 'The Crew', 5, {links: [cooperativeTag]});
   const shelves = planPrototypeShelves([daybreak, crew]);
   const placements = shelves.flatMap(shelf => shelf.games.map(({id}, slot) => ({id, key: slotKey(shelf.id, slot)})));
   expect(placements).toEqual([
@@ -100,7 +103,7 @@ test('places the full catalogue around the ring and preserves row order across s
   const last = shelves[shelves.length - 1].id;
   expect(adjacentShelf(shelves, last, 1).id).toBe(first);
   expect(adjacentShelf(shelves, first, -1).id).toBe(last);
-  const byId = new Map<number, number>();
+  const byId = new Set<number>();
   const radius = shelfRingRadius(shelves);
   for (const shelf of shelves) {
     expect(shelf.games.length).toBeLessThanOrEqual(rack.levels * shelf.columns);
@@ -109,17 +112,18 @@ test('places the full catalogue around the ring and preserves row order across s
     expect(separation - shelfHalfAngle(shelf.columns, radius) - shelfHalfAngle(next.columns, radius))
       .toBeCloseTo((2 * Math.PI - shelves.reduce((sum, entry) => sum + rackWidth(entry.columns) / radius, 0)) / shelves.length);
     if (!['D', 'F', 'K', 'P', 'S', 'W', 'X'].includes(shelf.areaId)) continue;
-    for (const {id} of shelf.games) byId.set(id, (byId.get(id) ?? 0) + 1);
+    for (const {id} of shelf.games) byId.add(id);
   }
-  const doublePlacements = [121921, 334986, 366013, 421006];
-  expect(byId).toEqual(new Map(collection.map(({id}) => [id, doublePlacements.includes(id) ? 2 : 1])));
+  expect(byId).toEqual(new Set(collection.map(({id}) => id)));
   for (const areaId of Array.from(new Set(shelves.map(shelf => shelf.areaId)))) {
-    const titles = shelves.filter(shelf => shelf.areaId === areaId).flatMap(shelf => shelf.games.map(game => game.name));
+    const games = shelves.filter(shelf => shelf.areaId === areaId).flatMap(shelf => shelf.games);
+    expect(new Set(games.map(game => game.id)).size).toBe(games.length);
+    const titles = games.map(game => game.name);
     expect(titles).toEqual(titles.slice().sort(new Intl.Collator('de', {numeric: true, sensitivity: 'base'}).compare));
   }
 });
 
-test('allocates a shelf for games added since the editorial assignments', () => {
+test('allocates a fallback shelf for games without classifiable metadata', () => {
   const added = game(12, 'Neu', 5);
   const shelves = planPrototypeShelves([added]);
   expect(shelves).toEqual([{
@@ -133,14 +137,29 @@ test('fills the five BGG areas by tag ID and type, including overlapping placeme
     {id: 1029, type: 'boardgamecategory', value: 'Städtebau'},
     ...[2661, 2002, 2009, 2664].map(id => ({id, type: 'boardgamemechanic', value: String(id)})),
   ];
-  const match = {...game(413246, 'Passend', 4), links: [...links, links[0]]};
-  const other = {...game(334986, 'Falscher Typ', 4), links: [{...links[0], type: 'boardgamemechanic'}]};
+  const match = {...game(1, 'Passend', 4), links: [...links, links[0]]};
+  const other = {...game(2, 'Falscher Typ', 4), links: [{...links[0], type: 'boardgamemechanic'}]};
   const shelves = planPrototypeShelves([match, other]);
-  expect(shelves.slice(0, 2).map(shelf => shelf.id)).toEqual(['K1', 'S1']);
-  expect(shelves.slice(2).map(({name, games}) => [name, games])).toEqual(
+  expect(shelves[0].id).toBe('X1');
+  expect(shelves.slice(1).map(({name, games}) => [name, games])).toEqual(
     ['Städtebau', 'Push Your Luck', 'Plättchenlegen', 'Stichspiele', 'Deck- & Poolbau']
       .map(name => [name, [match]]),
   );
+});
+
+test('replans the main areas as games are added, removed or reclassified', () => {
+  const games = Array.from({length: 21}, (_, index) =>
+    game(900001 + index, `Spiel ${index + 1}`, 4, {links: [cooperativeTag]}));
+  const plan = planPrototypeShelves(games);
+  expect(plan.map(shelf => [shelf.id, shelf.columns, shelf.games.length])).toEqual([
+    ['K1', 5, 20], ['K2', 1, 1],
+  ]);
+  expect(planPrototypeShelves(games.slice(0, 4)).map(shelf => [shelf.id, shelf.columns, shelf.games.length]))
+    .toEqual([['K1', 1, 4]]);
+  const updated = {...games[0], links: [{id: 1030, type: 'boardgamecategory', value: 'Party Game'}]};
+  expect(planPrototypeShelves([updated]).map(shelf => [shelf.id, shelf.angle, shelf.games[0].id]))
+    .toEqual([['P1', 0, updated.id]]);
+  expect(planPrototypeShelves([]).map(shelf => [shelf.id, shelf.games])).toEqual([['X1', []]]);
 });
 
 test.each<[number, number[]]>([[1, [1]], [4, [1]], [5, [2]], [9, [3]], [13, [4]], [17, [5]], [20, [5]], [21, [5, 1]]])(

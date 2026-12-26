@@ -5,8 +5,11 @@ import {planPrototypeShelves} from './prototypeLayout';
 function game(id: number, overrides: Partial<Item> = {}): Item {
   return {
     id, name: String(id), minPlayers: 2, maxPlayers: 5, bestPlayers_numeric: [3],
-    minPlayTime: 20, maxPlayTime: 30, weight: 'Mittel',
-    links: [{id: 1, type: 'boardgamecategory', value: 'Space Exploration'}],
+    minPlayTime: 20, maxPlayTime: 30, weight: 'Mittel', weight_raw: 2,
+    links: [
+      {id: 1113, type: 'boardgamecategory', value: 'Space Exploration'},
+      {id: 2023, type: 'boardgamemechanic', value: 'Cooperative Game'},
+    ],
     ...overrides,
   } as Item;
 }
@@ -25,7 +28,7 @@ test('combines filters using supported player counts and the upper end of the du
 });
 
 test('keeps all matching placements lit and counts each game only once in shelf order', () => {
-  const shelves = planPrototypeShelves([game(334986), game(413246)]);
+  const shelves = planPrototypeShelves([game(334986, {weight_raw: 3}), game(413246)]);
   const hits = findGalleryHits(shelves, {...emptyGalleryFilters, players: '4'});
   expect(Array.from(hits.slots)).toEqual(['K1:0', 'K1:1', 'S1:0']);
   expect(hits.games.map(hit => [hit.game.id, hit.key])).toEqual([[334986, 'K1:0'], [413246, 'K1:1']]);
@@ -33,7 +36,7 @@ test('keeps all matching placements lit and counts each game only once in shelf 
 
 test('keeps games with missing data until the corresponding filter is active', () => {
   const shelves = planPrototypeShelves([
-    game(284083, {minPlayers: 0, maxPlayTime: 0, weight: '', links: []}),
+    game(284083, {minPlayers: 0, maxPlayTime: 0, weight: '', weight_raw: 0, links: []}),
   ]);
   expect(findGalleryHits(shelves, emptyGalleryFilters).games).toHaveLength(1);
   for (const filter of [{players: '4'}, {minutes: '30'}, {difficulty: 'Mittel'}, {theme: 'Weltall'}]) {
@@ -49,7 +52,7 @@ test('offers supported player counts and themes found in the displayed games', (
 });
 
 test('advances from the open game and wraps without revisiting duplicate placements', () => {
-  const shelves = planPrototypeShelves([game(334986), game(413246)]);
+  const shelves = planPrototypeShelves([game(334986, {weight_raw: 3}), game(413246)]);
   const {games} = findGalleryHits(shelves, emptyGalleryFilters);
   expect(nextGalleryHit(games, 334986)?.game.id).toBe(413246);
   expect(nextGalleryHit(games, 413246)?.game.id).toBe(334986);

@@ -4,7 +4,20 @@ Stand der Sammlung ist der Deploy `d0e10f8` auf `gh-pages`. Die Daten in `public
 
 Die Zuordnung orientiert sich an den BGG-Kategorien, Mechaniken und Spielerzahlen sowie an den Beispielen im Entwicklungsplan. Unter **Duelle** stehen Spiele für genau zwei Personen. **Wettrennen** umfasst Spiele mit einem Rennen als Thema oder zentralem Spielziel. **Kooperation** schliesst bei *Port Royal: Big Box* den kooperativen Spielmodus ein. Grenzfälle sind redaktionell eingeordnet. Die Regalplätze sind unabhängig von aktiven Filtern.
 
-**Aktuelle 3D-Galerie.** Die unten dokumentierten Bereichszuordnungen gelten weiterhin. Die Galerie verteilt die 63 redaktionellen Platzierungen alphabetisch auf sechs Regale. Fünf zusätzliche BGG-Regale kommen mit 28 weiteren Platzierungen hinzu. Jedes Regal hat vier Ebenen und je nach Belegung eine bis fünf Spalten. Die folgenden Regalnummern und Fachpositionen dokumentieren den ursprünglichen Entwurf mit zwei Ebenen.
+**Aktuelle 3D-Galerie.** Die Regalbelegung wird bei jedem Laden aus den BGG-Metadaten der aktuellen Sammlung neu berechnet. Die unten dokumentierten redaktionellen Zuordnungen sind nur noch ein historischer Entwurf. Jedes Regal hat vier Ebenen und je nach Belegung eine bis fünf Spalten. Spiele werden innerhalb eines Bereichs alphabetisch sortiert, und bei Platzmangel entsteht ein weiteres Regal.
+
+Die Regeln in `src/gallery/galleryAreas.ts` verwenden keine fest hinterlegten Spielidentifikatoren:
+
+- **Duelle:** genau zwei Personen.
+- **Kooperation:** Mechanik Cooperative Game.
+- **Party und Deduktion:** Kategorie Party Game, ansonsten bei nicht kooperativen Spielen Deduktion, verdeckte Rollen, Verrat oder Wetten und Bluffen als Mechanik.
+- **Strategie:** keine Partyspiele; abstrakte Strategie, BGG-Schwierigkeit ab 2,2 oder ab 2,0 bei mindestens 45 Minuten Mindestspielzeit oder einer strategischen Mechanik (Gebietsmehrheit, Arbeitereinsatz, Netzwerkbau, Deck- und Poolbau oder Technologiebäume).
+- **Wettrennen:** Kategorie Racing oder die Kombination Race und Track Movement.
+- **Familie und Gelegenheitsspiele:** Kinderspiele oder Spiele mit bekannter Schwierigkeit unter 2,2, sofern kein spezifischerer Hauptbereich passt.
+- **Weitere Spiele:** kein passender Hauptbereich (etwa bei fehlender Schwierigkeit).
+- **Städtebau, Push Your Luck, Plättchenlegen, Stichspiele und Deck- & Poolbau:** passende BGG-Kategorie beziehungsweise Mechanik, zusätzlich zu den Hauptbereichen.
+
+Mehrfachplatzierungen sind möglich; jedes Spiel wird pro Bereich höchstens einmal platziert. Die Regeln sind bewusst Näherungen, weil BGG-Metadaten nicht alle redaktionellen Grenzfälle eindeutig entscheiden.
 
 ## Regalring
 
