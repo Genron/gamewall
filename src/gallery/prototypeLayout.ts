@@ -1,7 +1,6 @@
 import type {Collection, Item} from '../collection/types';
 
 const opening = 0.4;
-const columns = 3;
 const levels = 4;
 const divider = 0.032;
 const board = 0.06;
@@ -9,13 +8,12 @@ const plinth = 0.14;
 const header = 0.145;
 
 export const rack = {
-  width: columns * opening + (columns + 1) * divider,
   depth: 0.45,
   radius: 2.45,
   clearOpening: opening,
   divider,
   board,
-  columns,
+  maxColumns: 5,
   levels,
   plinth,
   header,
@@ -45,8 +43,16 @@ const galleryAreas = [
   {id: 'W', name: 'Wettrennen', games: [366013, 28023]},
 ] as const;
 
+const bggAreas = [
+  {id: 'C', name: 'Städtebau', tag: {type: 'boardgamecategory', id: 1029}},
+  {id: 'R', name: 'Push Your Luck', tag: {type: 'boardgamemechanic', id: 2661}},
+  {id: 'L', name: 'Plättchenlegen', tag: {type: 'boardgamemechanic', id: 2002}},
+  {id: 'T', name: 'Stichspiele', tag: {type: 'boardgamemechanic', id: 2009}},
+  {id: 'B', name: 'Deck- & Poolbau', tag: {type: 'boardgamemechanic', id: 2664}},
+] as const;
+
 const assignedIds = new Set<number>(galleryAreas.flatMap(area => Array.from<number>(area.games)));
-type AreaId = typeof galleryAreas[number]['id'] | 'X';
+type AreaId = typeof galleryAreas[number]['id'] | typeof bggAreas[number]['id'] | 'X';
 export type ShelfId = `${AreaId}${number}`;
 export const initialShelfId: ShelfId = 'K1';
 
@@ -56,6 +62,7 @@ export interface PrototypeShelf {
   areaName: string;
   name: string;
   angle: number;
+  columns: number;
   games: Item[];
 }
 
@@ -65,34 +72,71 @@ export function planPrototypeShelves(items: Collection): PrototypeShelf[] {
   const byId = new Map(items.map(game => [game.id, game]));
   const areas = [...galleryAreas, {
     id: 'X', name: 'Weitere Spiele', games: Array.from(byId.keys()).filter(id => !assignedIds.has(id)),
-  }] as const;
-  const capacity = rack.levels * rack.columns;
-  const shelves = areas.flatMap(({id: areaId, name: areaName, games}) => {
-    const titles = Array.from<number>(games).flatMap(gameId => {
-      const game = byId.get(gameId);
-      return game ? [game] : [];
-    }).sort((a, b) => sortByName.compare(a.name, b.name) || a.id - b.id);
+  }, ...bggAreas] as const;
+  const capacity = rack.levels * rack.maxColumns;
+  const shelves = areas.flatMap(area => {
+    const {id: areaId, name: areaName} = area;
+    const titles = 'tag' in area
+      ? Array.from(byId.values()).filter(game => game.links?.some(link =>
+        link.type === area.tag.type && link.id === area.tag.id))
+      : Array.from<number>(area.games).flatMap(gameId => {
+        const game = byId.get(gameId);
+        return game ? [game] : [];
+      });
+    titles.sort((a, b) => sortByName.compare(a.name, b.name) || a.id - b.id);
     const count = Math.ceil(titles.length / capacity);
-    return Array.from({length: count}, (_, index): Omit<PrototypeShelf, 'angle'> => ({
-      id: `${areaId}${index + 1}`,
-      areaId,
-      areaName,
-      name: count > 1 ? `${areaName} ${index + 1}` : areaName,
-      games: titles.slice(index * capacity, (index + 1) * capacity),
-    }));
+    return Array.from({length: count}, (_, index): Omit<PrototypeShelf, 'angle'> => {
+      const games = titles.slice(index * capacity, (index + 1) * capacity);
+      return {
+        id: `${areaId}${index + 1}`,
+        areaId,
+        areaName,
+        name: count > 1 ? `${areaName} ${index + 1}` : areaName,
+        columns: Math.ceil(games.length / rack.levels),
+        games,
+      };
+    });
   });
   if (shelves.length === 0) {
-    return [{id: 'X1', areaId: 'X', areaName: 'Weitere Spiele', name: 'Weitere Spiele', angle: 0, games: []}];
+    return [{id: 'X1', areaId: 'X', areaName: 'Weitere Spiele', name: 'Weitere Spiele', angle: 0, columns: 1, games: []}];
   }
   const start = Math.max(0, shelves.findIndex(shelf => shelf.id === initialShelfId));
-  return shelves.map((shelf, index) => ({
-    ...shelf,
-    angle: (index - start) * 2 * Math.PI / shelves.length,
-  }));
+  const radius = shelfRingRadius(shelves);
+  const halfAngles = shelves.map(shelf => shelfHalfAngle(shelf.columns, radius));
+  const gap = (2 * Math.PI - halfAngles.reduce((sum, angle) => sum + 2 * angle, 0)) / shelves.length;
+  let edge = 0;
+  const angles = halfAngles.map(halfAngle => {
+    const centre = edge + halfAngle;
+    edge += 2 * halfAngle + gap;
+    return centre;
+  });
+  return shelves.map((shelf, index) => ({...shelf, angle: angles[index] - angles[start]}));
 }
 
-export function shelfRingRadius(shelfCount: number) {
-  return shelfCount < 3 ? rack.radius : Math.max(rack.radius, (rack.width + 0.2) / (2 * Math.tan(Math.PI / shelfCount)));
+const shelfClearance = 0.2;
+
+export function rackWidth(columns: number) {
+  return columns * rack.clearOpening + (columns + 1) * rack.divider;
+}
+
+function shelfHalfAngle(columns: number, radius: number) {
+  return Math.atan((rackWidth(columns) + shelfClearance) / (2 * radius));
+}
+
+export function shelfRingRadius(shelves: ReadonlyArray<Pick<PrototypeShelf, 'columns'>>) {
+  const circumference = 2 * Math.PI;
+  const fits = (radius: number) => shelves.reduce((sum, shelf) =>
+    sum + 2 * shelfHalfAngle(shelf.columns, radius), 0) <= circumference;
+  if (fits(rack.radius)) return rack.radius;
+
+  let lower = rack.radius;
+  let upper = shelves.reduce((sum, shelf) => sum + rackWidth(shelf.columns) + shelfClearance, 0) / circumference;
+  while (upper - lower > 0.001) {
+    const middle = (lower + upper) / 2;
+    if (fits(middle)) upper = middle;
+    else lower = middle;
+  }
+  return upper;
 }
 
 export function adjacentShelf(shelves: PrototypeShelf[], id: ShelfId, direction: -1 | 1) {
@@ -100,8 +144,8 @@ export function adjacentShelf(shelves: PrototypeShelf[], id: ShelfId, direction:
   return shelves[(index + direction + shelves.length) % shelves.length];
 }
 
-export function rackHeight(levelCount: number) {
-  return rack.plinth + rack.board + levelCount * rack.levelPitch + rack.header;
+export function rackHeight() {
+  return rack.plinth + rack.board + rack.levels * rack.levelPitch + rack.header;
 }
 
 const boxColors: Partial<Record<number, string>> = {
@@ -132,10 +176,10 @@ export function slotKey(shelf: ShelfId, slot: number) {
   return `${shelf}:${slot}`;
 }
 
-export function slotPosition(slot: number, levelCount = rack.levels) {
+export function slotPosition(slot: number, columns: number) {
   return {
-    x: (slot % rack.columns - (rack.columns - 1) / 2) * (rack.clearOpening + rack.divider),
-    bottom: rack.lowerOpening + (levelCount - 1 - Math.floor(slot / rack.columns)) * rack.levelPitch,
+    x: (slot % columns - (columns - 1) / 2) * (rack.clearOpening + rack.divider),
+    bottom: rack.lowerOpening + (rack.levels - 1 - Math.floor(slot / columns)) * rack.levelPitch,
   };
 }
 
@@ -144,12 +188,14 @@ export function coverSize(width: number, height: number) {
   return {width: width * scale, height: height * scale};
 }
 
-export function cameraFieldOfView(aspect: number, levelCount = rack.levels) {
-  const verticalFov = (horizontalHalfAngle: number) =>
-    2 * Math.atan(Math.tan(horizontalHalfAngle * Math.PI / 180) / aspect) * 180 / Math.PI;
+export function cameraFieldOfView(aspect: number, ringRadius: number, columns: number) {
+  const angleTangent = (halfAngle: number) => Math.tan(halfAngle * Math.PI / 180);
+  const verticalFov = (halfAngleTangent: number) => 2 * Math.atan(halfAngleTangent) * 180 / Math.PI;
+  const browseScale = Math.max(0.8, Math.sqrt(rack.radius / ringRadius));
+  const horizontalFit = (rackWidth(columns) / 2 + 0.14) / ((ringRadius - 0.14) * aspect);
   return {
-    browse: Math.max(53 + 6 * (levelCount - rack.levels), verticalFov(17)),
-    detail: Math.max(38, verticalFov(13)),
+    browse: verticalFov(Math.max(angleTangent(26.5) * browseScale, horizontalFit)),
+    detail: Math.max(38, verticalFov(angleTangent(13) / aspect)),
   };
 }
 

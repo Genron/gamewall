@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {CSS3DObject, CSS3DRenderer} from 'three/examples/jsm/renderers/CSS3DRenderer.js';
 import type {Item} from '../collection/types';
-import {adjacentShelf, boxColor, boxSize, cameraFieldOfView, coverSize, pedestal, rack, rackHeight, shelfRingRadius, shortestTurn, slotKey, slotPosition} from './prototypeLayout';
+import {adjacentShelf, boxColor, boxSize, cameraFieldOfView, coverSize, pedestal, rack, rackHeight, rackWidth, shelfRingRadius, shortestTurn, slotKey, slotPosition} from './prototypeLayout';
 import type {PrototypeShelf, ShelfId} from './prototypeLayout';
 
 interface DisplayBox {
@@ -89,9 +89,8 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   const compartments = new Map<string, Compartment>();
   const boxes = new Map<string, DisplayBox>();
   const rayTargets = new Map<THREE.Object3D, DisplayBox>();
-  const shelfLevels = rack.levels;
-  const shelfHeight = rackHeight(shelfLevels);
-  const ringRadius = shelfRingRadius(shelves.length);
+  const shelfHeight = rackHeight();
+  const ringRadius = shelfRingRadius(shelves);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const unitBox = new THREE.BoxGeometry(1, 1, 1);
   geometries.add(unitBox);
@@ -116,31 +115,47 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     return object;
   }
 
-  const categorySign = {width: 0.91, height: 0.112};
-  function label(text: string, background: string, type: 'header' | 'cover') {
+  const signHeight = 0.112;
+  function label(text: string, background: string, sign?: {width: number; twoLines: boolean}) {
     const image = document.createElement('canvas');
-    image.height = type === 'header' ? 128 : 512;
-    image.width = type === 'header' ? Math.round(image.height * categorySign.width / categorySign.height) : image.height;
-    const textWidth = image.width - 72;
+    image.height = sign ? 128 : 512;
+    image.width = sign ? Math.round(image.height * sign.width / signHeight) : image.height;
+    const textWidth = image.width - (sign ? 32 : 72);
     const context = image.getContext('2d')!;
     context.fillStyle = background;
     context.fillRect(0, 0, image.width, image.height);
-    context.fillStyle = type === 'cover' ? '#fff3df' : '#413123';
-    context.font = type === 'header' ? '600 49px system-ui' : '700 44px system-ui';
+    context.fillStyle = sign ? '#413123' : '#fff3df';
+    context.font = sign ? '600 49px system-ui' : '700 44px system-ui';
     context.textAlign = 'center';
     context.textBaseline = 'middle';
-    const lines: string[] = [];
-    let line = '';
-    for (const word of text.split(' ')) {
-      const next = line ? line + ' ' + word : word;
-      if (line && context.measureText(next).width > textWidth) {
-        lines.push(line);
-        line = word;
-      } else {
-        line = next;
+    const words = text.split(' ');
+    let lines: string[] = [];
+    if (sign) {
+      lines = [text];
+      if (words.length > 1 && (sign.twoLines || context.measureText(text).width > textWidth)) {
+        let shortestWidth = Infinity;
+        for (let split = 1; split < words.length; split++) {
+          const candidate = [words.slice(0, split).join(' '), words.slice(split).join(' ')];
+          const width = Math.max(...candidate.map(line => context.measureText(line).width));
+          if (width < shortestWidth) {
+            lines = candidate;
+            shortestWidth = width;
+          }
+        }
       }
+    } else {
+      let line = '';
+      for (const word of words) {
+        const next = line ? line + ' ' + word : word;
+        if (line && context.measureText(next).width > textWidth) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = next;
+        }
+      }
+      lines.push(line);
     }
-    lines.push(line);
     lines.forEach((value, index) => {
       context.fillText(value, image.width / 2, image.height / 2 + (index - (lines.length - 1) / 2) * 54, textWidth);
     });
@@ -205,6 +220,8 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   let disposed = false;
 
   shelves.forEach(shelf => {
+    const {columns} = shelf;
+    const width = rackWidth(columns);
     const group = new THREE.Group();
     group.position.set(Math.sin(shelf.angle) * ringRadius, 0, -Math.cos(shelf.angle) * ringRadius);
     group.rotation.y = -shelf.angle;
@@ -216,21 +233,21 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       part.receiveShadow = true;
       occluders.push(part);
     }
-    structure(wood, [rack.width, rack.plinth, rack.depth], [0, rack.plinth / 2, -rack.depth / 2]);
-    structure(back, [rack.width, shelfHeight, 0.05], [0, shelfHeight / 2, -rack.depth + 0.025]);
+    structure(wood, [width, rack.plinth, rack.depth], [0, rack.plinth / 2, -rack.depth / 2]);
+    structure(back, [width, shelfHeight, 0.05], [0, shelfHeight / 2, -rack.depth + 0.025]);
     const cellPitch = rack.clearOpening + rack.divider;
     const top = shelfHeight - rack.header;
     const panelHeight = top - rack.lowerOpening;
-    for (let index = 0; index <= rack.columns; index++) {
-      const x = (index - rack.columns / 2) * cellPitch;
+    for (let index = 0; index <= columns; index++) {
+      const x = (index - columns / 2) * cellPitch;
       structure(wood, [rack.divider, panelHeight, rack.depth], [x, rack.lowerOpening + panelHeight / 2, -rack.depth / 2]);
     }
-    for (let level = 0; level <= shelfLevels; level++) {
+    for (let level = 0; level <= rack.levels; level++) {
       const boardY = rack.lowerOpening + level * rack.levelPitch - rack.board / 2;
-      structure(wood, [rack.width, rack.board, rack.depth], [0, boardY, -rack.depth / 2]);
+      structure(wood, [width, rack.board, rack.depth], [0, boardY, -rack.depth / 2]);
     }
-    for (let slot = 0; slot < shelfLevels * rack.columns; slot++) {
-      const {x, bottom} = slotPosition(slot, shelfLevels);
+    for (let slot = 0; slot < rack.levels * columns; slot++) {
+      const {x, bottom} = slotPosition(slot, columns);
       const opening = rack.clearOpening;
       const interiorDepth = rack.depth - 0.053;
       const interior = material(interiorDim);
@@ -253,11 +270,12 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       compartments.set(slotKey(shelf.id, slot), {lamp, interior, level: 0, target: 0});
     }
     const signY = top + rack.header / 2;
-    structure(wood, [rack.width, rack.header, rack.depth], [0, signY, -rack.depth / 2]);
-    block(group, plaque, [0.97, 0.115, 0.025], [0, signY, 0.012]).castShadow = true;
+    const signWidth = Math.min(width - 0.1, 1.45);
+    structure(wood, [width, rack.header, rack.depth], [0, signY, -rack.depth / 2]);
+    block(group, plaque, [signWidth + 0.06, 0.115, 0.025], [0, signY, 0.012]).castShadow = true;
     const sign = material(0xffffff);
-    sign.map = label(shelf.name, '#efdec6', 'header');
-    const signMesh = mesh(new THREE.PlaneGeometry(categorySign.width, categorySign.height), sign, group);
+    sign.map = label(shelf.name, '#efdec6', {width: signWidth, twoLines: columns <= 2});
+    const signMesh = mesh(new THREE.PlaneGeometry(signWidth, signHeight), sign, group);
     signMesh.position.set(0, signY, 0.026);
   });
   scene.updateMatrixWorld(true);
@@ -266,10 +284,10 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     const orientation = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -shelf.angle);
     const front = new THREE.Vector3(Math.sin(shelf.angle) * ringRadius, 0, -Math.cos(shelf.angle) * ringRadius);
     shelf.games.forEach((game, slot) => {
-      const {x, bottom} = slotPosition(slot, shelfLevels);
+      const {x, bottom} = slotPosition(slot, shelf.columns);
       const color = boxColor(game.id);
       const face = material(0xffffff);
-      face.map = label(game.name, color, 'cover');
+      face.map = label(game.name, color);
       const side = material(color);
       const box = new THREE.Mesh(unitBox, [side, side, side, side, face, side]);
       box.castShadow = true;
@@ -364,8 +382,8 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
 
   let yaw = 0;
   let targetYaw = 0;
-  const browsePitch = -Math.atan(0.058);
   const browseHeight = shelfHeight / 2 + 0.14;
+  const browsePitch = Math.atan2(shelfHeight / 2 - browseHeight, ringRadius);
   let pitch = browsePitch;
   let targetPitch = browsePitch;
   let displayed: DisplayBox | null = null;
@@ -373,8 +391,10 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   let hitSwitch: {outgoing: DisplayBox; elapsed: number; initialProgress: number;
     initialYaw: number; initialPitch: number; lateral: THREE.Vector3} | null = null;
   let focus = 0;
-  let fieldOfView = cameraFieldOfView(1, shelfLevels);
-  let activeShelf = shelves.find(shelf => shelf.angle === 0)!.id;
+  let activeShelf = shelves.find(shelf => shelf.angle === 0)!;
+  const shelfFieldOfView = () => cameraFieldOfView(camera.aspect, ringRadius, activeShelf.columns);
+  let fieldOfView = shelfFieldOfView();
+  let browseFov = fieldOfView.browse;
   let frame = 0;
   let previousTime = 0;
   const look = new THREE.Vector3();
@@ -421,7 +441,9 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       ? Math.max(0, returningProgress + progress - 0.48 * lateralProgress)
       : progress;
     direction.set(Math.sin(yaw), 0, -Math.cos(yaw));
-    const fov = THREE.MathUtils.lerp(fieldOfView.browse, fieldOfView.detail, cameraProgress);
+    browseFov = instant || Math.abs(browseFov - fieldOfView.browse) < 0.01
+      ? fieldOfView.browse : THREE.MathUtils.damp(browseFov, fieldOfView.browse, 12, elapsed);
+    const fov = THREE.MathUtils.lerp(browseFov, fieldOfView.detail, cameraProgress);
     if (fov !== camera.fov) {
       camera.fov = fov;
       camera.updateProjectionMatrix();
@@ -506,7 +528,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     coverLayer.domElement.style.maskImage = displayed ? `url("#${mask.id}")` : 'none';
     coverLayer.render(scene, camera);
     foreground.render(foregroundScene, camera);
-    if (hitSwitch || lightingChanging || focus !== focusTarget || cameraTurning) {
+    if (hitSwitch || lightingChanging || focus !== focusTarget || cameraTurning || browseFov !== fieldOfView.browse) {
       renderSoon();
     } else {
       previousTime = 0;
@@ -521,7 +543,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     const {clientWidth, clientHeight} = host;
     if (!clientWidth || !clientHeight) return;
     camera.aspect = clientWidth / clientHeight;
-    fieldOfView = cameraFieldOfView(camera.aspect, shelfLevels);
+    fieldOfView = shelfFieldOfView();
     camera.updateProjectionMatrix();
     renderer.setSize(clientWidth, clientHeight, false);
     coverLayer.setSize(clientWidth, clientHeight);
@@ -532,10 +554,12 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   function aim(angle: number, elevation: number) {
     targetYaw = angle;
     targetPitch = elevation;
-    const next = shelves.reduce((closest, shelf) =>
-      Math.abs(shortestTurn(angle, shelf.angle)) < Math.abs(shortestTurn(angle, closest.angle)) ? shelf : closest);
-    if (activeShelf !== next.id) {
-      activeShelf = next.id;
+    const distance = (shelf: PrototypeShelf) => Math.abs(shortestTurn(angle, shelf.angle))
+      - Math.atan(rackWidth(shelf.columns) / (2 * ringRadius));
+    const next = shelves.reduce((closest, shelf) => distance(shelf) < distance(closest) ? shelf : closest);
+    if (activeShelf !== next) {
+      activeShelf = next;
+      fieldOfView = shelfFieldOfView();
       events.face(next.id);
     }
     renderSoon();
@@ -583,7 +607,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   function close() {
     if (!displayed || closing || hitSwitch) return;
     closing = true;
-    if (displayed.shelfId !== activeShelf) faceShelf(displayed.shelfId);
+    if (displayed.shelfId !== activeShelf.id) faceShelf(displayed.shelfId);
     else targetPitch = browsePitch;
     renderSoon();
   }
@@ -680,7 +704,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       events.switching(true);
       show(placement);
     },
-    step: (direction: -1 | 1) => faceShelf(adjacentShelf(shelves, activeShelf, direction).id),
+    step: (direction: -1 | 1) => faceShelf(adjacentShelf(shelves, activeShelf.id, direction).id),
     face: faceShelf,
     dispose() {
       disposed = true;

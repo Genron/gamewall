@@ -1,5 +1,5 @@
 import type {Collection, Item} from '../collection/types';
-import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, planPrototypeShelves, rack, rackHeight, shortestTurn, slotKey, slotPosition} from './prototypeLayout';
+import {adjacentShelf, boxSize, cameraFieldOfView, coverSize, planPrototypeShelves, rack, rackHeight, rackWidth, shelfRingRadius, shortestTurn, slotKey, slotPosition} from './prototypeLayout';
 
 const collection: Collection = require('../../public/gamewall.json');
 
@@ -10,21 +10,37 @@ test('proportionally scales all cover formats to a 30 cm long edge', () => {
   expect(rack.clearOpening - boxSize.longEdge).toBeCloseTo(0.1);
 });
 
-test('stacks four 40 cm high openings and keeps three 40 cm openings across', () => {
-  expect(slotPosition(1).x - slotPosition(0).x - rack.divider).toBeCloseTo(0.4);
-  expect(slotPosition(0).bottom - slotPosition(3).bottom - rack.board).toBeCloseTo(0.4);
-  expect(slotPosition(3).bottom - slotPosition(6).bottom - rack.board).toBeCloseTo(0.4);
-  expect(slotPosition(6).bottom - slotPosition(9).bottom - rack.board).toBeCloseTo(0.4);
-  expect(slotPosition(9).bottom).toBeCloseTo(rack.lowerOpening);
-  expect(rackHeight(4)).toBeCloseTo(2.185);
+test.each([1, 2, 3, 4, 5])('keeps four rows of 40 cm openings with %i columns', columns => {
+  const position = (slot: number) => slotPosition(slot, columns);
+  expect(position(columns - 1).x - position(0).x + rack.clearOpening + 2 * rack.divider).toBeCloseTo(rackWidth(columns));
+  expect(position(0).bottom - position(columns).bottom - rack.board).toBeCloseTo(0.4);
+  expect(position(columns).bottom - position(2 * columns).bottom - rack.board).toBeCloseTo(0.4);
+  expect(position(2 * columns).bottom - position(3 * columns).bottom - rack.board).toBeCloseTo(0.4);
+  expect(position(3 * columns).bottom).toBeCloseTo(rack.lowerOpening);
+  expect(rackHeight()).toBeCloseTo(2.185);
+});
+
+test.each([0.56, 1.75])('zooms in as the ring grows at aspect ratio %f', aspect => {
+  const original = cameraFieldOfView(aspect, rack.radius, 3);
+  const expanded = cameraFieldOfView(aspect, shelfRingRadius(Array(14).fill({columns: 3})), 3);
+  expect(expanded.browse).toBeLessThan(original.browse);
+  expect(expanded.browse).toBeGreaterThan(expanded.detail);
+  expect(expanded.detail).toBe(original.detail);
 });
 
 test('frames the full rack on portrait screens and narrows the view for the pedestal', () => {
-  const portrait = cameraFieldOfView(0.56);
-  const landscape = cameraFieldOfView(1.75);
+  const portrait = cameraFieldOfView(0.56, rack.radius, 5);
+  const landscape = cameraFieldOfView(1.75, rack.radius, 5);
   expect(portrait.browse).toBeGreaterThan(landscape.browse);
   expect(portrait.detail).toBeLessThan(portrait.browse);
   expect(landscape.detail).toBeLessThan(landscape.browse);
+});
+
+test('widens the portrait view for a wide shelf without changing the detail view', () => {
+  const narrow = cameraFieldOfView(0.56, rack.radius, 1);
+  const wide = cameraFieldOfView(0.56, rack.radius, 5);
+  expect(wide.browse).toBeGreaterThan(narrow.browse);
+  expect(wide.detail).toBe(narrow.detail);
 });
 
 function game(id: number, name: string, maxPlayers: number): Item {
@@ -63,8 +79,14 @@ test('places the full catalogue around the ring and preserves row order across s
   expect(adjacentShelf(shelves, last, 1).id).toBe(first);
   expect(adjacentShelf(shelves, first, -1).id).toBe(last);
   const byId = new Map<number, number>();
+  const radius = shelfRingRadius(shelves);
+  const halfAngle = (columns: number) => Math.atan(rackWidth(columns) / (2 * radius));
   for (const shelf of shelves) {
-    expect(shelf.games.length).toBeLessThanOrEqual(rack.levels * rack.columns);
+    expect(shelf.games.length).toBeLessThanOrEqual(rack.levels * shelf.columns);
+    const next = adjacentShelf(shelves, shelf.id, 1);
+    const separation = (next.angle - shelf.angle + 2 * Math.PI) % (2 * Math.PI);
+    expect(separation).toBeGreaterThan(halfAngle(shelf.columns) + halfAngle(next.columns));
+    if (!['D', 'F', 'K', 'P', 'S', 'W', 'X'].includes(shelf.areaId)) continue;
     for (const {id} of shelf.games) byId.set(id, (byId.get(id) ?? 0) + 1);
   }
   const doublePlacements = [121921, 334986, 366013, 421006];
@@ -80,9 +102,36 @@ test('allocates a shelf for games added since the editorial assignments', () => 
   const shelves = planPrototypeShelves([added]);
   expect(shelves).toEqual([{
     id: 'X1', areaId: 'X', name: 'Weitere Spiele', areaName: 'Weitere Spiele', angle: 0,
-    games: [added],
+    columns: 1, games: [added],
   }]);
 });
+
+test('fills the five BGG areas by tag ID and type, including overlapping placements', () => {
+  const links: Item['links'] = [
+    {id: 1029, type: 'boardgamecategory', value: 'Städtebau'},
+    ...[2661, 2002, 2009, 2664].map(id => ({id, type: 'boardgamemechanic', value: String(id)})),
+  ];
+  const match = {...game(413246, 'Passend', 4), links: [...links, links[0]]};
+  const other = {...game(334986, 'Falscher Typ', 4), links: [{...links[0], type: 'boardgamemechanic'}]};
+  const shelves = planPrototypeShelves([match, other]);
+  expect(shelves.slice(0, 2).map(shelf => shelf.id)).toEqual(['K1', 'S1']);
+  expect(shelves.slice(2).map(({name, games}) => [name, games])).toEqual(
+    ['Städtebau', 'Push Your Luck', 'Plättchenlegen', 'Stichspiele', 'Deck- & Poolbau']
+      .map(name => [name, [match]]),
+  );
+});
+
+test.each<[number, number[]]>([[1, [1]], [4, [1]], [5, [2]], [9, [3]], [13, [4]], [17, [5]], [20, [5]], [21, [5, 1]]])(
+  'uses the required number of columns for %i matches, with at most five per shelf', (count, columns) => {
+    const games = Array.from({length: count}, (_, index): Item => ({
+      ...game(index + 1, `Spiel ${index + 1}`, 4),
+      links: [{id: 2661, type: 'boardgamemechanic', value: 'Push Your Luck'}],
+    }));
+    const shelves = planPrototypeShelves(games).filter(shelf => shelf.areaName === 'Push Your Luck');
+    expect(shelves.map(shelf => shelf.columns)).toEqual(columns);
+    expect(shelves.flatMap(shelf => shelf.games)).toEqual(games);
+  },
+);
 
 test('takes the shorter turn across the full circle', () => {
   expect(shortestTurn(2 * Math.PI - 0.1, 0.1)).toBeCloseTo(0.2);
