@@ -207,6 +207,7 @@ export default function GalleryPrototype({items}: {items: Collection}) {
         },
         face: setShelfId,
         switching: setSwitchingHit,
+        closing: () => setClosingDetail(true),
       });
     } catch (error) {
       console.warn('Die 3D-Galerie konnte nicht gestartet werden.', error);
@@ -286,10 +287,7 @@ export default function GalleryPrototype({items}: {items: Collection}) {
 
   function close() {
     if (busy) return;
-    if (scene.current) {
-      setClosingDetail(true);
-      scene.current.close();
-    }
+    if (scene.current) scene.current.close();
     else setSelected(null);
   }
 

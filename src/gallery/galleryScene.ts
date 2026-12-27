@@ -26,7 +26,7 @@ interface DisplayBox {
 }
 
 interface Compartment {
-  lamp: THREE.MeshStandardMaterial;
+  lamp: THREE.MeshBasicMaterial;
   interior: THREE.MeshStandardMaterial[];
   rear: THREE.MeshStandardMaterial;
   level: number;
@@ -37,6 +37,7 @@ interface GalleryEvents {
   select: (game: Item | null) => void;
   face: (shelf: ShelfId) => void;
   switching: (active: boolean) => void;
+  closing: () => void;
 }
 
 export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf[], events: GalleryEvents) {
@@ -62,6 +63,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   const compartments = new Map<string, Compartment>();
   const boxes = new Map<string, DisplayBox>();
   const rayTargets = new Map<THREE.Object3D, DisplayBox>();
+  const pickOccluders: THREE.Mesh[] = [];
   const shelfHeight = rackHeight();
   const ringRadius = shelfRingRadius(shelves);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -203,6 +205,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     [stoneRadius - 0.02, stoneHeight], [0, stoneHeight],
   ].map(([radius, height]) => new THREE.Vector2(radius, height));
   const stone = mesh(new THREE.LatheGeometry(stoneProfile, 96), material(0xf4e6d8, 0.67), scene);
+  pickOccluders.push(stone);
   stone.castShadow = true;
   stone.receiveShadow = true;
   // Complement the dynamic area shadow with an unobstructed, short-range
@@ -266,22 +269,22 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   const trim = material(0xf7e8db, 0.65);
   const back = material(0xe2d2c2);
   const plaque = material(0xf3e3d4, 0.72);
-  const interiorDim = new THREE.Color(0x77685b);
+  const interiorDim = new THREE.Color(0x483c32);
   const interiorLit = new THREE.Color(0xc9b59f);
   const shelfContactMaterial = contactMaterial(shelfContact, 0.34);
   const rearAO = ambientTexture(rearOcclusion);
   const boardAO = ambientTexture(liningOcclusion);
   const sideAO = ambientTexture((u, v) => liningOcclusion(v, u));
-  const lampDim = new THREE.Color(0x64523f);
-  const lampLit = new THREE.Color(0xffdfa3);
+  const lampDim = new THREE.Color(0xa28b72);
+  const lampLit = new THREE.Color(0xffefd2);
   const lampGeometry = new THREE.CylinderGeometry(0.035, 0.035, 0.01, 24);
   const lightImage = document.createElement('canvas');
   lightImage.width = lightImage.height = 128;
   const lightContext = lightImage.getContext('2d')!;
   const falloff = lightContext.createRadialGradient(64, 7, 4, 64, 7, 110);
   falloff.addColorStop(0, '#ffffff');
-  falloff.addColorStop(0.35, '#adadad');
-  falloff.addColorStop(0.7, '#525252');
+  falloff.addColorStop(0.35, '#d9d9d9');
+  falloff.addColorStop(0.7, '#767676');
   falloff.addColorStop(1, '#000000');
   lightContext.fillStyle = falloff;
   lightContext.fillRect(0, 0, 128, 128);
@@ -302,6 +305,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     function structure(surface: THREE.Material, width: number, height: number,
       inner: number, outer: number, x: number, y: number) {
       const part = sector(group, surface, width, height, inner, outer, x, y);
+      pickOccluders.push(part);
       part.castShadow = true;
       part.receiveShadow = true;
     }
@@ -361,9 +365,8 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
         sector(group, interior[1], lining, opening, liningFront, liningRear,
           x + edge * (opening - lining) / 2, middle).receiveShadow = true;
       }
-      const lamp = material(lampDim);
-      lamp.emissive.copy(lampLit);
-      lamp.emissiveIntensity = 0;
+      const lamp = new THREE.MeshBasicMaterial({color: lampDim, toneMapped: false});
+      materials.add(lamp);
       mesh(lampGeometry, lamp, group).position.copy(ringPoint(x / front, front + 0.055, bottom + opening - 0.006));
       compartments.set(slotKey(shelf.id, slot), {lamp, interior, rear, level: 0, target: 0});
     }
@@ -665,17 +668,16 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       lightingChanging ||= compartment.level !== target;
       interior.forEach(surface => {
         surface.color.lerpColors(interiorDim, interiorLit, compartment.level);
-        surface.emissiveIntensity = 0.09 * compartment.level;
+        surface.emissiveIntensity = 0.14 * compartment.level;
       });
       rear.color.copy(interior[0].color);
-      rear.emissiveIntensity = 0.48 * compartment.level;
+      rear.emissiveIntensity = 0.95 * compartment.level;
       lamp.color.lerpColors(lampDim, lampLit, compartment.level);
-      lamp.emissiveIntensity = 0.48 * compartment.level;
     });
     boxes.forEach(placement => {
       const boxProgress = placement === displayed ? progress : placement === hitSwitch?.outgoing ? returningProgress : 0;
       const lightLevel = THREE.MathUtils.lerp(placement.compartment.level, 1, boxProgress);
-      const brightness = THREE.MathUtils.lerp(0.56, 1, lightLevel);
+      const brightness = THREE.MathUtils.lerp(0.32, 1, lightLevel);
       if (brightness === placement.brightness) return;
       placement.brightness = brightness;
       placement.cover.element.style.filter = brightness === 1 ? '' : `brightness(${brightness})`;
@@ -761,9 +763,30 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     if (placement) open(placement);
   }
 
+  function replace(placement: DisplayBox) {
+    if (!displayed || closing || hitSwitch || displayed === placement) return;
+    aimAtDisplayShelf(placement);
+    if (reducedMotion.matches) {
+      returnHome(displayed);
+      show(placement);
+      return;
+    }
+    const midYaw = (yaw + targetYaw) / 2;
+    const lateral = new THREE.Vector3(Math.cos(midYaw), 0, Math.sin(midYaw));
+    const separation = lateral.dot(new THREE.Vector3().subVectors(placement.home, displayed.home));
+    lateral.multiplyScalar(separation < 0 ? -0.27 : 0.27);
+    hitSwitch = {
+      outgoing: displayed, elapsed: 0, initialProgress: THREE.MathUtils.smoothstep(cameraFocus, 0, 1),
+      initialYaw: yaw, outgoingTurn: boxTurn, lateral,
+    };
+    events.switching(true);
+    show(placement);
+  }
+
   function close() {
     if (!displayed || closing || hitSwitch) return;
     closing = true;
+    events.closing();
     if (displayed.shelfId !== activeShelf.id) faceShelf(displayed.shelfId);
     renderSoon();
   }
@@ -771,11 +794,12 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   const pointer = new THREE.Vector2();
   const ray = new THREE.Raycaster();
   const pickable = Array.from(rayTargets.keys());
+  const detailPickable = [...pickable, ...pickOccluders];
   function hit(event: PointerEvent) {
     const rect = canvas.getBoundingClientRect();
     pointer.set((event.clientX - rect.left) / rect.width * 2 - 1, -(event.clientY - rect.top) / rect.height * 2 + 1);
     ray.setFromCamera(pointer, camera);
-    const hitObject = ray.intersectObjects(pickable, false)[0]?.object;
+    const hitObject = ray.intersectObjects(displayed ? detailPickable : pickable, false)[0]?.object;
     return hitObject ? rayTargets.get(hitObject) : undefined;
   }
 
@@ -792,21 +816,23 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     if (canRotateBox()) setBoxTurn(boxTurn + delta);
   }
 
-  let drag: {id: number; x: number; startAngle: number; box: DisplayBox | null; moved: boolean} | null = null;
+  let drag: {id: number; x: number; y: number; startAngle: number; box: DisplayBox | null; moved: boolean} | null = null;
   function pointerDown(event: PointerEvent) {
     if ((displayed && !canRotateBox()) || !event.isPrimary || event.button !== 0) return;
-    drag = {id: event.pointerId, x: event.clientX, startAngle: displayed ? boxTurn : targetYaw, box: displayed, moved: false};
+    drag = {id: event.pointerId, x: event.clientX, y: event.clientY,
+      startAngle: displayed ? boxTurn : targetYaw, box: displayed, moved: false};
     canvas.setPointerCapture(event.pointerId);
   }
 
   function pointerMove(event: PointerEvent) {
     if (!drag || drag.id !== event.pointerId) {
-      canvas.style.cursor = !displayed && !hitSwitch && hit(event) ? 'pointer' : 'grab';
+      const clickable = displayed ? canRotateBox() && hit(event) !== displayed : Boolean(hit(event));
+      canvas.style.cursor = clickable ? 'pointer' : 'grab';
       return;
     }
     if (drag.box !== displayed || (displayed && !canRotateBox())) return;
     const offset = event.clientX - drag.x;
-    if (drag.moved || Math.abs(offset) >= 5) {
+    if (drag.moved || Math.hypot(offset, event.clientY - drag.y) >= 5) {
       drag.moved = true;
       canvas.style.cursor = 'grabbing';
       if (drag.box) setBoxTurn(drag.startAngle + offset * 0.012);
@@ -816,12 +842,21 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
 
   function pointerEnd(event: PointerEvent) {
     if (!drag || drag.id !== event.pointerId) return;
-    if (event.type === 'pointerup' && !drag.moved && !drag.box && !displayed) {
-      const placement = hit(event);
-      if (placement) open(placement);
-    }
+    const click = event.type === 'pointerup' && !drag.moved && drag.box === displayed &&
+      Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 5;
     drag = null;
     canvas.style.cursor = 'grab';
+    if (!click) return;
+    const {left, right, top, bottom} = canvas.getBoundingClientRect();
+    if (event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom) return;
+    if (displayed && !canRotateBox()) return;
+    const placement = hit(event);
+    if (displayed) {
+      if (placement) replace(placement);
+      else close();
+    } else if (placement) {
+      open(placement);
+    }
   }
 
   function wheel(event: WheelEvent) {
@@ -856,23 +891,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     },
     replaceSlot(key: string) {
       const placement = boxes.get(key);
-      if (!placement || !displayed || closing || hitSwitch || displayed === placement) return;
-      aimAtDisplayShelf(placement);
-      if (reducedMotion.matches) {
-        returnHome(displayed);
-        show(placement);
-        return;
-      }
-      const midYaw = (yaw + targetYaw) / 2;
-      const lateral = new THREE.Vector3(Math.cos(midYaw), 0, Math.sin(midYaw));
-      const separation = lateral.dot(new THREE.Vector3().subVectors(placement.home, displayed.home));
-      lateral.multiplyScalar(separation < 0 ? -0.27 : 0.27);
-      hitSwitch = {
-        outgoing: displayed, elapsed: 0, initialProgress: THREE.MathUtils.smoothstep(cameraFocus, 0, 1),
-        initialYaw: yaw, outgoingTurn: boxTurn, lateral,
-      };
-      events.switching(true);
-      show(placement);
+      if (placement) replace(placement);
     },
     step: (direction: -1 | 1) => faceShelf(adjacentShelf(shelves, activeShelf.id, direction).id),
     face: faceShelf,
