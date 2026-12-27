@@ -26,6 +26,17 @@ Beim Öffnen der Detailansicht vergrössert sich die Szenenfläche sofort. Der B
 
 ## Prüfergebnisse und offene Etappen
 
-- Produktionsbuild mit dem GitHub-Pages-Basispfad `/gamewall/` erfolgreich. Die automatisierte Suite umfasst 42 Jest- und 5 Node-Tests.
+- Produktionsbuild mit dem GitHub-Pages-Basispfad `/gamewall/` erfolgreich. Die automatisierte Suite umfasst 69 Jest- und 6 Node-Tests.
 - Für diesen Stand wurden in Chrome der direkte Aufruf, der Rundgang durch alle elf Regale, die Podestansicht mit *The Crew*, der Trefferwechsel und die Rückkehr ins Regal geprüft. Der Vergleich mit der Vorlage erfolgte am Desktop und wurde durch eine Prüfung im emulierten mobilen Hochformat ergänzt.
 - Der [Entwicklungsplan](./Gamewall-Entwicklungsplan.md) beschreibt die weiteren Etappen. Die [erste Regalbelegung für alle 59 Spiele](./Gamewall-Regalbelegung.md) dokumentiert die ursprünglichen Bereichszuordnungen.
+
+### Offene Arbeiten in vorgeschlagener Reihenfolge
+
+1. **Suche mit der 3D-Galerie verbinden.** Suchtreffer direkt im Regal ansteuern und aufs Podest holen. Den Sprung für Spiele mit mehreren Regalplätzen festlegen.
+2. **Coverfehler untersuchen und beheben.** Den Ausfall des *Heat*-Covers beim Öffnen von *Robinson Crusoe* nachstellen und die Darstellung beim Wechsel zwischen Regal und Podest prüfen. Ladezeiten bei der vollständigen Sammlung messen und hochauflösende Cover gezielt für sichtbare und bald benötigte Schachteln vorhalten.
+3. **Detailwechsel stabilisieren.** Den Layout- und Scrollsprung beim Öffnen abfangen. Ein geöffnetes Spiel automatisch ins Ausgangsfach zurücklegen, sobald es aus dem aktiven Filter fällt.
+4. **Regalordnung nach Spielergruppen ergänzen.** Die Ebenen nach BGG-Empfehlung gruppieren und beschriften, innerhalb der Gruppe alphabetisch sortieren und die empfohlene Spielerzahl in den Details anzeigen. Die Belegung mit der vollständigen Sammlung und Neuzugängen prüfen.
+5. **2D-Ansicht als Alternative und Ausweichansicht anbinden.** Das vorhandene Cover-Raster nutzen, bei fehlendem WebGL automatisch dorthin wechseln und Suche, Filter, Trefferzahl und Spielauswahl mit der 3D-Ansicht abstimmen.
+6. **Bedienung und Darstellung fertig abstimmen.** Gamewall-Wortmarke, kompakte Filter und Ringposition ergänzen. Schachtelkanten, Deckelfuge, Licht und Lesbarkeit anhand der Designreferenz prüfen. Den Übergang zwischen Regal, Podest und Infokarte für Vollbild und Hochformat abstimmen.
+7. **Visuelle und funktionale Abnahme durchführen.** Auf Desktop und einem echten Handy mit Maus, Touch und Tastatur prüfen. Null Treffer, lange Titel, Mehrfachplatzierungen, reduzierte Bewegung, WebGL-Ausfall und *The Crew* auf dem Podest abdecken.
+8. **Veröffentlichung vorbereiten und prüfen.** Cover-Nutzungsbedingungen klären, den Build unter `/gamewall/` prüfen, einen Rücksprungstand festhalten und die zentralen Abläufe nach dem Deploy auf GitHub Pages erneut testen.

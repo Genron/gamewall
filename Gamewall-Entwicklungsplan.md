@@ -67,14 +67,16 @@ Regale eines Bereichs stehen nebeneinander. Innerhalb des Bereichs folgen die be
 
 ### 3. Filtern und Auswählen
 
-- Die Filter aus den vorhandenen Spieldaten berechnen. Gruppengrösse liegt innerhalb der unterstützten Spielerzahl. Eine bevorzugte Gruppengrösse erscheint als zusätzliche Empfehlung. Ein Zeitlimit berücksichtigt das obere Ende der Dauer. Spielart und Schwierigkeit stehen als weitere Filter zur Verfügung.
+- Die Filter aus den vorhandenen Spieldaten berechnen. Gruppengrösse liegt innerhalb der unterstützten Spielerzahl. Eine bevorzugte Gruppengrösse erscheint als zusätzliche Empfehlung. Ein Zeitlimit berücksichtigt das obere Ende der Dauer. Thema und Schwierigkeit stehen als weitere Filter zur Verfügung.
 - Fehlende Werte bewusst behandeln. Ist ein Wert unbekannt, bleibt das Spiel ohne diesen Filter sichtbar. Bei einem aktiven Filter für den fehlenden Wert zählt es nicht als bestätigter Treffer.
 - Pro Fach eine sichtbare Lampe vorsehen. Ohne Filter sind alle Fächer beleuchtet. Bei aktiven Filtern bleiben alle Vorkommen passender Spiele beleuchtet. Die übrigen Lampen dimmen aus. Nur die betroffenen Fachinnenräume und Cover gehen in einen tieferen Schatten über. Diffuses Tageslicht hält sie erkennbar. Den Lichteffekt pro Fach über leuchtende Materialien und eine lokale Aufhellung umsetzen. Die Helligkeit der Galerie und des Gartens bei Filterwechseln konstant halten.
 - Die Trefferzahl über eindeutige Spielkennungen berechnen. **Nächster Treffer** richtet den Blick auf das nächste beleuchtete Fach eines Spiels, das in diesem Durchlauf noch nicht gezeigt wurde. Nach dem letzten Spiel beginnt der Durchlauf von vorn.
 - **Zurück ins Regal** in den Spieldetails anbieten und Escape bei offener Detailansicht unterstützen. Die Schachtel kehrt in das Fach zurück, aus dem du sie ausgewählt hast. Andere Vorkommen bleiben in ihren Regalen. Das Zurücklegen startet dieselbe gemeinsame Rückbewegung von Schachtel und Kamera. Sie beginnt auch dann, wenn das Spiel aus der Filterauswahl fällt. Bei null Treffern das Zurücksetzen direkt anbieten.
-- **Überrasch mich** gleichverteilt unter den passenden Spielen ziehen lassen. Wenn ein Spiel in mehreren Regalen steht, erhöht das seine Chance nicht. Filter und Auswahl als normale Webelemente umsetzen, damit Fokus, Tastatur und Screenreader unterstützt werden.
+- Filter und Auswahl als normale Webelemente umsetzen, damit Fokus, Tastatur und Screenreader unterstützt werden.
 
-**Abnahme:** *The Crew* und *Bomb Busters* sind bei vier Personen, maximal 30 Minuten und kooperativer Spielart sichtbar. Ein Spiel mit 20–40 Minuten fällt beim Zeitlimit von 30 Minuten heraus. Steht ein passendes Spiel in zwei Regalen, leuchten beide Fächer und es zählt als ein Treffer. Die Schachtel kehrt nach dem Schliessen der Detailansicht an ihren Ausgangsplatz zurück. Wenn im sichtbaren Regalausschnitt genau ein Fach passt, fällt dieses sofort auf. Die Titel der übrigen Schachteln im selben Ausschnitt bleiben im Streulicht lesbar.
+**Umfangsentscheidung:** Der Filter **Spielart** und die Zufallsauswahl **Überrasch mich** wurden aus dem Funktionsumfang gestrichen. Die Bereichsschaltflächen dienen der Navigation im Regalring.
+
+**Abnahme:** *The Crew* und *Bomb Busters* sind bei vier Personen und maximal 30 Minuten sichtbar. Ein Spiel mit 20–40 Minuten fällt beim Zeitlimit von 30 Minuten heraus. Steht ein passendes Spiel in zwei Regalen, leuchten beide Fächer und es zählt als ein Treffer. Die Schachtel kehrt nach dem Schliessen der Detailansicht an ihren Ausgangsplatz zurück. Wenn im sichtbaren Regalausschnitt genau ein Fach passt, fällt dieses sofort auf. Die Titel der übrigen Schachteln im selben Ausschnitt bleiben im Streulicht lesbar.
 
 ### 4. Sammlung anbinden und auf dem Handy testen
 
@@ -82,7 +84,7 @@ Regale eines Bereichs stehen nebeneinander. Innerhalb des Bereichs folgen die be
 - Die räumliche Galerie auch im Vollbild und im mobilen Hochformat prüfen. Das früh erstellte Cover-Raster als alternative Ansicht anbieten und anzeigen, wenn der Browser die räumliche Darstellung nicht laden kann. Bei reduzierter Bewegung ohne Kamerafahrt oder Schachtelanimation wechseln.
 - Auf einem echten Handy und einem Desktopbrowser prüfen. Die Oberfläche soll reagieren, sobald die Daten da sind. Die räumliche Szene darf separat nachladen.
 
-**Abnahme:** Die vollständige Sammlung lässt sich in beiden Ansichten durchsuchen. Filter, Spielinfos und Zufallsauswahl funktionieren mit Maus, Touch und Tastatur.
+**Abnahme:** Die vollständige Sammlung lässt sich in beiden Ansichten durchsuchen. Filter und Spielinfos funktionieren mit Maus, Touch und Tastatur.
 
 ### 5. Veröffentlichen
 
@@ -98,7 +100,7 @@ Für diese Etappe ist der [dokumentierte 3D-Prototyp](./Gamewall-Prototyp-Stand.
 | 1. Raum, Regale und Podest | Weichgezeichnetes Gartenpanorama hinter bodentiefen Fensterrahmen, matter Boden mit eingelegtem Ring, helles Regalmodul mit Sockel, Deckleiste und gerundeten Schildern, rundes Steinpodest mit abgerundeter Kante. | Der Garten bleibt beim Drehen hinter der Fensterfront. Übergänge, Regalschilder und Podest wirken aus Regal- und Detailperspektive stimmig. Alle Fächer bleiben erreichbar. |
 | 2. Licht und Schachteln | Diffuses Tageslicht, Kontaktschatten und warmes Fachlicht abstimmen. Schachtelkanten und Deckelfuge ausarbeiten. Den dokumentierten Ausfall des *Heat*-Covers bei der Podestfahrt nachstellen und korrigieren. | Passende Spiele fallen auf, gedimmte Cover bleiben erkennbar, die Schachtel auf dem Podest zieht den Blick an. |
 | 3. Kamera und Komposition | Desktop-Ausschnitt mit zwei bis drei Regalen abstimmen. Platz für Podest und Infokarte schaffen. Im mobilen Hochformat ein gut lesbares Hauptregal und eine kompakte Detailansicht vorsehen. | Die Infokarte verdeckt die ausgewählte Schachtel auf Desktop und Handy nicht. |
-| 4. Bedienoberfläche | Gamewall-Kopfzeile mit Wortmarke und Suche, kompakte Filter, Trefferanzeige und **Nächster Treffer**, Positionsanzeige für den Regalring und Detailkarte mit **Überrasch mich** und **Zurück ins Regal** umsetzen. | Suche, Filter, Trefferwechsel und Zufallsauswahl sind per Maus, Touch und Tastatur erreichbar. |
+| 4. Bedienoberfläche | Gamewall-Kopfzeile mit Wortmarke und Suche, kompakte Filter, Trefferanzeige und **Nächster Treffer**, Positionsanzeige für den Regalring und Detailkarte mit **Zurück ins Regal** umsetzen. | Suche, Filter und Trefferwechsel sind per Maus, Touch und Tastatur erreichbar. |
 | 5. Visuelle Abnahme | Stöbern, Filter, null Treffer, Podestansicht und Rückkehr auf Desktop und einem Handy prüfen. Referenzvergleich mit *The Crew* auf dem Podest. Lange Titel, Mehrfachplatzierungen, reduzierte Bewegung und die Ansicht ohne WebGL prüfen. | Die zentralen Zustände sind visuell geprüft. Tests und Produktionsbuild für `/gamewall/` laufen durch. |
 
 Der erste Durchgang von Schritt 1 ist im 3D-Prototyp umgesetzt. Fensterpfosten stehen zwischen den Regalen. Bodenring, Sockel, Deckleisten, Schilder und Podest sind als Three.js-Geometrien ausgearbeitet. Im lokalen Produktionsbuild wurde der Rundgang durch alle 11 Regale sowie die Auswahl und Rückkehr von *The Crew* in Chrome geprüft.
