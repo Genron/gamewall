@@ -319,7 +319,8 @@
             "preordered": 0,
             "lastmodified": "2026-09-24 12:40:20"
         },
-        "coverColor": "#d2cecd"
+        "coverColor": "#d2cecd",
+        "description": "In diesem Kartenduell treten die Gefährten und Sauron um die Vorherrschaft in Mittelerde an. Karten, Allianzen und der Wettlauf um den Einen Ring eröffnen verschiedene Wege zum Sieg."
     },
     {
         "id": 365717,
@@ -831,7 +832,8 @@
             "preordered": 0,
             "lastmodified": "2026-08-21 08:42:19"
         },
-        "coverColor": "#4e4c70"
+        "coverColor": "#4e4c70",
+        "description": "In diesem Deckbauspiel erkundet ihr verwinkelte Katakomben, die sich erst beim Spielen zusammensetzen. Wer tiefer nach Schätzen sucht, riskiert, den Drachen auf sich aufmerksam zu machen."
     },
     {
         "id": 199792,
@@ -1632,7 +1634,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 04:28:26"
         },
-        "coverColor": "#302f17"
+        "coverColor": "#302f17",
+        "description": "Within the charming valley of Everdell, beneath the boughs of towering trees, among meandering streams and mossy hollows, a civilization of forest critters is thriving and expanding. From Everfrost to Bellsong, many a year have come and gone, but the time has come for new territories to be settled and new cities established.",
+        "minAge": 10
     },
     {
         "id": 366013,
@@ -1929,7 +1933,9 @@
             "preordered": 0,
             "lastmodified": "2025-09-10 02:30:18"
         },
-        "coverColor": "#6c6e51"
+        "coverColor": "#6c6e51",
+        "description": "Based on simple and intuitive hand management, Heat: Pedal to the Metal puts players in the driver's seat of intense car races, jockeying for position to cross the finish line first, while managing their car's speed if they don't want to overheat.",
+        "minAge": 10
     },
     {
         "id": 240980,
@@ -2278,7 +2284,9 @@
             "preordered": 0,
             "lastmodified": "2025-12-08 05:22:21"
         },
-        "coverColor": "#352e2c"
+        "coverColor": "#352e2c",
+        "description": "In the quiet village of Ravenswood Bluff, a demon walks amongst you. During a hellish thunderstorm, on the stroke of midnight, there echoes a bone-chilling scream.",
+        "minAge": 15
     },
     {
         "id": 413246,
@@ -2520,7 +2528,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:42:45"
         },
-        "coverColor": "#f2f3f4"
+        "coverColor": "#f2f3f4",
+        "description": "There is a bomb full of wires and the countdown has started... Who are you gonna call?",
+        "minAge": 10
     },
     {
         "id": 284083,
@@ -2826,7 +2836,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:43:12"
         },
-        "coverColor": "#09080f"
+        "coverColor": "#09080f",
+        "description": "In the co-operative trick-taking game The Crew: The Quest for Planet Nine, the players set out as astronauts on an uncertain space adventure. What are the rumors regarding the unknown planet about?",
+        "minAge": 10
     },
     {
         "id": 359871,
@@ -3108,7 +3120,8 @@
             "preordered": 0,
             "lastmodified": "2026-09-24 12:41:06"
         },
-        "coverColor": "#4f4f4d"
+        "coverColor": "#4f4f4d",
+        "description": "Rivalisierende Mächte kämpfen um die Kontrolle einer Science-Fiction-Galaxis. Karten bestimmen eure Aktionen, während ihr Einfluss ausbaut und Gefechte mit Würfeln austragt."
     },
     {
         "id": 121921,
@@ -3950,7 +3963,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:43:38"
         },
-        "coverColor": "#13112c"
+        "coverColor": "#13112c",
+        "description": "Robinson Crusoe: Adventures on the Cursed Island is a game that takes the players to a deserted island, where they'll play the parts of shipwreck survivors confronted by an extraordinary adventure. They'll be faced with the challenges of building a shelter, finding food, fighting wild beasts, and protecting themselves from weather changes.",
+        "minAge": 14
     },
     {
         "id": 178900,
@@ -4628,7 +4643,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:50:14"
         },
-        "coverColor": "#cd1a08"
+        "coverColor": "#cd1a08",
+        "description": "Two rival spymasters know the secret identities of 25 agents. Their teammates know the agents only by their codenames — single-word labels like \"disease\", \"Germany\", and \"carrot\".",
+        "minAge": 10
     },
     {
         "id": 416851,
@@ -4874,7 +4891,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 04:29:37"
         },
-        "coverColor": "#aeddf5"
+        "coverColor": "#aeddf5",
+        "description": "Castle Combo is a tableau-building game that combines simplicity with deep, engaging gameplay, offering highly satisfying experiences.",
+        "minAge": 10
     },
     {
         "id": 192291,
@@ -5137,7 +5156,8 @@
             "preordered": 0,
             "lastmodified": "2026-09-19 06:32:34"
         },
-        "coverColor": "#040306"
+        "coverColor": "#040306",
+        "description": "Ihr stellt aus weitergereichten Karten ein Sushi-Menü zusammen. Verschiedene Gerichte bringen Punkte für unterschiedliche Kombinationen, und die Menüauswahl lässt sich von Partie zu Partie ändern."
     },
     {
         "id": 333255,
@@ -5463,7 +5483,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:42:29"
         },
-        "coverColor": "#2c2c30"
+        "coverColor": "#2c2c30",
+        "description": "An asymmetric, cooperative dungeon defense game where you play as the monsters protecting their hard earned treasures against invading hordes of looters (so-called heroes) trying to steal it.",
+        "minAge": 10
     },
     {
         "id": 160477,
@@ -5749,7 +5771,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:50:02"
         },
-        "coverColor": "#b68d67"
+        "coverColor": "#b68d67",
+        "description": "Onitama is a two-player, perfect information abstract game with a random starting set-up. On a 5x5 board, both players start with five pawns on their side, with the main pawn in the middle.",
+        "minAge": 10
     },
     {
         "id": 245655,
@@ -5995,7 +6019,9 @@
             "preordered": 0,
             "lastmodified": "2026-01-19 14:45:37"
         },
-        "coverColor": "#2b1313"
+        "coverColor": "#2b1313",
+        "description": "The King's Dilemma is an interactive narrative experience with legacy elements, featuring several branching storylines leading to many possible finales and an evolving deck of event cards at its core. Players represent the various houses leading the government of the Kingdom of Ankist.",
+        "minAge": 14
     },
     {
         "id": 334986,
@@ -6261,7 +6287,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:42:11"
         },
-        "coverColor": "#484d94"
+        "coverColor": "#484d94",
+        "description": "Daybreak is a co-operative game about climate action. Each player controls a world power, deploying policies and technologies to both dismantle the engine of global heating and to build resilient societies that protect people from life-threatening crises.",
+        "minAge": 10
     },
     {
         "id": 345584,
@@ -6617,7 +6645,9 @@
             "preordered": 0,
             "lastmodified": "2026-02-24 00:18:58"
         },
-        "coverColor": "#565135"
+        "coverColor": "#565135",
+        "description": "In Mindbug, you summon hybrid creatures and send them to battle against your opponent — but when you summon a creature, the opponent may use one of their Mindbugs to take control of it. Outwit your opponent in a fascinating tactical duel in which having the best cards and playing them at the wrong time can be deadly for yourself.",
+        "minAge": 8
     },
     {
         "id": 356033,
@@ -6866,7 +6896,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:49:49"
         },
-        "coverColor": "#52aad6"
+        "coverColor": "#52aad6",
+        "description": "In the world of Galecrest, sky pirates set sail on the winds in search of adventure, treasure, and glory. As an admiral, you command a vast and varied crew...but so do your rivals sailing other ships in the pirate fleet.",
+        "minAge": 14
     },
     {
         "id": 406652,
@@ -7112,7 +7144,9 @@
             "preordered": 0,
             "lastmodified": "2025-10-31 04:30:44"
         },
-        "coverColor": "#373737"
+        "coverColor": "#373737",
+        "description": ">? >vision flickers… blink?",
+        "minAge": 14
     },
     {
         "id": 307002,
@@ -7338,7 +7372,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:45:02"
         },
-        "coverColor": "#4c3a3b"
+        "coverColor": "#4c3a3b",
+        "description": "Regicide is a cooperative, fantasy card game for 1 to 4 players, played using a standard deck of cards. Players work together to defeat 12 powerful enemies.",
+        "minAge": 10
     },
     {
         "id": 12942,
@@ -7650,7 +7686,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:50:38"
         },
-        "coverColor": "#eaf2f6"
+        "coverColor": "#eaf2f6",
+        "description": "No Thanks! is a card game designed to be as simple as it is engaging.",
+        "minAge": 8
     },
     {
         "id": 158899,
@@ -8132,7 +8170,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:45:39"
         },
-        "coverColor": "#eb8e53"
+        "coverColor": "#eb8e53",
+        "description": "On the 11th of July, 1899 at 10 a.m., the Union Pacific Express has left Folsom, New Mexico, with 47 passengers on board. After a few minutes, gunfire and hurrying footsteps on the roof can be heard.",
+        "minAge": 10
     },
     {
         "id": 6249,
@@ -8549,7 +8589,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:43:51"
         },
-        "coverColor": "#edd4b7"
+        "coverColor": "#edd4b7",
+        "description": "Granada, 1278. At the foot of the Sierra Nevada mountains, one of the most exciting and interesting project of the Spanish Middle Ages begins: the construction of the ALHAMBRA.",
+        "minAge": 8
     },
     {
         "id": 28023,
@@ -8766,7 +8808,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:47:42"
         },
-        "coverColor": "#513a29"
+        "coverColor": "#513a29",
+        "description": "Summary: This is a pirate-themed tactical race game with player interaction and side goals (e.g. detouring for treasure). The winner is the player who best balances their position in the race with their success at the side goals.",
+        "minAge": 8
     },
     {
         "id": 399941,
@@ -8962,7 +9006,9 @@
             "preordered": 0,
             "lastmodified": "2026-01-19 14:46:30"
         },
-        "coverColor": "#f0e8d9"
+        "coverColor": "#f0e8d9",
+        "description": "From the Spine of the World Mountains to the bustling fishing villages of Earthquake Fish Bay flows a river where fortunes can be made and lowly traders can brush shoulders with Rokugan's elite. Will your clan become the dominant force along this River of Gold?",
+        "minAge": 14
     },
     {
         "id": 131357,
@@ -9398,7 +9444,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 04:29:10"
         },
-        "coverColor": "#bab1ae"
+        "coverColor": "#bab1ae",
+        "description": "You are head of a family in an Italian city-state, a city run by a weak and corrupt court. You need to manipulate, bluff and bribe your way to power.",
+        "minAge": 13
     },
     {
         "id": 135779,
@@ -9545,7 +9593,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:51:37"
         },
-        "coverColor": "#d21c7d"
+        "coverColor": "#d21c7d",
+        "description": "Fake Artist Goes to New York – is a party game for 5-10 players. Players take turns being the Question Master, whose role is to set a category, write a word within that category on dry erase cards, and hand those out to other players as artists.",
+        "minAge": 8
     },
     {
         "id": 331265,
@@ -9802,7 +9852,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:49:23"
         },
-        "coverColor": "#502c2b"
+        "coverColor": "#502c2b",
+        "description": "Port Royal: Big Box contains the Port Royal, the first expansion Just One More Contract..., the second expansion The Adventure Begins..., the Gambler promo card, and the standalone game Port Royal: Make Sail!. This edition of the game features new graphics and art.",
+        "minAge": 8
     },
     {
         "id": 123540,
@@ -10163,7 +10215,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:48:55"
         },
-        "coverColor": "#faf6f3"
+        "coverColor": "#faf6f3",
+        "description": "In Tokaido, each player is a traveler crossing the \"East sea road\", one of the most magnificent roads of Japan.",
+        "minAge": 8
     },
     {
         "id": 372559,
@@ -10360,7 +10414,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:50:26"
         },
-        "coverColor": "#3a619b"
+        "coverColor": "#3a619b",
+        "description": "Spots is a casual push your luck game from CMYK. On your turn, you'll be rolling and placing dice onto dog cards.",
+        "minAge": 10
     },
     {
         "id": 15512,
@@ -10688,7 +10744,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:49:36"
         },
-        "coverColor": "#2f4e51"
+        "coverColor": "#2f4e51",
+        "description": "Diamant — also published as Incan Gold — is a quick, fun, press-your-luck game. Players venture down mine shafts or explore paths in the jungle by turning up cards from a deck and evenly sharing the gems they find on the way, with any leftover gems being placed on the card.",
+        "minAge": 8
     },
     {
         "id": 241724,
@@ -10939,7 +10997,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:44:05"
         },
-        "coverColor": "#fcfbf9"
+        "coverColor": "#fcfbf9",
+        "description": "You are the founder of a new village during the middle ages, in the years after a great plague. The loss of so many people has created big problems for the survivors.",
+        "minAge": 10
     },
     {
         "id": 169654,
@@ -11125,7 +11185,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:50:52"
         },
-        "coverColor": "#046b8d"
+        "coverColor": "#046b8d",
+        "description": "A group of poor explorers hoping to get rich quickly heads out to recover treasures from some undersea ruins. They're all rivals, but their budgets force them all to share a single rented submarine.",
+        "minAge": 8
     },
     {
         "id": 402283,
@@ -11310,7 +11372,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:45:55"
         },
-        "coverColor": "#ece5c4"
+        "coverColor": "#ece5c4",
+        "description": "Tonight, the queen holds a banquet that everyone will attend. Will they leave a good impression?",
+        "minAge": 8
     },
     {
         "id": 381249,
@@ -11515,7 +11579,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:44:48"
         },
-        "coverColor": "#f9f8f9"
+        "coverColor": "#f9f8f9",
+        "description": "Snow White, The Little Mermaid, Cinderella, and many other fairy tale princesses are celebrating a five-day party. The prince charmings, who have not been invited, will try to infiltrate the ball to propose marriage to the girls.",
+        "minAge": 8
     },
     {
         "id": 206915,
@@ -11654,7 +11720,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:49:08"
         },
-        "coverColor": "#4e3347"
+        "coverColor": "#4e3347",
+        "description": "You've finally reached the Temple of Secrets with its immense treasure of gold — but what awaits you here? Fabulous wealth or total destruction?",
+        "minAge": 8
     },
     {
         "id": 228855,
@@ -11885,7 +11953,9 @@
             "preordered": 0,
             "lastmodified": "2025-12-12 12:21:09"
         },
-        "coverColor": "#122c2d"
+        "coverColor": "#122c2d",
+        "description": "The Kingdom is in grave danger. Powerful enemies are conspiring to resurrect the vile and powerful Unhallowed that your party has just slain.",
+        "minAge": 13
     },
     {
         "id": 1115,
@@ -12252,7 +12322,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:41:55"
         },
-        "coverColor": "#dad8db"
+        "coverColor": "#dad8db",
+        "description": "Poker is played with a standard deck of 52-cards, and sometimes Jokers are added as wild cards. The object of the game is to win the pot which contains all the bets the players have made in a deal.",
+        "minAge": 12
     },
     {
         "id": 9220,
@@ -12759,7 +12831,9 @@
             "preordered": 0,
             "lastmodified": "2025-12-10 06:34:19"
         },
-        "coverColor": "#2c314e"
+        "coverColor": "#2c314e",
+        "description": "Players take on the role of dwarves. As miners, they are in a mine, hunting for gold.",
+        "minAge": 8
     },
     {
         "id": 25821,
@@ -13024,7 +13098,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:48:29"
         },
-        "coverColor": "#a52526"
+        "coverColor": "#a52526",
+        "description": "Werewolves of Miller's Hollow is a game that takes place in a small village which is haunted by werewolves. Each player is secretly assigned a role - Werewolf, Ordinary Townsfolk, or special character such as The Sheriff, The Hunter, the Witch, the Little Girl, The Fortune Teller and so on...",
+        "minAge": 10
     },
     {
         "id": 336755,
@@ -13376,7 +13452,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:46:35"
         },
-        "coverColor": "#504c4f"
+        "coverColor": "#504c4f",
+        "description": "The whole King of Tokyo shebang in one Monster Box. The fight for dominating the city of Tokyo has never been so competitive!",
+        "minAge": 8
     },
     {
         "id": 400498,
@@ -13653,7 +13731,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:52:25"
         },
-        "coverColor": "#2a265a"
+        "coverColor": "#2a265a",
+        "description": "A real-time tabletop shooter in which you aim with your tiles and take a smartphone picture to let the app unfold the battle for you. As the roar of the crowd resonates, the arena is lit with the brilliant glow of sponsor ads: Pick your faction and step into battle.",
+        "minAge": 8
     },
     {
         "id": 423517,
@@ -13864,7 +13944,9 @@
             "preordered": 0,
             "lastmodified": "2026-01-11 01:00:30"
         },
-        "coverColor": "#564f48"
+        "coverColor": "#564f48",
+        "description": "Once upon a time, there was a magical book of fairy tales that had three chapters. You will now live through that book in 3 Chapters, a trick-taking game with three game phases: • Chapter 1: Start with eight cards in hand, choose one, then pass the remaining cards clockwise.",
+        "minAge": 10
     },
     {
         "id": 180020,
@@ -14124,7 +14206,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:47:21"
         },
-        "coverColor": "#90af2d"
+        "coverColor": "#90af2d",
+        "description": "Experimental virus outbreaks have escaped the lab and only you can stop them! Face the pandemic and compete to be the first to eradicate the virus by isolating a healthy body.",
+        "minAge": 8
     },
     {
         "id": 437581,
@@ -14261,7 +14345,8 @@
             "preordered": 0,
             "lastmodified": "2026-12-22 09:00:29"
         },
-        "coverColor": "#f28f49"
+        "coverColor": "#f28f49",
+        "description": "In diesem Kartenspiel rund ums gemeinsame Essen versucht ihr, mit euren Handkarten günstige Kombinationen zu bilden. Wer zu viel riskiert, kann auf der Rechnung sitzen bleiben."
     },
     {
         "id": 434172,
@@ -14418,7 +14503,8 @@
             "preordered": 0,
             "lastmodified": "2026-12-22 08:59:52"
         },
-        "coverColor": "#a7b1b6"
+        "coverColor": "#a7b1b6",
+        "description": "Ein Fantasy-Partyspiel, bei dem ihr gleichzeitig Aktionen wählt. Mit Bluff, Gedächtnis und Kombinationsgabe versucht ihr, die Pläne der anderen zu durchschauen."
     },
     {
         "id": 441850,
@@ -14599,7 +14685,8 @@
             "preordered": 0,
             "lastmodified": "2026-12-22 09:00:12"
         },
-        "coverColor": "#fefcfe"
+        "coverColor": "#fefcfe",
+        "description": "In diesem Fantasy-Kartenspiel könnt ihr Karten auf verschiedene Arten einsetzen. Die Auswahl auf der Hand und die Wertung am Spielende bestimmen, welche Kombinationen sich lohnen."
     },
     {
         "id": 311322,
@@ -14774,7 +14861,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 04:28:42"
         },
-        "coverColor": "#020202"
+        "coverColor": "#020202",
+        "description": "This is a party game for families, friends and cow rustlers. The aim of the game is simple: think like the herd and write down the same answers as your friends.",
+        "minAge": 10
     },
     {
         "id": 40398,
@@ -15000,7 +15089,9 @@
             "preordered": 0,
             "lastmodified": "2026-01-04 02:27:38"
         },
-        "coverColor": "#f6f6f0"
+        "coverColor": "#f6f6f0",
+        "description": "(from the box): The fast-paced, addictive card game where your luck can change in the play of a card! Collect 3 complete property sets, but beware Debt Collectors, Forced Deals and the dreaded Deal Breakers, which could change your fortunes at any time!",
+        "minAge": 8
     },
     {
         "id": 105593,
@@ -15158,7 +15249,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:48:41"
         },
-        "coverColor": "#adaed2"
+        "coverColor": "#adaed2",
+        "description": "Cheating is forbidden? Not in this naughty game of cards – in fact, you'll probably have to cheat in order to win.",
+        "minAge": 7
     },
     {
         "id": 343282,
@@ -15310,7 +15403,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:46:14"
         },
-        "coverColor": "#fcfcfd"
+        "coverColor": "#fcfcfd",
+        "description": "Recipes for Disaster has everything beginners need to play their first game of Exploding Kittens. For more experienced players, it’s got all the best cards from our expansions, as well as Recipe Booklets used to unlock over a dozen brand new game modes.",
+        "minAge": 7
     },
     {
         "id": 414107,
@@ -15465,7 +15560,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:44:21"
         },
-        "coverColor": "#652b33"
+        "coverColor": "#652b33",
+        "description": "Welcome to the Ratcity Casino! Here, rats, weasels and rodents of all kinds gather to play Ratjack.",
+        "minAge": 10
     },
     {
         "id": 382158,
@@ -15611,7 +15708,9 @@
             "preordered": 0,
             "lastmodified": "2026-11-19 05:20:54"
         },
-        "coverColor": "#ebce93"
+        "coverColor": "#ebce93",
+        "description": "Outrageous sacrilege! These puny mortals would dare to worship other gods?!",
+        "minAge": 14
     },
     {
         "id": 331685,
@@ -15757,7 +15856,9 @@
             "preordered": 0,
             "lastmodified": "2026-06-18 00:27:16"
         },
-        "coverColor": "#8fadae"
+        "coverColor": "#8fadae",
+        "description": "Hit the Silk! is a semi-cooperative game in which the team objective is to find the target cash between the players.",
+        "minAge": 7
     },
     {
         "id": 1927,
@@ -17423,7 +17524,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:46:51"
         },
-        "coverColor": "#facf96"
+        "coverColor": "#facf96",
+        "description": "Publisher's DescriptionGo down in the dungeon. Kill everything you meet.",
+        "minAge": 10
     },
     {
         "id": 130592,
@@ -17549,7 +17652,9 @@
             "preordered": 0,
             "lastmodified": "2025-12-08 05:50:57"
         },
-        "coverColor": "#f2f5f6"
+        "coverColor": "#f2f5f6",
+        "description": "Refresh of classic Clue game. Significant change: Adds a new character, Dr.",
+        "minAge": 8
     },
     {
         "id": 465286,
@@ -17695,7 +17800,8 @@
             "preordered": 0,
             "lastmodified": "2026-06-18 00:26:35"
         },
-        "coverColor": "#0c1414"
+        "coverColor": "#0c1414",
+        "description": "Bei diesem Kartenspiel wählt ihr Karten aus einer offenen Auslage und sammelt Kombinationen für die Schlusswertung. Es lässt sich auch allein spielen."
     },
     {
         "id": 360177,
@@ -17802,7 +17908,9 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:47:06"
         },
-        "coverColor": "#f3f2f4"
+        "coverColor": "#f3f2f4",
+        "description": "Future Me Problems taps into all the responsibilities we would rather put off but in a way only lazy lumps like us can truly appreciate. It's a card game that not only celebrates procrastination — it rewards you for it!",
+        "minAge": 7
     },
     {
         "id": 2223,
@@ -18545,6 +18653,8 @@
             "preordered": 0,
             "lastmodified": "2025-11-25 12:44:36"
         },
-        "coverColor": "#da2d3b"
+        "coverColor": "#da2d3b",
+        "description": "Players race to empty their hands and catch opposing players with cards left in theirs, which score points. In turns, players attempt to play a card by matching its color, number, or word to the topmost card on the discard pile.",
+        "minAge": 6
     }
 ]

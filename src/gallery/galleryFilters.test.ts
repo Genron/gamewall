@@ -1,5 +1,5 @@
 import type {Item} from '../collection/types';
-import {emptyGalleryFilters, findGalleryHits, galleryOptions, nextGalleryHit} from './galleryFilters';
+import {canApplyGalleryFilter, emptyGalleryFilters, findGalleryHits, galleryOptions, nextGalleryHit} from './galleryFilters';
 import {planPrototypeShelves} from './prototypeLayout';
 
 function game(id: number, overrides: Partial<Item> = {}): Item {
@@ -48,7 +48,16 @@ test('offers supported player counts and themes found in the displayed games', (
   const shelves = planPrototypeShelves([game(284083), game(413246, {minPlayers: 7, maxPlayers: 8, links: []})]);
   const options = galleryOptions(shelves);
   expect(options.players).toEqual([2, 3, 4, 5, 7, 8]);
-  expect(options.themes.map(theme => theme.label)).toEqual(['Weltall']);
+  expect(options.themes.map(theme => theme.label)).toEqual(['Kooperativ', 'Weltall']);
+});
+
+test('checks availability when replacing one filter and keeping the others', () => {
+  const games = [game(413246), game(284083, {weight: 'Schwer', maxPlayTime: 60})];
+  const filters = {...emptyGalleryFilters, theme: 'Kooperativ', difficulty: 'Mittel', minutes: '30'};
+  expect(canApplyGalleryFilter(games, filters, 'difficulty', 'Brutal')).toBe(false);
+  expect(canApplyGalleryFilter(games, filters, 'difficulty', 'Schwer')).toBe(false);
+  expect(canApplyGalleryFilter(games, {...filters, minutes: '60'}, 'difficulty', 'Schwer')).toBe(true);
+  expect(canApplyGalleryFilter(games, filters, 'difficulty', '')).toBe(true);
 });
 
 test('advances from the open game and wraps without revisiting duplicate placements', () => {

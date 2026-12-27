@@ -1,6 +1,13 @@
 const TAG_TYPES = new Set(['boardgamecategory', 'boardgamemechanic']);
 const WEIGHT_LABELS = ['','Leicht', 'Mittel', 'Komplex', 'Schwer', 'Brutal'];
 const STATUS_FLAGS = ['own', 'prevowned', 'fortrade', 'want', 'wanttoplay', 'wanttobuy', 'wishlist', 'preordered'];
+const DESCRIPTION_LIMIT = 360;
+const sentences = new Intl.Segmenter('en', {granularity: 'sentence'});
+const descriptionEntities = new Map(Object.entries({
+    amp: '&', apos: "'", quot: '"', lt: '<', gt: '>', nbsp: ' ',
+    bull: '•', eacute: 'é', hellip: '…', lsquo: '‘', mdash: '—', ndash: '–',
+    ouml: 'ö', rsquo: '’', uuml: 'ü', zwnj: '',
+}));
 
 export function asList(value) {
     if (Array.isArray(value)) return value;
@@ -18,6 +25,25 @@ function text(value) {
 
 function label(value) {
     return text(value).replaceAll('–', '-');
+}
+
+export function normalizeGameDetails(item) {
+    const minAge = number(item.minage?.value);
+    const plainText = text(item.description)
+        .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, name) => {
+            if (!name.startsWith('#')) return descriptionEntities.get(name) ?? entity;
+            const codePoint = name[1].toLowerCase() === 'x' ? parseInt(name.slice(2), 16) : Number(name.slice(1));
+            return codePoint <= 0x10ffff ? String.fromCodePoint(codePoint) : entity;
+        })
+        .replace(/<\/?(?:br|p|div|li|ul|ol|strong|em|b|i|a)\b[^>]*>/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const opening = [...sentences.segment(plainText)].slice(0, 2).map(({segment}) => segment.trim());
+    const excerpt = opening.join(' ');
+    const description = excerpt.length <= DESCRIPTION_LIMIT ? excerpt
+        : opening[0].length <= DESCRIPTION_LIMIT ? opening[0]
+        : opening[0].slice(0, DESCRIPTION_LIMIT).replace(/\s+\S*$/, '') + '…';
+    return {...(description ? {description} : {}), ...(minAge > 0 ? {minAge} : {})};
 }
 
 function parsePlayerRecommendations(summary) {
@@ -76,6 +102,7 @@ function normalizeGame(item, links, tagCounts) {
         rating: number(ratings?.bayesaverage?.value),
         name: label((names.find(name => name.type === 'primary') ?? names[0])?.value),
         year: number(item.yearpublished?.value),
+        ...normalizeGameDetails(item),
         backgroundImage: image || thumbnail,
         thumbnail: thumbnail || image,
         minPlayers: number(item.minplayers?.value),

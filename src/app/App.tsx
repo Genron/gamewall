@@ -49,9 +49,21 @@ function CollectionScreen() {
     );
   }
 
+  if (showPrototype) {
+    return (
+      <Routes>
+        <Route path="/" element={(
+          <Suspense fallback={<p role="status">Die 3D-Galerie wird geladen …</p>}>
+            <GalleryPrototype items={collection.items}/>
+          </Suspense>
+        )}/>
+      </Routes>
+    );
+  }
+
   return (
     <PortalProvider>
-      <Header showPrototype={showPrototype} onSearch={() => setMenuIsOpen(open => !open)}/>
+      <Header onSearch={() => setMenuIsOpen(open => !open)}/>
       <div className="demo-content">
         <SearchDrawer
           items={collection.items}
@@ -63,11 +75,7 @@ function CollectionScreen() {
         />
         <DrawerAppContent tag="main" className="app__content">
           <Routes>
-            <Route path="/" element={showPrototype ? (
-              <Suspense fallback={<p role="status">Die 3D-Galerie wird geladen …</p>}>
-                <GalleryPrototype items={collection.items}/>
-              </Suspense>
-            ) : <Home items={collection.items} links={collection.links}/>}/>
+            <Route path="/" element={<Home items={collection.items} links={collection.links}/>}/>
           </Routes>
         </DrawerAppContent>
       </div>

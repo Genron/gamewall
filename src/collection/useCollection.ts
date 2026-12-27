@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import {applyGameOverrides} from './gameOverrides';
 import type {Collection, Links} from './types';
 
 type CollectionState =
@@ -31,7 +32,7 @@ export function useCollection(): CollectionState {
           throw new Error('Invalid collection data');
         }
         if (!signal.aborted) {
-          setState({status: 'ready', items, links: links as Links});
+          setState({status: 'ready', items: applyGameOverrides(items), links: links as Links});
         }
       } catch {
         if (!signal.aborted) {

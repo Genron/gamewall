@@ -7,6 +7,8 @@ export interface Item {
   coverColor?: string;
   name: string;
   year: number;
+  minAge?: number;
+  description?: string;
   minPlayers: number;
   maxPlayers: number;
   minPlayTime: number;

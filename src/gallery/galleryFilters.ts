@@ -23,14 +23,18 @@ interface GalleryHit {
 }
 
 const themes = [
+  {label: 'Kooperativ', mechanics: ['Cooperative Game']},
   {label: 'Fantasy', categories: ['Fantasy']},
   {label: 'Piraten', categories: ['Pirates']},
   {label: 'Weltall', categories: ['Space Exploration']},
   {label: 'Wilder Westen', categories: ['American West']},
 ];
 
-function hasTheme(game: Item, categories: string[]) {
-  return game.links.some(link => link.type === 'boardgamecategory' && categories.includes(link.value));
+function hasTheme(game: Item, theme: typeof themes[number]) {
+  return game.links.some(link =>
+    (link.type === 'boardgamecategory' && theme.categories?.includes(link.value)) ||
+    (link.type === 'boardgamemechanic' && theme.mechanics?.includes(link.value))
+  );
 }
 
 function supportsPlayerCount(game: Item, count: number) {
@@ -43,7 +47,7 @@ export function galleryOptions(shelves: PrototypeShelf[]) {
   return {
     players: Array.from({length: maxPlayers}, (_, index) => index + 1)
       .filter(count => games.some(game => supportsPlayerCount(game, count))),
-    themes: themes.filter(theme => games.some(game => hasTheme(game, theme.categories))),
+    themes: themes.filter(theme => games.some(game => hasTheme(game, theme))),
   };
 }
 
@@ -52,8 +56,12 @@ function matches(game: Item, filters: GalleryFilters) {
   const minutes = Number(filters.minutes);
   return (!players || supportsPlayerCount(game, players))
     && (!minutes || (game.maxPlayTime > 0 && game.maxPlayTime <= minutes))
-    && (!filters.theme || themes.some(theme => theme.label === filters.theme && hasTheme(game, theme.categories)))
+    && (!filters.theme || themes.some(theme => theme.label === filters.theme && hasTheme(game, theme)))
     && (!filters.difficulty || game.weight === filters.difficulty);
+}
+
+export function canApplyGalleryFilter(games: Item[], filters: GalleryFilters, field: keyof GalleryFilters, value: string) {
+  return games.some(game => matches(game, {...filters, [field]: value}));
 }
 
 export function findGalleryHits(shelves: PrototypeShelf[], filters: GalleryFilters) {

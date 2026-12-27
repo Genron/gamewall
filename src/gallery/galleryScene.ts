@@ -557,12 +557,11 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   let targetYaw = 0;
   const browseHeight = shelfHeight / 2 + 0.14;
   const browsePitch = Math.atan2(shelfHeight / 2 - browseHeight, ringRadius);
-  let pitch = browsePitch;
-  let targetPitch = browsePitch;
   let displayed: DisplayBox | null = null;
+  let boxTurn = 0;
   let closing = false;
   let hitSwitch: {outgoing: DisplayBox; elapsed: number; initialProgress: number;
-    initialYaw: number; initialPitch: number; lateral: THREE.Vector3} | null = null;
+    initialYaw: number; outgoingTurn: number; lateral: THREE.Vector3} | null = null;
   let cameraFocus = 0;
   let activeShelf = shelves.find(shelf => shelf.angle === 0)!;
   const shelfFieldOfView = () => browseFieldOfView(camera.aspect, ringRadius, activeShelf.columns);
@@ -574,7 +573,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   const look = new THREE.Vector3();
   const destination = new THREE.Vector3();
   const direction = new THREE.Vector3();
-  function moveBox(placement: DisplayBox, progress: number, lateral?: THREE.Vector3, lateralProgress = 0) {
+  function moveBox(placement: DisplayBox, progress: number, turn: number, lateral?: THREE.Vector3, lateralProgress = 0) {
     const {mesh: body, facing} = placement;
     const arc = Math.sin(progress * Math.PI);
     const scale = THREE.MathUtils.lerp(1, detailBox.scale, THREE.MathUtils.smoothstep(progress, 0.4, 1));
@@ -583,7 +582,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     body.position.lerpVectors(placement.home, destination, progress);
     body.position.y += arc * 0.39;
     if (lateral) body.position.addScaledVector(lateral, lateralProgress);
-    body.rotation.y = facing + shortestTurn(facing, -yaw + detailBox.yaw) * progress;
+    body.rotation.y = facing + (shortestTurn(facing, -yaw + detailBox.yaw) + turn) * progress;
   }
 
   function draw(time: number) {
@@ -602,13 +601,11 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       hitSwitch.elapsed += elapsed;
       progress = instant ? 1 : THREE.MathUtils.smoothstep(hitSwitch.elapsed, 0, 1.2);
       yaw = THREE.MathUtils.lerp(hitSwitch.initialYaw, targetYaw, progress);
-      pitch = THREE.MathUtils.lerp(hitSwitch.initialPitch, targetPitch, progress);
       returningProgress = hitSwitch.initialProgress * (1 - progress);
     } else {
       yaw = instant ? targetYaw : THREE.MathUtils.damp(yaw, targetYaw, 15, elapsed);
-      pitch = instant ? targetPitch : THREE.MathUtils.damp(pitch, targetPitch, 15, elapsed);
     }
-    const cameraTurning = Math.abs(yaw - targetYaw) > 0.001 || Math.abs(pitch - targetPitch) > 0.001;
+    const cameraTurning = Math.abs(yaw - targetYaw) > 0.001;
     const lateralProgress = Math.sin(progress * Math.PI);
     direction.set(Math.sin(yaw), 0, -Math.cos(yaw));
     browseFov = instant || Math.abs(browseFov - targetBrowseFov) < 0.01
@@ -621,12 +618,12 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     camera.position.copy(direction).multiplyScalar(-detailCamera.distance * cameraProgress);
     camera.position.y = THREE.MathUtils.lerp(browseHeight, detailCamera.height, cameraProgress);
     look.copy(camera.position).add(direction);
-    look.y += Math.tan(THREE.MathUtils.lerp(pitch, detailCamera.pitch, cameraProgress));
+    look.y += Math.tan(THREE.MathUtils.lerp(browsePitch, detailCamera.pitch, cameraProgress));
     camera.lookAt(look);
     lighting.rotateTo(yaw);
 
     if (displayed) {
-      moveBox(displayed, progress, hitSwitch?.lateral, lateralProgress);
+      moveBox(displayed, progress, boxTurn, hitSwitch?.lateral, lateralProgress);
       if (closing && cameraFocus === 0) {
         returnHome(displayed);
         displayed = null;
@@ -635,7 +632,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       }
     }
     if (hitSwitch) {
-      moveBox(hitSwitch.outgoing, returningProgress, hitSwitch.lateral, -lateralProgress);
+      moveBox(hitSwitch.outgoing, returningProgress, hitSwitch.outgoingTurn, hitSwitch.lateral, -lateralProgress);
       if (progress === 1) {
         returnHome(hitSwitch.outgoing);
         hitSwitch = null;
@@ -710,39 +707,33 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     renderSoon();
   }
 
-  function aim(angle: number, elevation: number) {
+  function aim(angle: number, keepFraming = false) {
     targetYaw = angle;
-    targetPitch = elevation;
     const distance = (shelf: PrototypeShelf) => Math.abs(shortestTurn(angle, shelf.angle))
       - shelfHalfAngle(shelf.columns, ringRadius);
     const next = shelves.reduce((closest, shelf) => distance(shelf) < distance(closest) ? shelf : closest);
     if (activeShelf !== next) {
       activeShelf = next;
-      targetBrowseFov = shelfFieldOfView();
       events.face(next.id);
     }
+    targetBrowseFov = keepFraming ? browseFov : shelfFieldOfView();
     renderSoon();
   }
 
-  function turnTo(angle: number) {
+  function turnTo(angle: number, keepFraming = false) {
     if (hitSwitch || (displayed && !closing)) return;
-    aim(angle, browsePitch);
-  }
-
-  function aimAtBox(placement: DisplayBox) {
-    const {x, y, z} = placement.home;
-    const angle = Math.atan2(x, -z);
-    aim(yaw + shortestTurn(yaw, angle), Math.atan2(y - browseHeight, Math.hypot(x, z)));
+    aim(angle, keepFraming);
   }
 
   function aimAtDisplayShelf(placement: DisplayBox) {
     const {angle} = shelves.find(shelf => shelf.id === placement.shelfId)!;
-    aim(yaw + shortestTurn(yaw, angle), browsePitch);
+    aim(yaw + shortestTurn(yaw, angle));
   }
 
-  function faceShelf(shelfId: ShelfId) {
+  function faceShelf(shelfId: ShelfId, keepFraming = false) {
     const angle = shelves.find(entry => entry.id === shelfId)!.angle;
-    turnTo(targetYaw + shortestTurn(targetYaw, angle));
+    const currentAngle = keepFraming ? yaw : targetYaw;
+    turnTo(currentAngle + shortestTurn(currentAngle, angle), keepFraming);
   }
 
   function returnHome(placement: DisplayBox) {
@@ -753,6 +744,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
 
   function show(placement: DisplayBox) {
     displayed = placement;
+    boxTurn = 0;
     events.select(placement.game);
     loadDetailCover(placement);
     renderSoon();
@@ -773,7 +765,6 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     if (!displayed || closing || hitSwitch) return;
     closing = true;
     if (displayed.shelfId !== activeShelf.id) faceShelf(displayed.shelfId);
-    else targetPitch = browsePitch;
     renderSoon();
   }
 
@@ -788,10 +779,23 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     return hitObject ? rayTargets.get(hitObject) : undefined;
   }
 
-  let drag: {id: number; x: number; startYaw: number; moved: boolean} | null = null;
+  function canRotateBox() {
+    return displayed !== null && cameraFocus === 1 && !closing && !hitSwitch;
+  }
+
+  function setBoxTurn(angle: number) {
+    boxTurn = shortestTurn(0, angle);
+    renderSoon();
+  }
+
+  function rotateBox(delta: number) {
+    if (canRotateBox()) setBoxTurn(boxTurn + delta);
+  }
+
+  let drag: {id: number; x: number; startAngle: number; box: DisplayBox | null; moved: boolean} | null = null;
   function pointerDown(event: PointerEvent) {
-    if (displayed || hitSwitch || !event.isPrimary || event.button !== 0) return;
-    drag = {id: event.pointerId, x: event.clientX, startYaw: targetYaw, moved: false};
+    if ((displayed && !canRotateBox()) || !event.isPrimary || event.button !== 0) return;
+    drag = {id: event.pointerId, x: event.clientX, startAngle: displayed ? boxTurn : targetYaw, box: displayed, moved: false};
     canvas.setPointerCapture(event.pointerId);
   }
 
@@ -800,17 +804,19 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       canvas.style.cursor = !displayed && !hitSwitch && hit(event) ? 'pointer' : 'grab';
       return;
     }
+    if (drag.box !== displayed || (displayed && !canRotateBox())) return;
     const offset = event.clientX - drag.x;
     if (drag.moved || Math.abs(offset) >= 5) {
       drag.moved = true;
       canvas.style.cursor = 'grabbing';
-      turnTo(drag.startYaw - offset * 0.0037);
+      if (drag.box) setBoxTurn(drag.startAngle + offset * 0.012);
+      else turnTo(drag.startAngle - offset * 0.0037);
     }
   }
 
   function pointerEnd(event: PointerEvent) {
     if (!drag || drag.id !== event.pointerId) return;
-    if (event.type === 'pointerup' && !drag.moved) {
+    if (event.type === 'pointerup' && !drag.moved && !drag.box && !displayed) {
       const placement = hit(event);
       if (placement) open(placement);
     }
@@ -819,11 +825,13 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   }
 
   function wheel(event: WheelEvent) {
-    if (displayed || hitSwitch || event.ctrlKey) return;
+    if (event.ctrlKey || (displayed && !canRotateBox())) return;
     event.preventDefault();
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
     const unit = event.deltaMode === 1 ? 0.025 : event.deltaMode === 2 ? 0.28 : 0.0018;
-    turnTo(targetYaw + THREE.MathUtils.clamp(delta * unit, -0.48, 0.48));
+    const turn = THREE.MathUtils.clamp(delta * unit, -0.48, 0.48);
+    if (displayed) rotateBox(turn * 2.6);
+    else turnTo(targetYaw + turn);
   }
 
   canvas.addEventListener('pointerdown', pointerDown);
@@ -839,15 +847,12 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   return {
     openSlot,
     close,
+    rotateBox,
     setLitSlots(slots: ReadonlySet<string>) {
       compartments.forEach((compartment, key) => {
         compartment.target = slots.has(key) ? 1 : 0;
       });
       renderSoon();
-    },
-    lookAtSlot(key: string) {
-      const placement = boxes.get(key);
-      if (placement && !displayed && !hitSwitch) aimAtBox(placement);
     },
     replaceSlot(key: string) {
       const placement = boxes.get(key);
@@ -864,7 +869,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       lateral.multiplyScalar(separation < 0 ? -0.27 : 0.27);
       hitSwitch = {
         outgoing: displayed, elapsed: 0, initialProgress: THREE.MathUtils.smoothstep(cameraFocus, 0, 1),
-        initialYaw: yaw, initialPitch: pitch, lateral,
+        initialYaw: yaw, outgoingTurn: boxTurn, lateral,
       };
       events.switching(true);
       show(placement);

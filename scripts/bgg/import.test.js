@@ -108,7 +108,8 @@ test('preserves ranking, tag counts and optional fields in the public catalogue'
     const deck = {type: 'boardgamemechanic', id: 2, value: 'Deck Building'};
     const {items, links} = normalizeCollection([
         game(2, '5.3', {image: 'cover.png'}),
-        game(1, '8.4', {link: [deck, card], thumbnail: 'thumb.png'}),
+        game(1, '8.4', {link: [deck, card], thumbnail: 'thumb.png', minage: {value: '10'},
+            description: 'Explore &amp; build.&#10;Play together &mdash; and win! More rules follow.'}),
         {id: 3, type: 'boardgameexpansion', link: card},
     ]);
 
@@ -118,7 +119,11 @@ test('preserves ranking, tag counts and optional fields in the public catalogue'
     assert.equal(items[0].name, 'Spiel 1');
     assert.equal(items[0].weight, 'Komplex');
     assert.equal(items[0].backgroundImage, 'thumb.png');
+    assert.equal(items[0].description, 'Explore & build. Play together — and win!');
+    assert.equal(items[0].minAge, 10);
     assert.equal(items[1].thumbnail, 'cover.png');
+    assert.equal(items[1].description, undefined);
+    assert.equal(items[1].minAge, undefined);
     assert.deepEqual(items[1].links, []);
     assert.deepEqual(items[1].bestPlayers_numeric, []);
 });
