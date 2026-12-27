@@ -1,20 +1,20 @@
 {
   "files": {
     "main.css": "/gamewall/static/css/main.5f986226.css",
-    "main.js": "/gamewall/static/js/main.a6561026.js",
+    "main.js": "/gamewall/static/js/main.27d2e17d.js",
     "static/css/110.87633186.chunk.css": "/gamewall/static/css/110.87633186.chunk.css",
-    "static/js/110.bd57e850.chunk.js": "/gamewall/static/js/110.bd57e850.chunk.js",
+    "static/js/110.e0c9291f.chunk.js": "/gamewall/static/js/110.e0c9291f.chunk.js",
     "static/js/747.ebca23a8.chunk.js": "/gamewall/static/js/747.ebca23a8.chunk.js",
     "static/media/powered-by-bgg-rgb.svg": "/gamewall/static/media/powered-by-bgg-rgb.a7f839ef1c7ebc11eeb858697b58593c.svg",
     "index.html": "/gamewall/index.html",
     "main.5f986226.css.map": "/gamewall/static/css/main.5f986226.css.map",
-    "main.a6561026.js.map": "/gamewall/static/js/main.a6561026.js.map",
+    "main.27d2e17d.js.map": "/gamewall/static/js/main.27d2e17d.js.map",
     "110.87633186.chunk.css.map": "/gamewall/static/css/110.87633186.chunk.css.map",
-    "110.bd57e850.chunk.js.map": "/gamewall/static/js/110.bd57e850.chunk.js.map",
+    "110.e0c9291f.chunk.js.map": "/gamewall/static/js/110.e0c9291f.chunk.js.map",
     "747.ebca23a8.chunk.js.map": "/gamewall/static/js/747.ebca23a8.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.5f986226.css",
-    "static/js/main.a6561026.js"
+    "static/js/main.27d2e17d.js"
   ]
 }

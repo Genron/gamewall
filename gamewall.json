@@ -8699,6 +8699,11 @@
             },
             {
                 "type": "boardgamefamily",
+                "id": 109245,
+                "value": "Containers: Treasure Chests"
+            },
+            {
+                "type": "boardgamefamily",
                 "id": 10654,
                 "value": "Country: Jamaica"
             },
@@ -17776,6 +17781,11 @@
                 "type": "boardgamepublisher",
                 "id": 31839,
                 "value": "Corax Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 8820,
+                "value": "Gémklub"
             },
             {
                 "type": "boardgamepublisher",
