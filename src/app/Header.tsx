@@ -27,7 +27,7 @@ export function Header({
             </TopAppBarTitle>
           </TopAppBarSection>
           <TopAppBarSection alignEnd>
-            <Link className="app__gallery-link" to="/?ansicht=3d">
+            <Link className="app__gallery-link" to="/">
               3D-Galerie
             </Link>
             <TopAppBarNavigationIcon aria-label="Suche" onClick={onSearch} icon={'search'}/>

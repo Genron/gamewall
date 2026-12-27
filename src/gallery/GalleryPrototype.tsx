@@ -1,6 +1,8 @@
 import {Button} from '@rmwc/button';
 import {useEffect, useId, useMemo, useRef, useState} from 'react';
 import type {KeyboardEvent} from 'react';
+import {Link} from 'react-router-dom';
+import {classicGalleryPath} from '../app/galleryView';
 import {ReactComponent as BggLogo} from '../app/powered-by-bgg-rgb.svg';
 import type {Collection, Item} from '../collection/types';
 import {findGames} from '../search/findGames';
@@ -319,6 +321,9 @@ export default function GalleryPrototype({items}: {items: Collection}) {
             rel="noopener noreferrer" aria-label="Powered by BoardGameGeek">
             <BggLogo aria-hidden="true"/>
           </a>
+          <Link className="gallery-prototype__classic-link" to={classicGalleryPath} aria-label="2D-Galerie">
+            2D
+          </Link>
           <GallerySearch items={items} choose={chooseSearchResult}/>
         </div>
 

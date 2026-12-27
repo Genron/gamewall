@@ -35,7 +35,12 @@ body:has(.gallery-prototype),
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: clamp(0.4rem, 1.5vw, 1rem);
+}
+
+.gallery-prototype__classic-link {
+    margin-inline-start: auto;
+    color: inherit;
 }
 
 .gallery-prototype__logo {

@@ -1,6 +1,6 @@
 # Gamewall
 
-Gamewall visualisiert meine Brettspielsammlung aus BoardGameGeek. Die Galerie läuft auf [GitHub Pages](https://genron.github.io/gamewall/).
+Gamewall visualisiert meine Brettspielsammlung aus BoardGameGeek. Auf GitHub Pages startet die [3D-Galerie](https://genron.github.io/gamewall/). Die [2D-Galerie](https://genron.github.io/gamewall/?ansicht=2d) ist über den Link **2D** erreichbar.
 
 ## Entwicklung
 

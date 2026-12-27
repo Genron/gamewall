@@ -5,6 +5,7 @@ import {useCollection} from '../collection/useCollection';
 import {Home} from '../home/Home';
 import {SearchDrawer} from '../search/SearchDrawer';
 import ErrorBoundary from './ErrorBoundary';
+import {isClassicGallery} from './galleryView';
 import {Header} from './Header';
 import {getTheme} from './theme-picker';
 
@@ -27,7 +28,7 @@ export function App() {
 function CollectionScreen() {
   const collection = useCollection();
   const [searchParams] = useSearchParams();
-  const showPrototype = searchParams.get('ansicht') === '3d';
+  const showClassicGallery = isClassicGallery(searchParams);
   const [isMobile, setMobile] = useState(() => window.innerWidth < 640);
   const [menuIsOpen, setMenuIsOpen] = useState(false);
 
@@ -49,7 +50,7 @@ function CollectionScreen() {
     );
   }
 
-  if (showPrototype) {
+  if (!showClassicGallery) {
     return (
       <Routes>
         <Route path="/" element={(
