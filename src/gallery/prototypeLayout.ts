@@ -129,6 +129,12 @@ export function slotPosition(slot: number, columns: number) {
   };
 }
 
+// Safari can displace CSS3D content when the renderer has odd dimensions.
+// Round up so the shared viewport still covers the entire clipped host.
+export function galleryViewportSize(width: number, height: number) {
+  return {width: Math.ceil(width / 2) * 2, height: Math.ceil(height / 2) * 2};
+}
+
 export function coverSize(width: number, height: number) {
   const scale = boxSize.longEdge / Math.max(width, height);
   return {width: width * scale, height: height * scale};

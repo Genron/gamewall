@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {CSS3DObject, CSS3DRenderer} from 'three/examples/jsm/renderers/CSS3DRenderer.js';
 import type {Item} from '../collection/types';
-import {adjacentShelf, boxSize, browseFieldOfView, coverSize, detailBox, detailCamera, detailFieldOfView, pedestal, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
+import {adjacentShelf, boxSize, browseFieldOfView, coverSize, detailBox, detailCamera, detailFieldOfView, galleryViewportSize, pedestal, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
 import {coverSampleSize, dominantCoverColor, neutralBoxColor, validCoverColor} from './coverColor';
 import type {PrototypeShelf, ShelfId} from './prototypeLayout';
 import {ringPoint, shelfFloorPatch, shelfSectorGeometry} from './shelfGeometry';
@@ -698,13 +698,14 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
   }
 
   function resize() {
-    const {clientWidth, clientHeight} = host;
+    const {width: clientWidth, height: clientHeight} = galleryViewportSize(host.clientWidth, host.clientHeight);
     if (!clientWidth || !clientHeight) return;
     camera.aspect = clientWidth / clientHeight;
     targetBrowseFov = shelfFieldOfView();
     detailFov = detailFieldOfView(camera.aspect, ringRadius);
     camera.updateProjectionMatrix();
-    renderer.setSize(clientWidth, clientHeight, false);
+    // Update the actual canvas CSS size as well, not just its drawing buffer.
+    renderer.setSize(clientWidth, clientHeight, true);
     coverLayer.setSize(clientWidth, clientHeight);
     renderSoon();
   }
