@@ -155,6 +155,7 @@ function GallerySearch({items, choose}: {items: Collection; choose: (item: Item,
 }
 
 export default function GalleryPrototype({items}: {items: Collection}) {
+  const room = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const detail = useRef<HTMLElement>(null);
@@ -176,6 +177,7 @@ export default function GalleryPrototype({items}: {items: Collection}) {
   const lastAimedHits = useRef(hits);
   const firstHit = hits.games[0];
   const hasFilters = Object.values(filters).some(Boolean);
+  const selectedId = selected?.id;
   const hasSelection = selected !== null;
   const nextHit = selected ? nextGalleryHit(hits.games, selected.id) : firstHit;
   const busy = switchingHit || closingDetail;
@@ -242,6 +244,13 @@ export default function GalleryPrototype({items}: {items: Collection}) {
       previousFocus.current = null;
     }
   }, [hasSelection]);
+
+  useEffect(() => {
+    const scrollArea = room.current;
+    if (selectedId === undefined || webglUnavailable || !scrollArea?.scrollTop) return;
+    detail.current?.focus({preventScroll: true});
+    scrollArea.scrollTop = 0;
+  }, [selectedId, webglUnavailable]);
 
   useEffect(() => {
     if (showGames) gameList.current?.focus();
@@ -347,7 +356,7 @@ export default function GalleryPrototype({items}: {items: Collection}) {
         </div>
       </header>
 
-      <div className={'gallery-prototype__room' + (webglUnavailable ? ' gallery-prototype__room--fallback' : '')}>
+      <div ref={room} className={'gallery-prototype__room' + (webglUnavailable ? ' gallery-prototype__room--fallback' : '')}>
         <div ref={stage} className="gallery-prototype__stage" tabIndex={0}
           aria-label={selected ? 'Drehbare Spielschachtel' : 'Drehbare Regalansicht'} aria-describedby="gallery-controls"
           onPointerDown={() => { if (!selected) previousFocus.current = stage.current; }}>

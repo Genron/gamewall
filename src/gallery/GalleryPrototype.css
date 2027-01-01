@@ -657,17 +657,29 @@ body:has(.gallery-prototype),
     .gallery-prototype__results {
         grid-column: 1 / -1;
     }
+}
 
-    .gallery-prototype__detail {
-        right: var(--gallery-gutter);
-        left: var(--gallery-gutter);
-        bottom: 0.6rem;
+@media (max-width: 50rem), (max-width: 64rem) and (max-height: 32rem) {
+    .gallery-prototype__room:not(.gallery-prototype__room--fallback):has(> .gallery-prototype__detail) {
+        overflow: auto;
+    }
+
+    .gallery-prototype__room:not(.gallery-prototype__room--fallback):has(> .gallery-prototype__detail) > .gallery-prototype__stage {
+        height: clamp(8rem, 54%, 25rem);
+    }
+
+    .gallery-prototype__room:not(.gallery-prototype__room--fallback) > .gallery-prototype__detail {
+        position: static;
         width: auto;
-        max-height: 48%;
-        padding: 0.65rem;
+        max-height: none;
+        margin: 0.75rem var(--gallery-gutter);
+    }
+
+    .gallery-prototype__detail-body {
+        overflow: visible;
     }
 
     .gallery-prototype__room:has(.gallery-prototype__detail) .gallery-prototype__ring {
-        visibility: hidden;
+        display: none;
     }
 }
