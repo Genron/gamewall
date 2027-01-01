@@ -1,8 +1,18 @@
 import type {Collection, Item} from '../collection/types';
 import {game as fixtureGame} from '../collection/gameFixture';
-import {adjacentShelf, boxSize, browseFieldOfView, coverSize, detailBox, detailCamera, detailFieldOfView, pedestal, planPrototypeShelves, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
+import {adjacentShelf, boxSize, browseFieldOfView, coverSize, detailBox, detailCamera, detailFieldOfView, galleryViewportSize, pedestal, planPrototypeShelves, rack, rackHeight, rackWidth, shelfHalfAngle, shelfRingRadius, shortestTurn, slotKey, slotPosition, windowMullionAngles} from './prototypeLayout';
 
 const collection: Collection = require('../../public/gamewall.json');
+
+test.each([
+  [390, 844, 390, 844],
+  [393, 852, 394, 852],
+  [390, 843, 390, 844],
+  [393, 701, 394, 702],
+  [0, 0, 0, 0],
+])('uses an even shared renderer viewport for %i × %i CSS pixels', (width, height, expectedWidth, expectedHeight) => {
+  expect(galleryViewportSize(width, height)).toEqual({width: expectedWidth, height: expectedHeight});
+});
 
 test('proportionally scales all cover formats to a 30 cm long edge', () => {
   expect(coverSize(400, 400)).toEqual({width: 0.3, height: 0.3});
