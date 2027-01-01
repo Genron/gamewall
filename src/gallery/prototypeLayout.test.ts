@@ -21,16 +21,29 @@ test.each([1, 2, 3, 4, 5])('keeps four rows of 40 cm openings with %i columns', 
   expect(rackHeight()).toBeCloseTo(2.185);
 });
 
-test.each([0.56, 1.75])('zooms in as the ring grows at aspect ratio %f', aspect => {
+test('zooms in as the ring grows', () => {
+  const aspect = 0.56;
   const expandedRadius = shelfRingRadius(Array(14).fill({columns: 3}));
-  expect(browseFieldOfView(aspect, expandedRadius, 3)).toBeLessThan(browseFieldOfView(aspect, rack.radius, 3));
+  expect(browseFieldOfView(expandedRadius)).toBeLessThan(browseFieldOfView(rack.radius));
   expect(detailFieldOfView(aspect, expandedRadius)).toBeLessThanOrEqual(detailFieldOfView(aspect, rack.radius));
 });
 
-test('widens the portrait browse view for a wide shelf', () => {
-  const narrow = browseFieldOfView(0.56, rack.radius, 1);
-  const wide = browseFieldOfView(0.56, rack.radius, 5);
-  expect(wide).toBeGreaterThan(narrow);
+test('frames the shelf vertically even when the widest shelf extends beyond the portrait view', () => {
+  const height = rackHeight();
+  const cameraHeight = height / 2 + 0.14;
+  const pitch = Math.atan2(height / 2 - cameraHeight, rack.radius);
+  const halfFovTangent = Math.tan(browseFieldOfView(rack.radius) * Math.PI / 360);
+  const viewY = (y: number) => {
+    const offset = y - cameraHeight;
+    const cameraY = offset * Math.cos(pitch) - rack.radius * Math.sin(pitch);
+    const depth = rack.radius * Math.cos(pitch) + offset * Math.sin(pitch);
+    return cameraY / (depth * halfFovTangent);
+  };
+  expect(viewY(0)).toBeGreaterThan(-1);
+  expect(viewY(height)).toBeLessThan(1);
+  expect(viewY(height) - viewY(0)).toBeGreaterThan(1.7);
+  const visibleHalfWidth = halfFovTangent * 0.46 * rack.radius;
+  expect(visibleHalfWidth).toBeLessThan(rackWidth(rack.maxColumns) / 2);
 });
 
 test.each([0.46, 0.56, 1.55, 1.86])('keeps the main shelf, box and pedestal in the detail frame at aspect ratio %f', aspect => {

@@ -137,10 +137,9 @@ export function coverSize(width: number, height: number) {
 const angleTangent = (halfAngle: number) => Math.tan(halfAngle * Math.PI / 180);
 const verticalFov = (halfAngleTangent: number) => 2 * Math.atan(halfAngleTangent) * 180 / Math.PI;
 
-export function browseFieldOfView(aspect: number, ringRadius: number, columns: number) {
+export function browseFieldOfView(ringRadius: number) {
   const browseScale = Math.max(0.8, Math.sqrt(rack.radius / ringRadius));
-  const horizontalFit = (rackWidth(columns) / 2 + 0.14) / ((ringRadius - 0.14) * aspect);
-  return verticalFov(Math.max(angleTangent(26.5) * browseScale, horizontalFit));
+  return verticalFov(angleTangent(26.5) * browseScale);
 }
 
 export function detailFieldOfView(aspect: number, ringRadius: number) {

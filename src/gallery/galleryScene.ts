@@ -567,9 +567,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     initialYaw: number; outgoingTurn: number; lateral: THREE.Vector3} | null = null;
   let cameraFocus = 0;
   let activeShelf = shelves.find(shelf => shelf.angle === 0)!;
-  const shelfFieldOfView = () => browseFieldOfView(camera.aspect, ringRadius, activeShelf.columns);
-  let targetBrowseFov = shelfFieldOfView();
-  let browseFov = targetBrowseFov;
+  const browseFov = browseFieldOfView(ringRadius);
   let detailFov = detailFieldOfView(camera.aspect, ringRadius);
   let frame = 0;
   let previousTime = 0;
@@ -611,8 +609,6 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     const cameraTurning = Math.abs(yaw - targetYaw) > 0.001;
     const lateralProgress = Math.sin(progress * Math.PI);
     direction.set(Math.sin(yaw), 0, -Math.cos(yaw));
-    browseFov = instant || Math.abs(browseFov - targetBrowseFov) < 0.01
-      ? targetBrowseFov : THREE.MathUtils.damp(browseFov, targetBrowseFov, 12, elapsed);
     const fov = THREE.MathUtils.lerp(browseFov, detailFov, cameraProgress);
     if (fov !== camera.fov) {
       camera.fov = fov;
@@ -686,7 +682,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     });
     renderer.render(scene, camera);
     coverLayer.render(scene, camera);
-    if (hitSwitch || lightingChanging || cameraFocus !== focusTarget || cameraTurning || browseFov !== targetBrowseFov) {
+    if (hitSwitch || lightingChanging || cameraFocus !== focusTarget || cameraTurning) {
       renderSoon();
     } else {
       previousTime = 0;
@@ -701,7 +697,6 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     const {clientWidth, clientHeight} = host;
     if (!clientWidth || !clientHeight) return;
     camera.aspect = clientWidth / clientHeight;
-    targetBrowseFov = shelfFieldOfView();
     detailFov = detailFieldOfView(camera.aspect, ringRadius);
     camera.updateProjectionMatrix();
     renderer.setSize(clientWidth, clientHeight, false);
@@ -709,7 +704,7 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     renderSoon();
   }
 
-  function aim(angle: number, keepFraming = false) {
+  function aim(angle: number) {
     targetYaw = angle;
     const distance = (shelf: PrototypeShelf) => Math.abs(shortestTurn(angle, shelf.angle))
       - shelfHalfAngle(shelf.columns, ringRadius);
@@ -718,13 +713,12 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
       activeShelf = next;
       events.face(next.id);
     }
-    targetBrowseFov = keepFraming ? browseFov : shelfFieldOfView();
     renderSoon();
   }
 
-  function turnTo(angle: number, keepFraming = false) {
+  function turnTo(angle: number) {
     if (hitSwitch || (displayed && !closing)) return;
-    aim(angle, keepFraming);
+    aim(angle);
   }
 
   function aimAtDisplayShelf(placement: DisplayBox) {
@@ -732,10 +726,10 @@ export function createGalleryScene(host: HTMLDivElement, shelves: PrototypeShelf
     aim(yaw + shortestTurn(yaw, angle));
   }
 
-  function faceShelf(shelfId: ShelfId, keepFraming = false) {
+  function faceShelf(shelfId: ShelfId, fromCurrentAngle = false) {
     const angle = shelves.find(entry => entry.id === shelfId)!.angle;
-    const currentAngle = keepFraming ? yaw : targetYaw;
-    turnTo(currentAngle + shortestTurn(currentAngle, angle), keepFraming);
+    const currentAngle = fromCurrentAngle ? yaw : targetYaw;
+    turnTo(currentAngle + shortestTurn(currentAngle, angle));
   }
 
   function returnHome(placement: DisplayBox) {
