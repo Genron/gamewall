@@ -2,7 +2,7 @@
     {
         "id": 421006,
         "externalSrc": "https://boardgamegeek.com/boardgame/421006/",
-        "rating": 8.01446,
+        "rating": 8.0174,
         "name": "The Lord of the Rings: Duel for Middle-earth",
         "year": 2024,
         "description": "A dark rumour rises from Mordor. The Eye turns to Middle-earth.",
@@ -21,7 +21,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 2.0693,
+        "weight_raw": 2.0692,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -326,7 +326,7 @@
     {
         "id": 365717,
         "externalSrc": "https://boardgamegeek.com/boardgame/365717/",
-        "rating": 7.80963,
+        "rating": 7.81345,
         "name": "Clank!: Catacombs",
         "year": 2022,
         "description": "The catacombs of the skeletal dragon Umbrok Vessna are mysterious and dangerous. Portals transport you all around the dungeon depths.",
@@ -838,9 +838,308 @@
         "coverColor": "#4e4c70"
     },
     {
+        "id": 366013,
+        "externalSrc": "https://boardgamegeek.com/boardgame/366013/",
+        "rating": 7.7932,
+        "name": "Heat: Pedal to the Metal",
+        "year": 2022,
+        "description": "Based on simple and intuitive hand management, Heat: Pedal to the Metal puts players in the driver's seat of intense car races, jockeying for position to cross the finish line first, while managing their car's speed if they don't want to overheat.",
+        "minAge": 10,
+        "backgroundImage": "https://cf.geekdo-images.com/-vOrd4bOspibyohYExLqWg__original/img/iXU8a9WaVlwrkiEiOxWN06y9y5g=/0x0/filters:format(png)/pic6940449.png",
+        "thumbnail": "https://cf.geekdo-images.com/-vOrd4bOspibyohYExLqWg__small/img/2GbaKvYOzWIxfgbYTk2R9puiyzo=/fit-in/200x150/filters:strip_icc()/pic6940449.png",
+        "minPlayers": 1,
+        "maxPlayers": 6,
+        "minPlayTime": 30,
+        "maxPlayTime": 60,
+        "playTime": 60,
+        "bestPlayers_raw": [
+            "5-6"
+        ],
+        "bestPlayers_numeric": [
+            5,
+            6
+        ],
+        "bestPlayers": "5-6",
+        "weight_raw": 2.2036,
+        "weight": "Mittel",
+        "caption": "",
+        "tags": [
+            "Hand Management",
+            "Solo / Solitaire Game",
+            "Push Your Luck",
+            "Variable Set-up",
+            "Race",
+            "Simultaneous Action Selection"
+        ],
+        "links": [
+            {
+                "type": "boardgamecategory",
+                "id": 1031,
+                "value": "Racing"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1038,
+                "value": "Sports"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2887,
+                "value": "Catch the Leader"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2664,
+                "value": "Deck, Bag, and Pool Building"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2040,
+                "value": "Hand Management"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2953,
+                "value": "Programmed Movement"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2661,
+                "value": "Push Your Luck"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2876,
+                "value": "Race"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2070,
+                "value": "Simulation"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2020,
+                "value": "Simultaneous Action Selection"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2819,
+                "value": "Solo / Solitaire Game"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2939,
+                "value": "Track Movement"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2897,
+                "value": "Variable Set-up"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 108938,
+                "value": "Game: Heat - Pedal to the Metal"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 70360,
+                "value": "Digital Implementations: Board Game Arena"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 78198,
+                "value": "Misc: Watch It Played How To Videos"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 5666,
+                "value": "Players: Games with Solitaire Rules"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 6206,
+                "value": "Sports: Auto Racing"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 72934,
+                "value": "Sports: Formula 1"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 71573,
+                "value": "Theme: Retro"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 410291,
+                "value": "Heat: Heavy Rain"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 463405,
+                "value": "Heat: Legends"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 485278,
+                "value": "Heat: Narrow Streets"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 459763,
+                "value": "Heat: Rocky Roads"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 436904,
+                "value": "Heat: Tunnel Vision"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 443658,
+                "value": "Heat: Pedal to the Metal - 3D Gear Shifters"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 413793,
+                "value": "Heat: Pedal to the Metal - BGExpansions Full Upgrade Kit"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 449410,
+                "value": "Heat: Pedal to the Metal - Board Bento Organizer"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484198,
+                "value": "Heat: Pedal to the Metal - DeluxyGames Championship Set"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484197,
+                "value": "Heat: Pedal to the Metal - DeluxyGames Complete Upgrade Kit"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484200,
+                "value": "Heat: Pedal to the Metal - DeluxyGames Road Condition Markers"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484199,
+                "value": "Heat: Pedal to the Metal - DeluxyGames Rocky Roads and Legends Upgrade Set"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 484196,
+                "value": "Heat: Pedal to the Metal - DeluxyGames Speed Limit Markers"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 465988,
+                "value": "Heat: Pedal to the Metal - Hobby Next Kit"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 457800,
+                "value": "Heat: Pedal to the Metal - Kalkared Insert"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 444170,
+                "value": "Heat: Pedal to the Metal - Magnetic Gear Stick Deluxe Upgrade"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 80520,
+                "value": "Asger Aleksandrov Granerud"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 80521,
+                "value": "Daniel Skjold Pedersen"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 12130,
+                "value": "Vincent Dutrait"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 1027,
+                "value": "Days of Wonder"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 23043,
+                "value": "ADC Blackfire Entertainment"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 50696,
+                "value": "CoolPlay"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 15605,
+                "value": "Galápagos Jogos"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 8820,
+                "value": "Gémklub"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 28415,
+                "value": "GoKids 玩樂小子"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 18852,
+                "value": "Hobby World"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 6214,
+                "value": "Kaissa Chess & Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 8291,
+                "value": "Korea Boardgames"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 46500,
+                "value": "Lord of Boards"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 32395,
+                "value": "NeoTroy Games"
+            }
+        ],
+        "status": {
+            "own": 1,
+            "prevowned": 0,
+            "fortrade": 0,
+            "want": 0,
+            "wanttoplay": 0,
+            "wanttobuy": 0,
+            "wishlist": 0,
+            "preordered": 0,
+            "lastmodified": "2025-09-10 02:30:18"
+        },
+        "coverColor": "#6c6e51"
+    },
+    {
         "id": 199792,
         "externalSrc": "https://boardgamegeek.com/boardgame/199792/",
-        "rating": 7.79393,
+        "rating": 7.79301,
         "name": "Everdell",
         "year": 2018,
         "description": "Within the charming valley of Everdell, beneath the boughs of towering trees, among meandering streams and mossy hollows, a civilization of forest critters is thriving and expanding. From Everfrost to Bellsong, many a year have come and gone, but the time has come for new territories to be settled and new cities established.",
@@ -1641,308 +1940,9 @@
         "coverColor": "#302f17"
     },
     {
-        "id": 366013,
-        "externalSrc": "https://boardgamegeek.com/boardgame/366013/",
-        "rating": 7.79242,
-        "name": "Heat: Pedal to the Metal",
-        "year": 2022,
-        "description": "Based on simple and intuitive hand management, Heat: Pedal to the Metal puts players in the driver's seat of intense car races, jockeying for position to cross the finish line first, while managing their car's speed if they don't want to overheat.",
-        "minAge": 10,
-        "backgroundImage": "https://cf.geekdo-images.com/-vOrd4bOspibyohYExLqWg__original/img/iXU8a9WaVlwrkiEiOxWN06y9y5g=/0x0/filters:format(png)/pic6940449.png",
-        "thumbnail": "https://cf.geekdo-images.com/-vOrd4bOspibyohYExLqWg__small/img/2GbaKvYOzWIxfgbYTk2R9puiyzo=/fit-in/200x150/filters:strip_icc()/pic6940449.png",
-        "minPlayers": 1,
-        "maxPlayers": 6,
-        "minPlayTime": 30,
-        "maxPlayTime": 60,
-        "playTime": 60,
-        "bestPlayers_raw": [
-            "5-6"
-        ],
-        "bestPlayers_numeric": [
-            5,
-            6
-        ],
-        "bestPlayers": "5-6",
-        "weight_raw": 2.2023,
-        "weight": "Mittel",
-        "caption": "",
-        "tags": [
-            "Hand Management",
-            "Solo / Solitaire Game",
-            "Push Your Luck",
-            "Variable Set-up",
-            "Race",
-            "Simultaneous Action Selection"
-        ],
-        "links": [
-            {
-                "type": "boardgamecategory",
-                "id": 1031,
-                "value": "Racing"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1038,
-                "value": "Sports"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2887,
-                "value": "Catch the Leader"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2664,
-                "value": "Deck, Bag, and Pool Building"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2040,
-                "value": "Hand Management"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2953,
-                "value": "Programmed Movement"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2661,
-                "value": "Push Your Luck"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2876,
-                "value": "Race"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2070,
-                "value": "Simulation"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2020,
-                "value": "Simultaneous Action Selection"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2819,
-                "value": "Solo / Solitaire Game"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2939,
-                "value": "Track Movement"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2897,
-                "value": "Variable Set-up"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 108938,
-                "value": "Game: Heat - Pedal to the Metal"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 70360,
-                "value": "Digital Implementations: Board Game Arena"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 78198,
-                "value": "Misc: Watch It Played How To Videos"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 5666,
-                "value": "Players: Games with Solitaire Rules"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 6206,
-                "value": "Sports: Auto Racing"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 72934,
-                "value": "Sports: Formula 1"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 71573,
-                "value": "Theme: Retro"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 410291,
-                "value": "Heat: Heavy Rain"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 463405,
-                "value": "Heat: Legends"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 485278,
-                "value": "Heat: Narrow Streets"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 459763,
-                "value": "Heat: Rocky Roads"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 436904,
-                "value": "Heat: Tunnel Vision"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 443658,
-                "value": "Heat: Pedal to the Metal - 3D Gear Shifters"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 413793,
-                "value": "Heat: Pedal to the Metal - BGExpansions Full Upgrade Kit"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 449410,
-                "value": "Heat: Pedal to the Metal - Board Bento Organizer"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 484198,
-                "value": "Heat: Pedal to the Metal - DeluxyGames Championship Set"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 484197,
-                "value": "Heat: Pedal to the Metal - DeluxyGames Complete Upgrade Kit"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 484200,
-                "value": "Heat: Pedal to the Metal - DeluxyGames Road Condition Markers"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 484199,
-                "value": "Heat: Pedal to the Metal - DeluxyGames Rocky Roads and Legends Upgrade Set"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 484196,
-                "value": "Heat: Pedal to the Metal - DeluxyGames Speed Limit Markers"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 465988,
-                "value": "Heat: Pedal to the Metal - Hobby Next Kit"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 457800,
-                "value": "Heat: Pedal to the Metal - Kalkared Insert"
-            },
-            {
-                "type": "boardgameaccessory",
-                "id": 444170,
-                "value": "Heat: Pedal to the Metal - Magnetic Gear Stick Deluxe Upgrade"
-            },
-            {
-                "type": "boardgamedesigner",
-                "id": 80520,
-                "value": "Asger Aleksandrov Granerud"
-            },
-            {
-                "type": "boardgamedesigner",
-                "id": 80521,
-                "value": "Daniel Skjold Pedersen"
-            },
-            {
-                "type": "boardgameartist",
-                "id": 12130,
-                "value": "Vincent Dutrait"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 1027,
-                "value": "Days of Wonder"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 23043,
-                "value": "ADC Blackfire Entertainment"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 50696,
-                "value": "CoolPlay"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 15605,
-                "value": "Galápagos Jogos"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 8820,
-                "value": "Gémklub"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 28415,
-                "value": "GoKids 玩樂小子"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 18852,
-                "value": "Hobby World"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 6214,
-                "value": "Kaissa Chess & Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 8291,
-                "value": "Korea Boardgames"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 46500,
-                "value": "Lord of Boards"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 32395,
-                "value": "NeoTroy Games"
-            }
-        ],
-        "status": {
-            "own": 1,
-            "prevowned": 0,
-            "fortrade": 0,
-            "want": 0,
-            "wanttoplay": 0,
-            "wanttobuy": 0,
-            "wishlist": 0,
-            "preordered": 0,
-            "lastmodified": "2025-09-10 02:30:18"
-        },
-        "coverColor": "#6c6e51"
-    },
-    {
         "id": 240980,
         "externalSrc": "https://boardgamegeek.com/boardgame/240980/",
-        "rating": 7.71444,
+        "rating": 7.71955,
         "name": "Blood on the Clocktower",
         "year": 2022,
         "description": "In the sleepy town of Ravenswood Bluff, a demon walks amongst you. During a hellish thunderstorm, on the stroke of midnight, there echoes a bone-chilling scream.",
@@ -1964,7 +1964,7 @@
             12
         ],
         "bestPlayers": "9-12",
-        "weight_raw": 3.0098,
+        "weight_raw": 3.0097,
         "weight": "Komplex",
         "caption": "",
         "tags": [
@@ -2293,7 +2293,7 @@
     {
         "id": 413246,
         "externalSrc": "https://boardgamegeek.com/boardgame/413246/",
-        "rating": 7.67024,
+        "rating": 7.67307,
         "name": "Bomb Busters",
         "year": 2024,
         "description": "There is a bomb full of wires and the countdown has started... Who are you gonna call?",
@@ -2312,7 +2312,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 2.0095,
+        "weight_raw": 2.0117,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -2537,7 +2537,7 @@
     {
         "id": 284083,
         "externalSrc": "https://boardgamegeek.com/boardgame/284083/",
-        "rating": 7.60499,
+        "rating": 7.60429,
         "name": "The Crew: The Quest for Planet Nine",
         "year": 2019,
         "description": "In the co-operative trick-taking game The Crew: The Quest for Planet Nine, the players set out as astronauts on an uncertain space adventure. What are the rumors regarding the unknown planet about?",
@@ -2556,7 +2556,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.9678,
+        "weight_raw": 1.9669,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -2845,7 +2845,7 @@
     {
         "id": 359871,
         "externalSrc": "https://boardgamegeek.com/boardgame/359871/",
-        "rating": 7.59016,
+        "rating": 7.59279,
         "name": "Arcs",
         "year": 2024,
         "description": "Arcs is a sharp, tactical space opera game set in a dark yet silly universe. Players represent officials from a distant, decaying and neglectful Empire who are now free to vie for dominance whether through battle, gathering scarce resources or diplomatic intrigue.",
@@ -2865,7 +2865,7 @@
             4
         ],
         "bestPlayers": "3-4",
-        "weight_raw": 3.4685,
+        "weight_raw": 3.4704,
         "weight": "Komplex",
         "caption": "",
         "tags": [
@@ -3129,7 +3129,7 @@
     {
         "id": 121921,
         "externalSrc": "https://boardgamegeek.com/boardgame/121921/",
-        "rating": 7.53706,
+        "rating": 7.53686,
         "name": "Robinson Crusoe: Adventures on the Cursed Island",
         "year": 2012,
         "description": "Robinson Crusoe: Adventures on the Cursed Island is a game that takes the players to a deserted island, where they'll play the parts of shipwreck survivors confronted by an extraordinary adventure. They'll be faced with the challenges of building a shelter, finding food, fighting wild beasts, and protecting themselves from weather changes.",
@@ -3149,7 +3149,7 @@
             2
         ],
         "bestPlayers": "1-2",
-        "weight_raw": 3.8267,
+        "weight_raw": 3.8272,
         "weight": "Schwer",
         "caption": "",
         "tags": [
@@ -3973,7 +3973,7 @@
     {
         "id": 178900,
         "externalSrc": "https://boardgamegeek.com/boardgame/178900/",
-        "rating": 7.42529,
+        "rating": 7.42448,
         "name": "Codenames",
         "year": 2015,
         "description": "Two rival spymasters know the secret identities of 25 agents. Their teammates know the agents only by their codenames — single-word labels like \"disease\", \"Germany\", and \"carrot\".",
@@ -3994,7 +3994,7 @@
             8
         ],
         "bestPlayers": "6, 8",
-        "weight_raw": 1.2514,
+        "weight_raw": 1.2522,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -4653,7 +4653,7 @@
     {
         "id": 416851,
         "externalSrc": "https://boardgamegeek.com/boardgame/416851/",
-        "rating": 7.37286,
+        "rating": 7.37577,
         "name": "Castle Combo",
         "year": 2024,
         "description": "Castle Combo is a tableau-building game that combines simplicity with deep, engaging gameplay, offering highly satisfying experiences.",
@@ -4672,7 +4672,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 1.7373,
+        "weight_raw": 1.739,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -4901,7 +4901,7 @@
     {
         "id": 192291,
         "externalSrc": "https://boardgamegeek.com/boardgame/192291/",
-        "rating": 7.21131,
+        "rating": 7.2109,
         "name": "Sushi Go Party!",
         "year": 2016,
         "description": "Sushi Go Party! expands Sushi Go!",
@@ -5166,7 +5166,7 @@
     {
         "id": 333255,
         "externalSrc": "https://boardgamegeek.com/boardgame/333255/",
-        "rating": 7.16337,
+        "rating": 7.16457,
         "name": "Keep the Heroes Out!",
         "year": 2022,
         "description": "An asymmetric, cooperative dungeon defense game where you play as the monsters protecting their hard earned treasures against invading hordes of looters (so-called heroes) trying to steal it.",
@@ -5399,6 +5399,11 @@
             },
             {
                 "type": "boardgameaccessory",
+                "id": 486374,
+                "value": "Keep the Heroes Out!: TakeofToken Weighted 3D Token Upgrade Set"
+            },
+            {
+                "type": "boardgameaccessory",
                 "id": 433312,
                 "value": "Keep the Heroes Out!: Underground Market"
             },
@@ -5494,7 +5499,7 @@
     {
         "id": 160477,
         "externalSrc": "https://boardgamegeek.com/boardgame/160477/",
-        "rating": 7.13113,
+        "rating": 7.13114,
         "name": "Onitama",
         "year": 2014,
         "description": "Onitama is a two-player, perfect information abstract game with a random starting set-up. On a 5x5 board, both players start with five pawns on their side, with the main pawn in the middle.",
@@ -5782,7 +5787,7 @@
     {
         "id": 245655,
         "externalSrc": "https://boardgamegeek.com/boardgame/245655/",
-        "rating": 7.09208,
+        "rating": 7.09203,
         "name": "The King's Dilemma",
         "year": 2019,
         "description": "The King's Dilemma is an interactive narrative experience with legacy elements, featuring several branching storylines leading to many possible finales and an evolving deck of event cards at its core. Players represent the various houses leading the government of the Kingdom of Ankist.",
@@ -6030,7 +6035,7 @@
     {
         "id": 334986,
         "externalSrc": "https://boardgamegeek.com/boardgame/334986/",
-        "rating": 7.08112,
+        "rating": 7.0842,
         "name": "Daybreak",
         "year": 2023,
         "description": "Daybreak is a co-operative game about climate action. Each player controls a world power, deploying policies and technologies to both dismantle the engine of global heating and to build resilient societies that protect people from life-threatening crises.",
@@ -6298,7 +6303,7 @@
     {
         "id": 345584,
         "externalSrc": "https://boardgamegeek.com/boardgame/345584/",
-        "rating": 7.06327,
+        "rating": 7.06299,
         "name": "Mindbug: First Contact",
         "year": 2022,
         "description": "In Mindbug, you summon hybrid creatures and send them to battle against your opponent — but when you summon a creature, the opponent may use one of their Mindbugs to take control of it. Outwit your opponent in a fascinating tactical duel in which having the best cards and playing them at the wrong time can be deadly for yourself.",
@@ -6656,7 +6661,7 @@
     {
         "id": 356033,
         "externalSrc": "https://boardgamegeek.com/boardgame/356033/",
-        "rating": 6.9917,
+        "rating": 6.99084,
         "name": "Libertalia: Winds of Galecrest",
         "year": 2022,
         "description": "In the world of Galecrest, sky pirates set sail on the winds in search of adventure, treasure, and glory. As an admiral, you command a vast and varied crew...but so do your rivals sailing other ships in the pirate fleet.",
@@ -6677,7 +6682,7 @@
             6
         ],
         "bestPlayers": "4-6",
-        "weight_raw": 2.1911,
+        "weight_raw": 2.1903,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -6907,7 +6912,7 @@
     {
         "id": 406652,
         "externalSrc": "https://boardgamegeek.com/boardgame/406652/",
-        "rating": 6.9865,
+        "rating": 6.98758,
         "name": "Compile: Main 1",
         "year": 2024,
         "description": ">? >vision flickers… blink?",
@@ -6926,7 +6931,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 2.4184,
+        "weight_raw": 2.4141,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -7155,7 +7160,7 @@
     {
         "id": 307002,
         "externalSrc": "https://boardgamegeek.com/boardgame/307002/",
-        "rating": 6.97374,
+        "rating": 6.97496,
         "name": "Regicide",
         "year": 2020,
         "description": "Regicide is a cooperative, fantasy card game for 1 to 4 players, played using a standard deck of cards. Players work together to defeat 12 powerful enemies.",
@@ -7383,7 +7388,7 @@
     {
         "id": 12942,
         "externalSrc": "https://boardgamegeek.com/boardgame/12942/",
-        "rating": 6.95382,
+        "rating": 6.95332,
         "name": "No Thanks!",
         "year": 2004,
         "description": "No Thanks! is a card game designed to be as simple as it is engaging.",
@@ -7403,7 +7408,7 @@
             5
         ],
         "bestPlayers": "4-5",
-        "weight_raw": 1.1297,
+        "weight_raw": 1.1296,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -7697,7 +7702,7 @@
     {
         "id": 158899,
         "externalSrc": "https://boardgamegeek.com/boardgame/158899/",
-        "rating": 6.95308,
+        "rating": 6.95284,
         "name": "Colt Express",
         "year": 2014,
         "description": "On the 11th of July, 1899 at 10 a.m., the Union Pacific Express has left Folsom, New Mexico, with 47 passengers on board. After a few minutes, gunfire and hurrying footsteps on the roof can be heard.",
@@ -7717,7 +7722,7 @@
             6
         ],
         "bestPlayers": "5-6",
-        "weight_raw": 1.8356,
+        "weight_raw": 1.8348,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -8181,7 +8186,7 @@
     {
         "id": 6249,
         "externalSrc": "https://boardgamegeek.com/boardgame/6249/",
-        "rating": 6.90476,
+        "rating": 6.90459,
         "name": "Alhambra",
         "year": 2003,
         "description": "Granada, 1278. At the foot of the Sierra Nevada mountains, one of the most exciting and interesting project of the Spanish Middle Ages begins: the construction of the ALHAMBRA.",
@@ -8600,7 +8605,7 @@
     {
         "id": 28023,
         "externalSrc": "https://boardgamegeek.com/boardgame/28023/",
-        "rating": 6.87041,
+        "rating": 6.87054,
         "name": "Jamaica",
         "year": 2007,
         "description": "After a long career in piracy, Captain Henry Morgan skillfully gets appointed to be Governor of Jamaica. He invites all of his former \"colleagues\" to join him in his retirement, to enjoy the fruits of their looting with impunity.",
@@ -8620,7 +8625,7 @@
             6
         ],
         "bestPlayers": "5-6",
-        "weight_raw": 1.6606,
+        "weight_raw": 1.661,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -8824,7 +8829,7 @@
     {
         "id": 399941,
         "externalSrc": "https://boardgamegeek.com/boardgame/399941/",
-        "rating": 6.85875,
+        "rating": 6.86024,
         "name": "River of Gold",
         "year": 2024,
         "description": "From the Spine of the World Mountains to the bustling fishing villages of Earthquake Fish Bay flows a river where fortunes can be made and lowly traders can brush shoulders with Rokugan's elite. Will your clan become the dominant force along this River of Gold?",
@@ -8843,7 +8848,7 @@
             3
         ],
         "bestPlayers": "3",
-        "weight_raw": 2.4908,
+        "weight_raw": 2.4848,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -9012,7 +9017,7 @@
     {
         "id": 131357,
         "externalSrc": "https://boardgamegeek.com/boardgame/131357/",
-        "rating": 6.82968,
+        "rating": 6.8298,
         "name": "Coup",
         "year": 2012,
         "description": "You are head of a family in an Italian city-state, a city run by a weak and corrupt court. You need to manipulate, bluff and bribe your way to power.",
@@ -9031,7 +9036,7 @@
             5
         ],
         "bestPlayers": "5",
-        "weight_raw": 1.4156,
+        "weight_raw": 1.4153,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -9450,7 +9455,7 @@
     {
         "id": 135779,
         "externalSrc": "https://boardgamegeek.com/boardgame/135779/",
-        "rating": 6.78996,
+        "rating": 6.78935,
         "name": "A Fake Artist Goes to New York",
         "year": 2011,
         "description": "Fake Artist Goes to New York – is a party game for 5-10 players. Players take turns being the Question Master, whose role is to set a category, write a word within that category on dry erase cards, and hand those out to other players as artists.",
@@ -9599,7 +9604,7 @@
     {
         "id": 331265,
         "externalSrc": "https://boardgamegeek.com/boardgame/331265/",
-        "rating": 6.75351,
+        "rating": 6.75348,
         "name": "Port Royal: Big Box",
         "year": 2022,
         "description": "Port Royal: Big Box contains the Port Royal, the first expansion Just One More Contract..., the second expansion The Adventure Begins..., the Gambler promo card, and the standalone game Port Royal: Make Sail!. This edition of the game features new graphics and art.",
@@ -9619,7 +9624,7 @@
             4
         ],
         "bestPlayers": "3-4",
-        "weight_raw": 1.7604,
+        "weight_raw": 1.7629,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -9858,7 +9863,7 @@
     {
         "id": 123540,
         "externalSrc": "https://boardgamegeek.com/boardgame/123540/",
-        "rating": 6.73438,
+        "rating": 6.73382,
         "name": "Tokaido",
         "year": 2012,
         "description": "In Tokaido, each player is a traveler crossing the \"East sea road\", one of the most magnificent roads of Japan.",
@@ -9877,7 +9882,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.7393,
+        "weight_raw": 1.7388,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -10221,7 +10226,7 @@
     {
         "id": 372559,
         "externalSrc": "https://boardgamegeek.com/boardgame/372559/",
-        "rating": 6.72304,
+        "rating": 6.7248,
         "name": "Spots",
         "year": 2022,
         "description": "Spots is a casual push your luck game from CMYK. On your turn, you'll be rolling and placing dice onto dog cards.",
@@ -10420,7 +10425,7 @@
     {
         "id": 15512,
         "externalSrc": "https://boardgamegeek.com/boardgame/15512/",
-        "rating": 6.70978,
+        "rating": 6.70986,
         "name": "Diamant",
         "year": 2005,
         "description": "Diamant — also published as Incan Gold — is a quick, fun, press-your-luck game. Players venture down mine shafts or explore paths in the jungle by turning up cards from a deck and evenly sharing the gems they find on the way, with any leftover gems being placed on the card.",
@@ -10441,7 +10446,7 @@
             8
         ],
         "bestPlayers": "6-8",
-        "weight_raw": 1.1128,
+        "weight_raw": 1.1127,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -10750,7 +10755,7 @@
     {
         "id": 241724,
         "externalSrc": "https://boardgamegeek.com/boardgame/241724/",
-        "rating": 6.68704,
+        "rating": 6.68561,
         "name": "Villagers",
         "year": 2019,
         "description": "You are the founder of a new village during the middle ages, in the years after a great plague. The loss of so many people has created big problems for the survivors.",
@@ -10769,7 +10774,7 @@
             3
         ],
         "bestPlayers": "3",
-        "weight_raw": 2.2234,
+        "weight_raw": 2.2222,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -11001,9 +11006,196 @@
         "coverColor": "#fcfbf9"
     },
     {
+        "id": 402283,
+        "externalSrc": "https://boardgamegeek.com/boardgame/402283/",
+        "rating": 6.68195,
+        "name": "Courtisans",
+        "year": 2024,
+        "description": "Tonight, the queen holds a banquet that everyone will attend. Will they leave a good impression?",
+        "minAge": 8,
+        "backgroundImage": "https://cf.geekdo-images.com/JK1HbIGtiVfsIbnw3Q543w__original/img/kPNCItrb8GwoIwV9R-vjczIkJR4=/0x0/filters:format(jpeg)/pic8004908.jpg",
+        "thumbnail": "https://cf.geekdo-images.com/JK1HbIGtiVfsIbnw3Q543w__small/img/aLX0aSFbj4WBlK69h0x7j_8bItc=/fit-in/200x150/filters:strip_icc()/pic8004908.jpg",
+        "minPlayers": 2,
+        "maxPlayers": 5,
+        "minPlayTime": 20,
+        "maxPlayTime": 30,
+        "playTime": 30,
+        "bestPlayers_raw": [
+            "4"
+        ],
+        "bestPlayers_numeric": [
+            4
+        ],
+        "bestPlayers": "4",
+        "weight_raw": 1.328,
+        "weight": "Leicht",
+        "caption": "",
+        "tags": [
+            "Card Game",
+            "Take That",
+            "Set Collection",
+            "End Game Bonuses",
+            "Medieval"
+        ],
+        "links": [
+            {
+                "type": "boardgamecategory",
+                "id": 1002,
+                "value": "Card Game"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1035,
+                "value": "Medieval"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2875,
+                "value": "End Game Bonuses"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2004,
+                "value": "Set Collection"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2686,
+                "value": "Take That"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 111963,
+                "value": "Components: Cloth Boards"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 70360,
+                "value": "Digital Implementations: Board Game Arena"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 27646,
+                "value": "Mechanism: Tableau Building"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 463741,
+                "value": "Courtisans: Diplomates et confidents"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 81298,
+                "value": "Romaric Galonnier"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 121043,
+                "value": "Anthony Perone"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 156798,
+                "value": "Noëmie Chevalier"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 28651,
+                "value": "Catch Up Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 7162,
+                "value": "Brain Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 2366,
+                "value": "Devir"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 38574,
+                "value": "Evrikus"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 30155,
+                "value": "GateOnGames"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 50993,
+                "value": "Hachette Boardgames UK"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 1391,
+                "value": "Hobby Japan"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 3490,
+                "value": "HUCH!"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 33626,
+                "value": "Lucky Duck Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 30677,
+                "value": "Maldito Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 51614,
+                "value": "MIPL"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 21847,
+                "value": "Pandasaurus Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 41167,
+                "value": "Popcorn Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 36563,
+                "value": "Reflexshop"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 39774,
+                "value": "Tower Tactic Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 4932,
+                "value": "White Goblin Games"
+            }
+        ],
+        "status": {
+            "own": 1,
+            "prevowned": 0,
+            "fortrade": 0,
+            "want": 0,
+            "wanttoplay": 0,
+            "wanttobuy": 0,
+            "wishlist": 0,
+            "preordered": 0,
+            "lastmodified": "2025-11-25 12:45:55"
+        },
+        "coverColor": "#ece5c4"
+    },
+    {
         "id": 169654,
         "externalSrc": "https://boardgamegeek.com/boardgame/169654/",
-        "rating": 6.67854,
+        "rating": 6.67734,
         "name": "Deep Sea Adventure",
         "year": 2014,
         "description": "A group of poor explorers hoping to get rich quickly heads out to recover treasures from some undersea ruins. They're all rivals, but their budgets force them all to share a single rented submarine.",
@@ -11022,7 +11214,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.1846,
+        "weight_raw": 1.1842,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -11189,196 +11381,9 @@
         "coverColor": "#046b8d"
     },
     {
-        "id": 402283,
-        "externalSrc": "https://boardgamegeek.com/boardgame/402283/",
-        "rating": 6.67533,
-        "name": "Courtisans",
-        "year": 2024,
-        "description": "Tonight, the queen holds a banquet that everyone will attend. Will they leave a good impression?",
-        "minAge": 8,
-        "backgroundImage": "https://cf.geekdo-images.com/JK1HbIGtiVfsIbnw3Q543w__original/img/kPNCItrb8GwoIwV9R-vjczIkJR4=/0x0/filters:format(jpeg)/pic8004908.jpg",
-        "thumbnail": "https://cf.geekdo-images.com/JK1HbIGtiVfsIbnw3Q543w__small/img/aLX0aSFbj4WBlK69h0x7j_8bItc=/fit-in/200x150/filters:strip_icc()/pic8004908.jpg",
-        "minPlayers": 2,
-        "maxPlayers": 5,
-        "minPlayTime": 20,
-        "maxPlayTime": 30,
-        "playTime": 30,
-        "bestPlayers_raw": [
-            "4"
-        ],
-        "bestPlayers_numeric": [
-            4
-        ],
-        "bestPlayers": "4",
-        "weight_raw": 1.3223,
-        "weight": "Leicht",
-        "caption": "",
-        "tags": [
-            "Card Game",
-            "Take That",
-            "Set Collection",
-            "End Game Bonuses",
-            "Medieval"
-        ],
-        "links": [
-            {
-                "type": "boardgamecategory",
-                "id": 1002,
-                "value": "Card Game"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1035,
-                "value": "Medieval"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2875,
-                "value": "End Game Bonuses"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2004,
-                "value": "Set Collection"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2686,
-                "value": "Take That"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 111963,
-                "value": "Components: Cloth Boards"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 70360,
-                "value": "Digital Implementations: Board Game Arena"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 27646,
-                "value": "Mechanism: Tableau Building"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 463741,
-                "value": "Courtisans: Diplomates et confidents"
-            },
-            {
-                "type": "boardgamedesigner",
-                "id": 81298,
-                "value": "Romaric Galonnier"
-            },
-            {
-                "type": "boardgamedesigner",
-                "id": 121043,
-                "value": "Anthony Perone"
-            },
-            {
-                "type": "boardgameartist",
-                "id": 156798,
-                "value": "Noëmie Chevalier"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 28651,
-                "value": "Catch Up Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 7162,
-                "value": "Brain Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 2366,
-                "value": "Devir"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 38574,
-                "value": "Evrikus"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 30155,
-                "value": "GateOnGames"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 50993,
-                "value": "Hachette Boardgames UK"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 1391,
-                "value": "Hobby Japan"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 3490,
-                "value": "HUCH!"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 33626,
-                "value": "Lucky Duck Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 30677,
-                "value": "Maldito Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 51614,
-                "value": "MIPL"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 21847,
-                "value": "Pandasaurus Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 41167,
-                "value": "Popcorn Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 36563,
-                "value": "Reflexshop"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 39774,
-                "value": "Tower Tactic Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 4932,
-                "value": "White Goblin Games"
-            }
-        ],
-        "status": {
-            "own": 1,
-            "prevowned": 0,
-            "fortrade": 0,
-            "want": 0,
-            "wanttoplay": 0,
-            "wanttobuy": 0,
-            "wishlist": 0,
-            "preordered": 0,
-            "lastmodified": "2025-11-25 12:45:55"
-        },
-        "coverColor": "#ece5c4"
-    },
-    {
         "id": 381249,
         "externalSrc": "https://boardgamegeek.com/boardgame/381249/",
-        "rating": 6.66415,
+        "rating": 6.66853,
         "name": "Rebel Princess",
         "year": 2023,
         "description": "Snow White, The Little Mermaid, Cinderella, and many other fairy tale princesses are celebrating a five-day party. The prince charmings, who have not been invited, will try to infiltrate the ball to propose marriage to the girls.",
@@ -11585,7 +11590,7 @@
     {
         "id": 206915,
         "externalSrc": "https://boardgamegeek.com/boardgame/206915/",
-        "rating": 6.56322,
+        "rating": 6.56265,
         "name": "Tempel des Schreckens",
         "year": 2016,
         "description": "You've finally reached the Temple of Secrets with its immense treasure of gold — but what awaits you here? Fabulous wealth or total destruction?",
@@ -11726,7 +11731,7 @@
     {
         "id": 228855,
         "externalSrc": "https://boardgamegeek.com/boardgame/228855/",
-        "rating": 6.54149,
+        "rating": 6.53985,
         "name": "Set a Watch",
         "year": 2019,
         "description": "The Kingdom is in grave danger. Powerful enemies are conspiring to resurrect the vile and powerful Unhallowed that your party has just slain.",
@@ -11959,7 +11964,7 @@
     {
         "id": 1115,
         "externalSrc": "https://boardgamegeek.com/boardgame/1115/",
-        "rating": 6.46534,
+        "rating": 6.4667,
         "name": "Poker",
         "year": 1810,
         "description": "Poker is played with a standard deck of 52-cards, and sometimes Jokers are added as wild cards. The object of the game is to win the pot which contains all the bets the players have made in a deal.",
@@ -11979,7 +11984,7 @@
             6
         ],
         "bestPlayers": "5-6",
-        "weight_raw": 2.4239,
+        "weight_raw": 2.426,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -12328,7 +12333,7 @@
     {
         "id": 9220,
         "externalSrc": "https://boardgamegeek.com/boardgame/9220/",
-        "rating": 6.40945,
+        "rating": 6.40899,
         "name": "Saboteur",
         "year": 2004,
         "description": "Players take on the role of dwarves. As miners, they are in a mine, hunting for gold.",
@@ -12837,7 +12842,7 @@
     {
         "id": 25821,
         "externalSrc": "https://boardgamegeek.com/boardgame/25821/",
-        "rating": 6.40918,
+        "rating": 6.40789,
         "name": "The Werewolves of Miller's Hollow",
         "year": 2001,
         "description": "Werewolves of Miller's Hollow is a game that takes place in a small village which is haunted by werewolves. Each player is secretly assigned a role - Werewolf, Ordinary Townsfolk, or special character such as The Sheriff, The Hunter, the Witch, the Little Girl, The Fortune Teller and so on...",
@@ -13104,7 +13109,7 @@
     {
         "id": 336755,
         "externalSrc": "https://boardgamegeek.com/boardgame/336755/",
-        "rating": 6.39602,
+        "rating": 6.39795,
         "name": "King of Tokyo: Monster Box",
         "year": 2021,
         "description": "The whole King of Tokyo shebang in one Monster Box. The fight for dominating the city of Tokyo has never been so competitive!",
@@ -13458,7 +13463,7 @@
     {
         "id": 400498,
         "externalSrc": "https://boardgamegeek.com/boardgame/400498/",
-        "rating": 6.35699,
+        "rating": 6.35537,
         "name": "Light Speed: Arena",
         "year": 2025,
         "description": "A real-time tabletop shooter in which you aim with your tiles and take a smartphone picture to let the app unfold the battle for you. As the roar of the crowd resonates, the arena is lit with the brilliant glow of sponsor ads: Pick your faction and step into battle.",
@@ -13737,7 +13742,7 @@
     {
         "id": 423517,
         "externalSrc": "https://boardgamegeek.com/boardgame/423517/",
-        "rating": 6.30903,
+        "rating": 6.30992,
         "name": "3 Chapters",
         "year": 2024,
         "description": "Once upon a time, there was a magical book of fairy tales that had three chapters. You will now live through that book in 3 Chapters, a trick-taking game with three game phases: • Chapter 1: Start with eight cards in hand, choose one, then pass the remaining cards clockwise.",
@@ -13757,7 +13762,7 @@
             5
         ],
         "bestPlayers": "4-5",
-        "weight_raw": 1.675,
+        "weight_raw": 1.6667,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -13950,7 +13955,7 @@
     {
         "id": 180020,
         "externalSrc": "https://boardgamegeek.com/boardgame/180020/",
-        "rating": 6.29209,
+        "rating": 6.2925,
         "name": "Virus!",
         "year": 2015,
         "description": "Experimental virus outbreaks have escaped the lab and only you can stop them! Face the pandemic and compete to be the first to eradicate the virus by isolating a healthy body.",
@@ -14212,7 +14217,7 @@
     {
         "id": 437581,
         "externalSrc": "https://boardgamegeek.com/boardgame/437581/",
-        "rating": 6.23724,
+        "rating": 6.25098,
         "name": "La Cuenta",
         "year": 2025,
         "description": "In La Cuenta (\"The Bill\") you go tapas bar hopping with your little group. At each bar someone will have to pay the bill - try not to be you!",
@@ -14232,7 +14237,7 @@
             6
         ],
         "bestPlayers": "5-6",
-        "weight_raw": 1.2041,
+        "weight_raw": 1.1961,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -14331,6 +14336,11 @@
             },
             {
                 "type": "boardgamepublisher",
+                "id": 8291,
+                "value": "Korea Boardgames"
+            },
+            {
+                "type": "boardgamepublisher",
                 "id": 39,
                 "value": "Pegasus Spiele"
             }
@@ -14351,7 +14361,7 @@
     {
         "id": 434172,
         "externalSrc": "https://boardgamegeek.com/boardgame/434172/",
-        "rating": 6.18577,
+        "rating": 6.19431,
         "name": "Excalibur",
         "year": 2026,
         "description": "Leave your nobility at the door in this lighthearted game of hilarious backstabbery! Use any tool to find Excalibur and keep it safe in your &ldquo;virtuous&rdquo; hands.",
@@ -14510,7 +14520,7 @@
     {
         "id": 441850,
         "externalSrc": "https://boardgamegeek.com/boardgame/441850/",
-        "rating": 6.15639,
+        "rating": 6.16016,
         "name": "Echoes of Time",
         "year": 2025,
         "description": "In a fantastic and untouched land, four factions govern different aspects of this world: the ocean depths with their dark abysses, the gentle hills with windy meadows and protected forests, the vast and endless expanses of the night skies, and the mysterious and unexplored underground tunnels.",
@@ -14529,7 +14539,7 @@
             2
         ],
         "bestPlayers": "2",
-        "weight_raw": 2.4727,
+        "weight_raw": 2.4643,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -14693,7 +14703,7 @@
     {
         "id": 311322,
         "externalSrc": "https://boardgamegeek.com/boardgame/311322/",
-        "rating": 6.1457,
+        "rating": 6.14623,
         "name": "Herd Mentality",
         "year": 2020,
         "description": "This is a party game for families, friends and cow rustlers. The aim of the game is simple: think like the herd and write down the same answers as your friends.",
@@ -14870,7 +14880,7 @@
     {
         "id": 40398,
         "externalSrc": "https://boardgamegeek.com/boardgame/40398/",
-        "rating": 6.09964,
+        "rating": 6.10233,
         "name": "Monopoly Deal Card Game",
         "year": 2008,
         "description": "(from the box): The fast-paced, addictive card game where your luck can change in the play of a card! Collect 3 complete property sets, but beware Debt Collectors, Forced Deals and the dreaded Deal Breakers, which could change your fortunes at any time!",
@@ -14889,7 +14899,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 1.311,
+        "weight_raw": 1.3122,
         "weight": "Leicht",
         "caption": "",
         "tags": [
@@ -15098,7 +15108,7 @@
     {
         "id": 105593,
         "externalSrc": "https://boardgamegeek.com/boardgame/105593/",
-        "rating": 6.0898,
+        "rating": 6.08974,
         "name": "Cheating Moth",
         "year": 2011,
         "description": "Cheating is forbidden? Not in this naughty game of cards – in fact, you'll probably have to cheat in order to win.",
@@ -15258,7 +15268,7 @@
     {
         "id": 343282,
         "externalSrc": "https://boardgamegeek.com/boardgame/343282/",
-        "rating": 5.91221,
+        "rating": 5.91241,
         "name": "Exploding Kittens: Recipes for Disaster",
         "year": 2021,
         "description": "Recipes for Disaster has everything beginners need to play their first game of Exploding Kittens. For more experienced players, it’s got all the best cards from our expansions, as well as Recipe Booklets used to unlock over a dozen brand new game modes.",
@@ -15410,166 +15420,9 @@
         "coverColor": "#fcfcfd"
     },
     {
-        "id": 414107,
-        "externalSrc": "https://boardgamegeek.com/boardgame/414107/",
-        "rating": 5.8373,
-        "name": "Ratjack",
-        "year": 2024,
-        "description": "Welcome to the Ratcity Casino! Here, rats, weasels and rodents of all kinds gather to play Ratjack.",
-        "minAge": 10,
-        "backgroundImage": "https://cf.geekdo-images.com/S2r-rQ7LD7vO1A0-jj6mGA__original/img/g8LrApR7w3V2jJDuHJP3i84dfPA=/0x0/filters:format(png)/pic8267854.png",
-        "thumbnail": "https://cf.geekdo-images.com/S2r-rQ7LD7vO1A0-jj6mGA__small/img/ayQSWabS8Yw8AS__fu8RHyml45Q=/fit-in/200x150/filters:strip_icc()/pic8267854.png",
-        "minPlayers": 2,
-        "maxPlayers": 4,
-        "minPlayTime": 15,
-        "maxPlayTime": 30,
-        "playTime": 30,
-        "bestPlayers_raw": [
-            "3"
-        ],
-        "bestPlayers_numeric": [
-            3
-        ],
-        "bestPlayers": "3",
-        "weight_raw": 1.6667,
-        "weight": "Mittel",
-        "caption": "",
-        "tags": [
-            "Card Game",
-            "Hand Management",
-            "Take That",
-            "Player Elimination",
-            "Animals"
-        ],
-        "links": [
-            {
-                "type": "boardgamecategory",
-                "id": 1089,
-                "value": "Animals"
-            },
-            {
-                "type": "boardgamecategory",
-                "id": 1002,
-                "value": "Card Game"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2040,
-                "value": "Hand Management"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2685,
-                "value": "Player Elimination"
-            },
-            {
-                "type": "boardgamemechanic",
-                "id": 2686,
-                "value": "Take That"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 7520,
-                "value": "Animals: Rats"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 70360,
-                "value": "Digital Implementations: Board Game Arena"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 73596,
-                "value": "Digital Implementations: TableTop Simulator Mod (TTS)"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 59705,
-                "value": "Misc: LongPack Games"
-            },
-            {
-                "type": "boardgamefamily",
-                "id": 65774,
-                "value": "Theme: Anthropomorphic Animals"
-            },
-            {
-                "type": "boardgameexpansion",
-                "id": 460074,
-                "value": "Ratjack: Coup Du Lapin"
-            },
-            {
-                "type": "boardgamedesigner",
-                "id": 159813,
-                "value": "Mathieu Can"
-            },
-            {
-                "type": "boardgamedesigner",
-                "id": 159812,
-                "value": "Maxime Mercier"
-            },
-            {
-                "type": "boardgameartist",
-                "id": 148629,
-                "value": "Zael"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 43394,
-                "value": "Studio H"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 39686,
-                "value": "Across the Board"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 157,
-                "value": "asmodee"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 9068,
-                "value": "Broadway Toys LTD"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 29895,
-                "value": "Frosted Games"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 50993,
-                "value": "Hachette Boardgames UK"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 21053,
-                "value": "Rexhry"
-            },
-            {
-                "type": "boardgamepublisher",
-                "id": 4932,
-                "value": "White Goblin Games"
-            }
-        ],
-        "status": {
-            "own": 1,
-            "prevowned": 0,
-            "fortrade": 0,
-            "want": 0,
-            "wanttoplay": 0,
-            "wanttobuy": 0,
-            "wishlist": 0,
-            "preordered": 0,
-            "lastmodified": "2025-11-25 12:44:21"
-        },
-        "coverColor": "#652b33"
-    },
-    {
         "id": 382158,
         "externalSrc": "https://boardgamegeek.com/boardgame/382158/",
-        "rating": 5.81342,
+        "rating": 5.83987,
         "name": "Almighty",
         "year": 2026,
         "description": "Outrageous sacrilege! These puny mortals would dare to worship other gods?!",
@@ -15588,7 +15441,7 @@
             4
         ],
         "bestPlayers": "4",
-        "weight_raw": 2.4815,
+        "weight_raw": 2.4643,
         "weight": "Mittel",
         "caption": "",
         "tags": [
@@ -15715,9 +15568,171 @@
         "coverColor": "#ebce93"
     },
     {
+        "id": 414107,
+        "externalSrc": "https://boardgamegeek.com/boardgame/414107/",
+        "rating": 5.83682,
+        "name": "Ratjack",
+        "year": 2024,
+        "description": "Welcome to the Ratcity Casino! Here, rats, weasels and rodents of all kinds gather to play Ratjack.",
+        "minAge": 10,
+        "backgroundImage": "https://cf.geekdo-images.com/S2r-rQ7LD7vO1A0-jj6mGA__original/img/g8LrApR7w3V2jJDuHJP3i84dfPA=/0x0/filters:format(png)/pic8267854.png",
+        "thumbnail": "https://cf.geekdo-images.com/S2r-rQ7LD7vO1A0-jj6mGA__small/img/ayQSWabS8Yw8AS__fu8RHyml45Q=/fit-in/200x150/filters:strip_icc()/pic8267854.png",
+        "minPlayers": 2,
+        "maxPlayers": 4,
+        "minPlayTime": 15,
+        "maxPlayTime": 30,
+        "playTime": 30,
+        "bestPlayers_raw": [
+            "3"
+        ],
+        "bestPlayers_numeric": [
+            3
+        ],
+        "bestPlayers": "3",
+        "weight_raw": 1.6667,
+        "weight": "Mittel",
+        "caption": "",
+        "tags": [
+            "Card Game",
+            "Hand Management",
+            "Take That",
+            "Player Elimination",
+            "Animals"
+        ],
+        "links": [
+            {
+                "type": "boardgamecategory",
+                "id": 1089,
+                "value": "Animals"
+            },
+            {
+                "type": "boardgamecategory",
+                "id": 1002,
+                "value": "Card Game"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2040,
+                "value": "Hand Management"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2685,
+                "value": "Player Elimination"
+            },
+            {
+                "type": "boardgamemechanic",
+                "id": 2686,
+                "value": "Take That"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 7520,
+                "value": "Animals: Rats"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 70360,
+                "value": "Digital Implementations: Board Game Arena"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 73596,
+                "value": "Digital Implementations: TableTop Simulator Mod (TTS)"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 59705,
+                "value": "Misc: LongPack Games"
+            },
+            {
+                "type": "boardgamefamily",
+                "id": 65774,
+                "value": "Theme: Anthropomorphic Animals"
+            },
+            {
+                "type": "boardgameexpansion",
+                "id": 460074,
+                "value": "Ratjack: Coup Du Lapin"
+            },
+            {
+                "type": "boardgameaccessory",
+                "id": 486377,
+                "value": "Ratjack: TakeofToken 3D-Printed Insert"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 159813,
+                "value": "Mathieu Can"
+            },
+            {
+                "type": "boardgamedesigner",
+                "id": 159812,
+                "value": "Maxime Mercier"
+            },
+            {
+                "type": "boardgameartist",
+                "id": 148629,
+                "value": "Zael"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 43394,
+                "value": "Studio H"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 39686,
+                "value": "Across the Board"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 157,
+                "value": "asmodee"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 9068,
+                "value": "Broadway Toys LTD"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 29895,
+                "value": "Frosted Games"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 50993,
+                "value": "Hachette Boardgames UK"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 21053,
+                "value": "Rexhry"
+            },
+            {
+                "type": "boardgamepublisher",
+                "id": 4932,
+                "value": "White Goblin Games"
+            }
+        ],
+        "status": {
+            "own": 1,
+            "prevowned": 0,
+            "fortrade": 0,
+            "want": 0,
+            "wanttoplay": 0,
+            "wanttobuy": 0,
+            "wishlist": 0,
+            "preordered": 0,
+            "lastmodified": "2025-11-25 12:44:21"
+        },
+        "coverColor": "#652b33"
+    },
+    {
         "id": 331685,
         "externalSrc": "https://boardgamegeek.com/boardgame/331685/",
-        "rating": 5.70436,
+        "rating": 5.70362,
         "name": "Hit the Silk!",
         "year": 2021,
         "description": "Hit the Silk! is a semi-cooperative game in which the team objective is to find the target cash between the players.",
@@ -15865,7 +15880,7 @@
     {
         "id": 1927,
         "externalSrc": "https://boardgamegeek.com/boardgame/1927/",
-        "rating": 5.69056,
+        "rating": 5.69097,
         "name": "Munchkin",
         "year": 2001,
         "description": "Publisher's DescriptionGo down in the dungeon. Kill everything you meet.",
@@ -17533,7 +17548,7 @@
     {
         "id": 130592,
         "externalSrc": "https://boardgamegeek.com/boardgame/130592/",
-        "rating": 5.66461,
+        "rating": 5.66251,
         "name": "Clue",
         "year": 2012,
         "description": "Refresh of classic Clue game. Significant change: Adds a new character, Dr.",
@@ -17661,7 +17676,7 @@
     {
         "id": 465286,
         "externalSrc": "https://boardgamegeek.com/boardgame/465286/",
-        "rating": 5.6508,
+        "rating": 5.65412,
         "name": "Trash Poker",
         "year": 2026,
         "description": "Real poker is way too dependent on luck. It gets much more skill based if you mark your cards or let some slide under the table or up your sleeve!",
@@ -17814,7 +17829,7 @@
     {
         "id": 360177,
         "externalSrc": "https://boardgamegeek.com/boardgame/360177/",
-        "rating": 5.51438,
+        "rating": 5.51286,
         "name": "Future Me Problems",
         "year": 2022,
         "description": "Future Me Problems taps into all the responsibilities we would rather put off but in a way only lazy lumps like us can truly appreciate. It's a card game that not only celebrates procrastination — it rewards you for it!",
@@ -17923,7 +17938,7 @@
     {
         "id": 2223,
         "externalSrc": "https://boardgamegeek.com/boardgame/2223/",
-        "rating": 5.35763,
+        "rating": 5.35661,
         "name": "UNO",
         "year": 1971,
         "description": "Players race to empty their hands and catch opposing players with cards left in theirs, which score points. In turns, players attempt to play a card by matching its color, number, or special ability to the topmost card on the discard pile.",
@@ -17944,7 +17959,7 @@
             6
         ],
         "bestPlayers": "4-6",
-        "weight_raw": 1.0994,
+        "weight_raw": 1.0993,
         "weight": "Leicht",
         "caption": "",
         "tags": [
